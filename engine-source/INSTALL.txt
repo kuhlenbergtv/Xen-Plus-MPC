@@ -1,0 +1,68 @@
+Pure Zen by AC3 Technologies — v1.1.3
+Install on an Akai MPC (Live, Live II, Live III, X, One, Key, Force, XL)
+
+Requirements
+  MPC OS 3.10.1 or later.
+  In Preferences → Enhancements, turn on Enable Enhancements and
+  External Plugin Support, then restart the MPC. Third-party plugins
+  can freeze or restart the MPC; save your project first.
+
+What you need
+  This full zip is the complete plugin: ARM 32-bit and 64-bit binaries,
+  touchscreen skins, the wave-ROM bank (Content/waves/bank.bin, about
+  175 MB), this notice, the user manual (MANUAL.md), the effects guide
+  (FX_GUIDE.md) and the library list (LIBRARY.md).
+
+  If you ever install a plugin-only folder without the bank, Pure Zen
+  still loads and plays a built-in virtual-analog sound, and any factory
+  program that uses samples will fall back to that.
+
+Install from a USB drive or SD card
+  1. On a computer, make a folder named exactly:
+
+       VST2 Plugins
+
+     at the top of the MPC's internal drive, or at the top of a USB drive
+     or SD card the MPC will see.
+
+  2. Unzip the plugin zip into that folder. You should get:
+
+       VST2 Plugins/AC3 Technologies - VST - Pure Zen/
+         VST/pure-zen-arm32.so
+         VST/pure-zen-arm64.so
+         Plugin Skins/   (or skins/)
+         Content/        (after the bank is unzipped)
+         plugin.json, INSTALL.txt, README.md, MANUAL.md, FX_GUIDE.md, …
+
+  3. Confirm Content/waves/bank.bin sits inside
+     "AC3 Technologies - VST - Pure Zen", with ATTRIBUTION.md and the
+     LICENSE files next to the bank (they are already in this zip).
+
+  4. Eject the drive, put it in the MPC if needed, enable External Plugin
+     Support as above, and restart. Pure Zen appears under External Plugins.
+
+Install over your network (optional)
+  If you have the official MPC Plugin SDK tools and the MPC is on the same
+  network, you can push the built plugin folder with tools/mpc_remote.py
+  (see the SDK's GETTING_STARTED). The folder name must stay
+  "AC3 Technologies - VST - Pure Zen".
+
+  mpc_remote add and mpc_remote update replace the WHOLE plugin folder.
+  If your wave-ROM bank is already in that folder, merge or re-add the
+  bank afterwards, or you will lose Content/waves/bank.bin.
+
+After updating
+  Restart the MPC so it loads the new screens (it keeps skins in memory),
+  then re-add Pure Zen on any existing tracks so the new screens and
+  programs load.
+
+Screens (v1.1.3)
+  No control opens a pop-up menu or list window. Every choice is on its
+  page as buttons or a stepped knob with a readout, and every control sits
+  in its own Q-Link cell, so the Q-Link in that cell turns it.
+  PLAY: tap a Category button, then turn Sound (Q12) to step through that
+  category. Program (Q11) steps through all 196 programs.
+  FX: FX Type is three buttons (Off / Chorus / Delay), M1 On is Off / On
+  buttons, and M1 Preset is a stepped knob.
+
+This build was tested in the SDK's MPC simulator, not on a real MPC.

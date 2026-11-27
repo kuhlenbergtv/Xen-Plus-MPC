@@ -1,0 +1,21 @@
+Pure Zen Core wave ROM — licenses
+
+The plugin software is MIT (see the plugin LICENSE and README).
+
+The wave ROM is a pack of third-party recordings. Each source keeps its
+own license:
+
+  * Salamander Grand Piano (Alexander Holm) — CC BY 3.0 Unported.
+    Attribution and the "adapted by" notice are in ATTRIBUTION.md.
+    Legal code: LICENSE-CC-BY-3.0.txt
+  * VSCO-2-CE — CC0 1.0.  LICENSE-VSCO-2-CE-CC0.txt
+  * VCSL — CC0 1.0.       LICENSE-VCSL-CC0.txt
+  * Meta Steel Guitar — CC0 1.0.  LICENSE-Meta-Steel-Guitar-CC0.txt
+  * FreePats Upright Piano KW — CC0 1.0.  LICENSE-Upright-KW-CC0.txt
+
+You may redistribute the bank only in a way that keeps the CC BY 3.0
+conditions for the Salamander Grand material (attribution, license notice,
+and a statement that the work was adapted). The CC0 portions have no
+further conditions.
+
+See MANIFEST.md for the file-level map.

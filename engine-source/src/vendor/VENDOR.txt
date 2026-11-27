@@ -1,0 +1,4 @@
+Vendored from /workspace/purezen-engine at commit f7f2fa5
+("Cap MFX output at -0.3 dBFS and trim hot factory presets."), via git
+archive (not the working tree). dsp/ is still at 1d9b1ac (unchanged in
+this commit). fx/ -> purezen-fx at f7f2fa5. Read-only.

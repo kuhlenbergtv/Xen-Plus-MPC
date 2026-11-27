@@ -1,0 +1,86 @@
+waves 1169
+size 183598326
+group 0 Upright 66 16.85MB
+group 1 Grand 120 48.92MB
+group 2 SteelGtr 126 25.28MB
+group 3 EnsStr 38 2.50MB
+group 4 Pizzicato 29 2.85MB
+group 5 Cello 26 1.73MB
+group 6 Violin 30 1.97MB
+group 7 Flute 19 1.19MB
+group 8 Clarinet 22 1.39MB
+group 9 Oboe 18 1.07MB
+group 10 Bassoon 23 1.53MB
+group 11 Trumpet 20 1.32MB
+group 12 Horn 19 1.23MB
+group 13 Trombone 22 1.49MB
+group 14 Harp 23 5.02MB
+group 15 Marimba 10 1.78MB
+group 16 Organ 13 0.75MB
+group 17 ReedTenor 32 2.06MB
+group 18 Kalimba 25 3.78MB
+group 19 Tubes 10 3.36MB
+group 20 Glock 6 1.36MB
+group 21 BassDrum 4 0.57MB
+group 22 Snare 4 0.30MB
+group 23 Hat 6 0.44MB
+group 24 Tom 4 0.54MB
+group 25 Cymbal 3 0.88MB
+group 26 Conga 4 0.26MB
+group 27 Timpani 5 1.13MB
+group 28 Contrabass 22 1.45MB
+group 29 Piccolo 5 0.28MB
+group 30 Viola 24 1.57MB
+group 31 Tuba 16 1.05MB
+group 32 Vibes 22 4.44MB
+group 33 Xylo 8 0.66MB
+group 34 Harpsi 19 3.20MB
+group 35 FMPiano 44 3.02MB
+group 36 Recorder 12 0.80MB
+group 37 Ocarina 9 0.61MB
+group 38 Harmonica 9 0.50MB
+group 39 Saxello 16 0.98MB
+group 40 Balafon 12 0.75MB
+group 41 Chimes 19 4.11MB
+group 42 Glasses 4 0.21MB
+group 43 DanTranh 26 4.24MB
+group 44 RenOrgan 19 1.20MB
+group 45 MuteTpt 16 0.96MB
+group 46 Spiccato 20 1.43MB
+group 47 Clavi 38 2.17MB
+group 48 StrumStk 24 3.80MB
+group 49 Gong 3 0.81MB
+group 50 KitXtra 10 0.59MB
+group 51 ChoirAh 5 0.53MB
+group 52 ChoirOo 5 0.53MB
+group 53 ChoirMm 5 0.53MB
+group 54 TineEP 5 0.46MB
+group 55 BellAdd 5 0.50MB
+group 56 Drawbar 5 0.42MB
+group 57 SynBras 5 0.42MB
+group 58 VocalPad 5 0.59MB
+group 59 WindNs 5 0.67MB
+
+# v1.1.0 appended groups
+group 60 FingerBass 33 4.46MB  Karoryfer Samples Fashionbass (CC0)
+group 61 CleanGtr 24 4.04MB  FreePats (CC0)
+group 62 JazzGtr 24 4.04MB  FreePats (CC0)
+group 63 DriveGtr 24 1.52MB  FreePats (CC0)
+group 64 TineEP2 38 7.03MB  AC3 Technologies original render (Meridian engine)
+group 65 ReedEP 34 5.72MB  AC3 Technologies original render (Meridian engine)
+group 66 FMEP 38 6.39MB  AC3 Technologies original render (Meridian engine)
+group 67 WheelRock 21 1.38MB  AC3 Technologies original render (Meridian engine)
+group 68 WheelJazz 21 1.33MB  AC3 Technologies original render (Meridian engine)
+group 69 AnaBass 20 1.05MB  AC3 Technologies original render (Meridian engine)
+group 70 GrowlBass 20 1.13MB  AC3 Technologies original render (Meridian engine)
+group 71 SawLead 16 1.05MB  AC3 Technologies original render (Meridian engine)
+group 72 SawPad 16 0.98MB  AC3 Technologies original render (Meridian engine)
+group 73 PWMStr 16 1.30MB  AC3 Technologies original render (Meridian engine)
+group 74 VoxPadWT 16 0.99MB  AC3 Technologies original render (Meridian engine)
+group 75 SynBras2 12 0.78MB  FreePats (CC0)
+group 76 AkSaw 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)
+group 77 AkSquare 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)
+group 78 AkVoice 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)
+group 79 AkChip 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)
+group 80 AkFM 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)
+group 81 AkOver 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)

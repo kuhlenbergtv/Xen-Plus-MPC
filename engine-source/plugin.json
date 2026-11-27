@@ -1,0 +1,17 @@
+{
+  "name": "Pure Zen",
+  "manufacturer": "AC3 Technologies",
+  "version": "1.2.6",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "PuZn",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/pure-zen-arm32.so",
+  "file64": "VST/pure-zen-arm64.so",
+  "description": "Pure Zen by AC3 Technologies: a Fourfold instrument for MPC standalone. Up to four partials (virtual-analog, sample, multi-saw and noise), filter, envelopes, LFOs, chorus/delay/reverb, and two MFX slots with 69 original effect presets, with a -0.3 dBFS safety ceiling on the louder effect types. 926 factory programs in 20 instrument categories (the 296-program library through v1.2.0, the 130 programs added in v1.2.3 — recovered from the shipped binary after its source was lost, proven bit-identical — and 500 programs converted from the Zen-Plus 500 SFZ bank) (Piano, Keys/EP, Organ, Synth Lead, Synth Pad, Synth, Bass, Strings, Brass, SynBrass, Woodwind, Guitar, Plucks, Bells/Mallets, Choir/Vox, Drums/Perc, Arp, LoFi, FX/Atmos, and Init), with a Category selector on PLAY that jumps the Program menu, category-prefixed wave names, and programs ordered by category. Selectable 12/18/24 dB filter slopes, a 4-stage envelope, 1–9-saw MultiSaw, a 16-step LFO, factory drum kits, per-partial 3-band EQ, a larger mod matrix with aftertouch, key/velocity fades, the Junction analog-style filter, stretch tuning and soft pedal, Quality (Full/Eco) as a parameter and a header readout, and a Core mmap wave ROM from openly licensed libraries plus synthesised waves, with a VA fallback if the bank is missing. A single-page charcoal STUDIO touchscreen adapted for MPC with a live program-name header, four partial selectors, oscillator/filter/amp controls, modulation and effect controls, and eight mapped on-screen Q-Link controls. Pitch bend (default +/- 2 semitones) and mod-wheel vibrato.",
+  "author": "AC3 Technologies",
+  "url": "",
+  "license": "MIT"
+}

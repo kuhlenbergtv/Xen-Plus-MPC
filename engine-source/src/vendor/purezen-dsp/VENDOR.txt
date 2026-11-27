@@ -1,0 +1,6 @@
+Vendored from /workspace/purezen-engine/dsp at commit 1d9b1ac
+("Hoist settled FX coefficients and specialize MultiSaw ticks.").
+Read-only. Do not edit these headers; upstream is NiNi's dsp/ folder.
+Taken from git archive of 1d9b1ac, not the working tree.
+CPU pass on top of batch 3 (2b329b4): hoisted settled FX coefficients
+and specialized MultiSaw ticks. APIs unchanged.

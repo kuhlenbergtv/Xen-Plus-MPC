@@ -1,0 +1,30 @@
+PLAY
+  Q13 Volume
+  Q14 Cutoff
+  Q15 Reso
+  Q16 Vibrato
+  Q9  Attack
+  Q10 Release
+  Q11 Program
+  Q12 Sound
+  Q5  Category
+  Q6  Category
+  Q7  Category
+  Q8  Category
+  Q1  Category
+SOUND
+  Q13 Part Cutoff
+  Q14 Part Reso
+  Q15 Part LFO1 Rt
+  Q16 Part LFO1Amp
+  Q9  Part Attack
+  Q10 Part Decay
+  Q11 Part Sustain
+  Q12 Part Release
+  Q5  Partial
+FX
+  Q13 Rev Send
+  Q14 FX Mix
+  Q15 FX Type
+  Q16 M1 Preset
+  Q9  M1 On

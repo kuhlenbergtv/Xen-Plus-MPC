@@ -1,0 +1,10 @@
+Vendored from /workspace/purezen-engine/fx at commit f7f2fa5
+("Cap MFX output at -0.3 dBFS and trim hot factory presets.").
+Read-only. Do not edit these headers; upstream is NiNi's fx/ folder.
+Taken from git archive of f7f2fa5, not the working tree.
+This commit is a drop-in on 1d9b1ac: no new EffectIds, no new
+parameters, same 69 presets. A hard -0.3 dBFS (0.966) safety ceiling
+sits on comb, phaser, drive, wah, Bloom Chamber and Tone Bands
+outputs. Eight hot factory presets are trimmed (Broken Radio,
+Telephone, Tube Crunch, Hot Lead, Warm Glue, Folded Bass,
+Parallel Grit, Gritty Cabinet). APIs unchanged.

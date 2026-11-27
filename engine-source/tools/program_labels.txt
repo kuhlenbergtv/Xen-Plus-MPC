@@ -1,0 +1,196 @@
+Init: Init Tone
+Piano: River Ivory
+Piano: Porch Upright
+Piano: Low-Lamp Grand
+Piano: Felt Study
+Piano: Sunday Parlour
+Piano: Night Court Keys
+Piano: Paper Hammer
+Piano: Ivory Spindle
+Piano: Courtyard Double
+Keys/EP: Ledger Clavi
+Keys/EP: Harpsichord Study
+Keys/EP: Tine Evening
+Keys/EP: FM Parlour
+Keys/EP: Suitcase Glow
+Keys/EP: Warm Tine
+Keys/EP: Tremolo Tine
+Organ: Organ Loft
+Organ: Reed Chapel
+Organ: Drawbar Porch
+Organ: Stone Gallery
+Organ: Renaissance Loft
+Organ: Drawbar Chapel
+Organ: Stone Rotor
+Synth Lead: Copper Needle
+Synth Lead: High Wire
+Synth Lead: Amber Quill
+Synth Lead: Night Courier
+Synth Lead: Thin Gold
+Synth Lead: Signal Fire
+Synth Lead: Bright Lance
+Synth Lead: Velvet Edge
+Synth Lead: Copper Quill
+Synth Lead: Wire Channel
+Synth Lead: Saxello Walk
+Synth Lead: Bright Channel
+Synth Lead: Tri2 Lead
+Synth Lead: Junction Lead
+Synth Lead: Aftertouch Wah
+Synth Lead: Slice Lead
+Synth Pad: Harbor Glass
+Synth Pad: Northbound Air
+Synth Pad: Soft Circuit
+Synth Pad: Dusk Choir
+Synth Pad: Slow Mercury
+Synth Pad: Pale Current
+Synth Pad: Cloud Ledger
+Synth Pad: Tide Window
+Synth Pad: Vowel Horizon
+Synth Pad: Slow Ember Pad
+Synth Pad: Glass Meadow
+Synth Pad: North Choir Bed
+Synth Pad: Pressed Horizon
+Synth Pad: Junction Pad
+Synth Pad: Clockwork Pad
+Synth: Simple Saw
+Synth: Moving Edge
+Synth: Analog Pad
+Synth: Pulse Bed
+Synth: Five-Saw Stack
+Synth: Glass Sine
+Synth: Noise Sweep
+Synth: Pulse Lattice
+Synth: Moving Glass
+Synth: Super Saw Pad
+Synth: Step Ladder
+Synth: Chaos Walk
+Synth: Slope Sweep
+Synth: ADSR Snap
+Synth: Key Crossfade
+Synth: Vel Layers
+Bass: Low Harbor
+Bass: Round Oak
+Bass: Sub Pier
+Bass: Rubber Step
+Bass: Deep Ledger
+Bass: Pluck Foundation
+Bass: Smooth Column
+Bass: Iron Root
+Bass: Tuba Floor
+Bass: Folded Oak
+Bass: Deep Well
+Bass: Iron Pedal
+Strings: Chamber Midday
+Strings: Quiet Desk
+Strings: Pizzicato Porch
+Strings: Long Bow Hall
+Strings: Close Quartet
+Strings: Winter Section
+Strings: Cello Study
+Strings: High Desk Violin
+Strings: Viola Room
+Strings: Mid Viola Desk
+Strings: Spiccato Porch
+Strings: Close Viola Pair
+Brass: Open Gallery
+Brass: West Porch Brass
+Brass: Muted Corridor
+Brass: Soft Section
+Brass: Distant Stands
+Brass: Warm Low Brass
+Brass: Evening Horn
+Brass: Low Brass Floor
+Brass: Harmon Hall
+Brass: Low Tuba Stand
+Brass: Section Warmth
+Brass: FXM Prism
+SynBrass: Brass Ensemble
+SynBrass: Fanfare Soft
+SynBrass: Analog Horns
+SynBrass: Wide Section
+Woodwind: Garden Flute
+Woodwind: Reed Study
+Woodwind: Wood Path
+Woodwind: Soft Clarinet
+Woodwind: Morning Oboe
+Woodwind: Low Bassoon Room
+Woodwind: Piccolo Bright
+Woodwind: Tenor Walk
+Woodwind: Recorder Path
+Woodwind: Garden Ocarina
+Woodwind: Porch Harmonica
+Woodwind: Saxello Study
+Woodwind: Soft Recorder
+Guitar: Steel Porch
+Guitar: Worn Six-String
+Guitar: Thumb And Wire
+Guitar: Strumstick Porch
+Plucks: Harp Well
+Plucks: Kalimba Shelf
+Plucks: Marimba Patio
+Plucks: Glock Sparrow
+Plucks: Tube Hall
+Plucks: Tranh Garden
+Plucks: Balafon Yard
+Bells/Mallets: Vibe Porch
+Bells/Mallets: Chime Well
+Bells/Mallets: Additive Chapel
+Bells/Mallets: Xylo Path
+Bells/Mallets: Glass Bell
+Choir/Vox: Hall Vowels
+Choir/Vox: Soft Murmur
+Choir/Vox: Open Ah Choir
+Choir/Vox: Octave Choir
+Choir/Vox: Distant Vespers
+Drums/Perc: Close Kit
+Drums/Perc: Hand Drum
+Drums/Perc: Shimmer Plate
+Drums/Perc: Two-Drum Floor
+Drums/Perc: Timpani Floor
+Drums/Perc: Side Kit
+Drums/Perc: Gong Terrace
+Drums/Perc: Hand Metal
+Drums/Perc: Acoustic Kit
+Drums/Perc: Percussion Rack
+Drums/Perc: Hat Closet
+Drums/Perc: Studio Kit
+Arp: Pluck Sequence
+Arp: Harpsi Run
+Arp: Bright Steps
+Arp: Thumb Steps
+LoFi: Dusty Keys
+LoFi: Toy Parlour
+LoFi: Broken Pavilion
+LoFi: Telephone Hall
+LoFi: Tape Porch
+FX/Atmos: Far Weather
+FX/Atmos: Echo Terrace
+FX/Atmos: Glass Harbor Night
+FX/Atmos: Wind Over Wire
+FX/Atmos: Glass Weather
+FX/Atmos: Wind Terrace
+FX/Atmos: Far Gong Night
+Keys/EP: Tine Room
+Keys/EP: Reed Club
+Keys/EP: Glass FM Keys
+Organ: Wheel Drawbars
+Organ: Wheel Perc Jazz
+Synth Lead: Stacked Saw Lead
+Synth Pad: Stacked Saw Pad
+Synth Pad: Pulse Strings
+Synth: Cycle Saw
+Synth: Cycle Square
+Synth: Cycle FM
+Synth: Cycle Overtone
+Bass: Finger Electric
+Bass: Muted Finger
+Bass: Mono Analog Low
+Bass: Growl Table
+SynBrass: Brass Synth Two
+Guitar: Clean Electric
+Guitar: Hollow Jazz Box
+Guitar: Drive Rhythm
+Choir/Vox: Vowel Table Pad
+Choir/Vox: Cycle Formant
+LoFi: Cycle Chip

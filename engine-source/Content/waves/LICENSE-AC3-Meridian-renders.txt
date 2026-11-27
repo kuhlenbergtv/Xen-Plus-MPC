@@ -1,0 +1,10 @@
+Meridian modeled tine electric piano
+
+This instrument is an original rendering of Meridian's own modeled electric-piano engine
+(Meridian workstation plugin), produced offline by tests/fm_resample.rs (render_epiano_multisamples).
+It contains no third-party recordings or samples.
+
+To the extent possible under law, the author has dedicated all copyright and related and
+neighboring rights to these samples and the accompanying SFZ mapping to the public domain
+worldwide under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/

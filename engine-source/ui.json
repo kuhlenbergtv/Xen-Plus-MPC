@@ -1,0 +1,121 @@
+{
+  "kit": {
+    "theme": "cyan",
+    "accent": "ff1ecad6"
+  },
+  "style": {
+    "background": "ff141416",
+    "accent": "ff1ecad6",
+    "text": "ffeceef0",
+    "muted": "ff8a8e96"
+  },
+  "pages": [
+    {
+      "name": "PLAY",
+      "controls": [
+        {
+          "param": "Volume",
+          "widget": "knob"
+        },
+        {
+          "param": "Cutoff",
+          "widget": "knob"
+        },
+        {
+          "param": "Reso",
+          "widget": "knob"
+        },
+        {
+          "param": "Vibrato",
+          "widget": "knob"
+        },
+        {
+          "param": "Attack",
+          "widget": "knob"
+        },
+        {
+          "param": "Release",
+          "widget": "knob"
+        },
+        {
+          "param": "Category",
+          "widget": "slider",
+          "overlay": "menu"
+        },
+        {
+          "param": "Program",
+          "widget": "slider",
+          "overlay": "menu"
+        }
+      ]
+    },
+    {
+      "name": "SOUND",
+      "controls": [
+        {
+          "param": "Part Cutoff",
+          "widget": "knob"
+        },
+        {
+          "param": "Part Reso",
+          "widget": "knob"
+        },
+        {
+          "param": "Part LFO1 Rt",
+          "widget": "knob"
+        },
+        {
+          "param": "Part LFO1Amp",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Part Attack",
+          "widget": "knob"
+        },
+        {
+          "param": "Part Decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Part Sustain",
+          "widget": "knob"
+        },
+        {
+          "param": "Part Release",
+          "widget": "knob"
+        },
+        {
+          "param": "Partial",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "FX",
+      "controls": [
+        {
+          "param": "Rev Send",
+          "widget": "knob"
+        },
+        {
+          "param": "FX Mix",
+          "widget": "knob"
+        },
+        {
+          "param": "FX Type",
+          "widget": "switch"
+        },
+        {
+          "param": "M1 Preset",
+          "widget": "slider",
+          "overlay": "menu"
+        },
+        {
+          "param": "M1 On",
+          "widget": "switch"
+        }
+      ]
+    }
+  ]
+}
