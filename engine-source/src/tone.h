@@ -5,6 +5,7 @@
 // (and at the end of each partial block) so existing IDs stay stable.
 #include "waves.h"
 #include "catalog.h"
+#include "userwaves.h"
 #include "vendor/purezen-fx/presets.h"
 #include <vector>
 #include <string>
@@ -72,20 +73,43 @@ inline const std::vector<std::string>& namesMxDst() {
         "MFX2 P1","MFX2 P2","MFX2 P3","MFX2 P4","MFX2 P5","MFX2 P6","MFX2 P7","MFX2 P8"}; return v; }
 inline const std::vector<std::string>& namesWave() {
     static std::vector<std::string> v;
-    if (v.empty()) {
-        v.reserve((size_t)kNumWaveGroups);
+    static int appended = -1;  // user entries appended so far (-1 = unbuilt)
+    if (appended < 0) {
+        v.reserve((size_t)(kNumWaveGroups + user::count()));
         for (int i = 0; i < kNumWaveGroups; i++) {
             const int c = kWaveGroupCats[i];
             v.emplace_back(std::string(catName(c)) + ": " + kWaveGroupNames[i]);
         }
+        appended = 0;
+    }
+    // v1.2.8: user samples append after the factory groups, in scan
+    // order; their choice index IS their wave group id. Appending is
+    // watermark-driven, not build-once: this list can be built early
+    // (presets_v123.h's unflatten visitor builds it while factory()
+    // is constructed), possibly before the user scan has run, so any
+    // user waves known by the time of a later call are appended then.
+    // With no user files the list is exactly the v1.2.7 list.
+    while (appended < user::count()) {
+        v.emplace_back(std::string(kUserCatName) + ": " + user::wave(appended)->name);
+        ++appended;
     }
     return v;
 }
 inline const std::vector<std::string>& namesCat() {
     static std::vector<std::string> v;
+    static bool user_appended = false;
     if (v.empty()) {
-        v.reserve((size_t)kNumCats);
+        v.reserve((size_t)kNumCats + 1);
         for (int i = 0; i < kNumCats; ++i) v.emplace_back(kCatNames[i]);
+    }
+    // v1.2.8: the user category (index kUserCat) exists only when
+    // user samples were found at startup. Appended on any later call
+    // too, not just at first build (see namesWave: this list may
+    // first be built before the user scan has run). With no user
+    // files the list is exactly the v1.2.7 list.
+    if (!user_appended && user::count() > 0) {
+        v.emplace_back(kUserCatName);
+        user_appended = true;
     }
     return v;
 }

@@ -19,6 +19,7 @@
 #include <cstring>
 #include <string>
 #include <vector>
+#include <deque>
 #include <mutex>
 #include <atomic>
 #include <algorithm>
@@ -170,8 +171,48 @@ struct SampleBank {
 
     std::vector<uint8_t> vel_lo, vel_hi;
 
+    // v1.2.8 user waves (userwaves.h): converted WAV files the user
+    // dropped in Content/user/samples. Stored separately from the
+    // mmap'd factory ROM: load()/close() never touch them, so they
+    // survive bank reloads. Group ids are >= kNumWaveGroups (disjoint
+    // from every factory group), one wave per group, root from the
+    // file name (default C3), full velocity range.
+    std::deque<std::vector<int16_t>> user_pcm_;
+    std::vector<WaveView> user_views_;
+
+    bool add_user_wave(int group, const int16_t* src, uint32_t frames,
+                       uint32_t loop_start, uint32_t loop_end, bool looped,
+                       uint8_t root) {
+        if (!src || frames < 2) return false;
+        user_pcm_.emplace_back(src, src + frames);
+        WaveView v;
+        v.data = user_pcm_.back().data();
+        v.frames = frames;
+        v.loop_start = loop_start;
+        v.loop_end = loop_end;
+        v.root = root;
+        v.flags = looped ? 1 : 0;
+        v.group = (uint16_t)group;
+        user_views_.push_back(v);
+        return true;
+    }
+    bool has_user_waves() const { return !user_views_.empty(); }
+
     // Nearest wave in `group` whose velocity range covers `vel`, else nearest vel.
     const WaveView* find(int group, int midi, int vel) const {
+        // User waves first: their group ids never collide with factory
+        // groups, and they must stay reachable when the factory bank is
+        // missing (VA fallback would otherwise silence them too).
+        if (!user_views_.empty()) {
+            const WaveView* ub = nullptr;
+            int ud = 999;
+            for (const auto& w : user_views_) {
+                if ((int)w.group != group || !w.data || w.frames < 2) continue;
+                int d = std::abs((int)w.root - midi);
+                if (d < ud) { ud = d; ub = &w; }
+            }
+            if (ub) return ub;
+        }
         if (!loaded.load(std::memory_order_acquire) || waves.empty()) return nullptr;
         const WaveView* best_in = nullptr;
         const WaveView* best_any = nullptr;

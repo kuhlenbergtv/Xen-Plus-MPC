@@ -68,6 +68,13 @@ inline const char* catName(int cat) {
     return kCatNames[cat];
 }
 
+// v1.2.8: runtime-only category for user-loaded samples (userwaves.h).
+// Deliberately NOT part of kCatNames / kNumCats: the factory tables
+// keep their exact earlier shape, and this index only ever appears
+// when WAV files exist in Content/user/samples at startup.
+inline constexpr int kUserCat = 20;
+inline constexpr const char* kUserCatName = "User Samples";
+
 // Wave group → category. Parallel to kWaveGroupNames / kNumWaveGroups.
 // IDs stay exactly as packed in bank.bin.
 inline constexpr int kWaveGroupCats[] = {

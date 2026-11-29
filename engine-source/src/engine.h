@@ -328,14 +328,19 @@ struct Osc {
         gain_lin = mpc::dsp::dbToGain(mpc::dsp::clamp(pp.gain_db, -18.f, 12.f)) * 0.5f;
         if (pp.osc_type == kOscPCM || pp.osc_type == kOscPcmSync) {
             auto& b = shared_bank();
-            if (b.loaded) {
-                int g = mpc::dsp::clamp(pp.pcm_wave, 0, kNumWaveGroups - 1);
+            // v1.2.8: user waves extend the group range past the
+            // factory groups and stay reachable if the factory bank
+            // is missing. With no user files this is exactly the
+            // old condition and clamp.
+            if (b.loaded || b.has_user_waves()) {
+                const int gmax = kNumWaveGroups + user::count() - 1;
+                int g = mpc::dsp::clamp(pp.pcm_wave, 0, gmax);
                 wave = b.find(g, midi, vel);
                 if (wave) { wave_root = wave->root; root_hz = mpc::dsp::midiToHz((float)wave_root); }
                 // pcm_wave_r: 0 = Off. Bank waves are mono; R is a second
                 // group (dual-mono), not a true stereo file.
                 if (pp.pcm_wave_r > 0) {
-                    int gr = mpc::dsp::clamp(pp.pcm_wave_r - 1, 0, kNumWaveGroups - 1);
+                    int gr = mpc::dsp::clamp(pp.pcm_wave_r - 1, 0, gmax);
                     waveR = b.find(gr, midi, vel);
                 }
             }

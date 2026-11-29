@@ -1,5 +1,13 @@
 // Pure Zen by AC3 Technologies — Fourfold instrument for Akai MPC standalone.
 //
+// v1.2.8: user sample loading. WAV files dropped in
+// Content/user/samples/ are scanned once at startup (userwaves.h),
+// converted to the bank's 44.1 kHz mono 16-bit pool format and
+// appended to the shared bank as extra wave groups; each becomes a
+// program in a new "User Samples" category after the 926 factory
+// programs. Factory programs, parameters and rendering are
+// unchanged — with no user files present, every list and table is
+// exactly the v1.2.7 one. See SAMPLE-LOADING.md.
 // v1.2.6: engine rebuilt from the v1.2.0 source after the v1.2.3 source
 // was lost. The 130 v1.2.3 factory programs were recovered from the
 // shipped binary (readback inversion validated bit-exact on the 296
@@ -159,6 +167,51 @@ public:
     }
 
     PureZen() : mpc::Plugin(makeInfo()) {
+        // v1.2.8: scan Content/user/samples BEFORE any parameter is
+        // declared — the PCM wave list, the category list, the
+        // library tables and the program list all grow by whatever
+        // the user dropped in. One scan per process; when no files
+        // are present, nothing in this constructor changes at all.
+        {
+            // The scan MUST precede the first factory() build in
+            // this process: factory construction runs the v1.2.3
+            // unflatten visitor, which builds the PCM wave and
+            // category choice lists as a side effect.
+            purezen::user::scan(mpc::contentPath("user/samples"));
+            const auto& fac0 = purezen::factory();
+            // De-duplicate user names against the factory library
+            // and each other ("Name", "Name 2", ...), before any
+            // choice list or program list reads them.
+            if (purezen::user::count() > 0) {
+                std::vector<std::string> used;
+                used.reserve(fac0.size() + (size_t)purezen::user::count());
+                for (const auto& pr : fac0) used.emplace_back(pr.name ? pr.name : "");
+                for (int i = 0; i < purezen::user::count(); ++i) {
+                    auto& w = purezen::user::waves()[(size_t)i];
+                    if (std::find(used.begin(), used.end(), w.name) == used.end()) {
+                        used.push_back(w.name);
+                        continue;
+                    }
+                    std::string uniq = w.name;
+                    for (int k = 2; std::find(used.begin(), used.end(), uniq) != used.end(); ++k) {
+                        char suffix[8];
+                        std::snprintf(suffix, sizeof(suffix), " %d", k);
+                        std::string stem = w.name;
+                        if (stem.size() + std::strlen(suffix) > 24)
+                            stem.resize(24 - std::strlen(suffix));
+                        uniq = stem + suffix;
+                    }
+                    w.name = uniq;
+                    used.push_back(uniq);
+                }
+            }
+            // Library membership for every category, factory members
+            // plus the user category's program indices.
+            lib_members_ = purezen::categoryMembers();
+            lib_members_.resize((size_t)purezen::kUserCat + 1);
+            for (int i = 0; i < purezen::user::count(); ++i)
+                lib_members_[(size_t)purezen::kUserCat].push_back((int)fac0.size() + i);
+        }
         purezen::ToneParams init;
         Declare d;
         d.plug = this;
@@ -196,8 +249,13 @@ public:
             // v1.0.0 append-only Program browser, after 864/865.
             // Choice list is "Category: Name". Not written by flatten();
             // syncHeaderReadouts keeps it in step with currentProgram_.
+            // v1.2.8: user programs append to the browser list.
+            std::vector<std::string> prog_list = purezen::namesProgramList();
+            for (int i = 0; i < purezen::user::count(); ++i)
+                prog_list.emplace_back(std::string(purezen::kUserCatName) + ": "
+                                       + purezen::user::wave(i)->name);
             mpc::Param bp = mpc::choiceParam("browse_prog", "Program",
-                                             purezen::namesProgramList(), 0);
+                                             prog_list, 0);
             browse_prog_ = addParam(bp);
             // Browse Category is a separate append-only control so
             // parameter 38 (tone metadata) can still be recalled without
@@ -210,7 +268,9 @@ public:
         // pick-list flags 868-871, which were UI-only and never in programs).
         // Position of the current program in its category, 1-based.
         {
-            mpc::Param so = mpc::intParam("lib_sound", "Sound", 1, purezen::maxCategorySize(), 1);
+            mpc::Param so = mpc::intParam("lib_sound", "Sound", 1,
+                                          std::max(purezen::maxCategorySize(),
+                                                   purezen::user::count()), 1);
             sound_ = addParam(so);
         }
         // v1.2.6 append-only (869/870), matching the shipped v1.2.3+
@@ -239,6 +299,58 @@ public:
             pidx++;
         }
 
+        // v1.2.8: one program per user WAV, appended after the
+        // factory library in the "User Samples" category. Partial 1
+        // is a plain PCM partial on the sample's wave group with the
+        // filter fully open. A looped file sustains while held; any
+        // other file is a one-shot whose amp envelope is sized to
+        // the file's duration (envelope time law: envSec(t) =
+        // 0.0015 * 9000^(t/1023) seconds, inverted below).
+        for (int i = 0; i < purezen::user::count(); ++i) {
+            const purezen::user::UserWave* w = purezen::user::wave(i);
+            purezen::ToneParams t = purezen::base(purezen::kUserCat, -6.f, 10, 1);
+            purezen::PartialParams p;
+            p.on = true;
+            p.osc_type = purezen::kOscPCM;
+            p.pcm_wave = purezen::user::group_of(i);
+            p.cutoff = 1023.f;
+            p.reso = 0.f;
+            p.flt_type = purezen::kFltLPF;
+            p.flt_kf = 0.f;
+            p.flt_vs = 0.f;
+            p.amp_level = 120.f;
+            p.amp_vs = 30.f;
+            auto envParam = [](float sec) {
+                if (sec <= 0.0015f) return 0.f;
+                const float v = 1023.f * (std::log(sec / 0.0015f) / std::log(9000.f));
+                return v < 0.f ? 0.f : (v > 1023.f ? 1023.f : v);
+            };
+            p.amp_a = envParam(0.002f);
+            if (w->looped) {
+                p.oneshot = false;
+                p.amp_d = envParam(0.25f);
+                p.amp_s = 1000.f;
+                p.amp_r = envParam(0.28f);
+            } else {
+                p.oneshot = true;
+                const float dur = w->seconds > 0.05f ? w->seconds : 0.05f;
+                float rsec = dur * 0.12f;
+                if (rsec < 0.06f) rsec = 0.06f;
+                if (rsec > 1.2f) rsec = 1.2f;
+                float dsec = dur - rsec;
+                if (dsec < 0.05f) dsec = 0.05f;
+                p.amp_d = envParam(dsec);
+                p.amp_s = 1000.f;
+                p.amp_r = envParam(rsec);
+            }
+            t.p[0] = p;
+            auto vals = purezen::flatten(t);
+            vals.push_back((float)pidx);
+            vals.push_back((float)pidx);
+            addProgram(w->name.c_str(), std::move(vals));
+            pidx++;
+        }
+
         // v1.0.1: old (v0.5..v0.9.9) program index -> current index, by
         // name. Built once here on the UI thread; read-only afterwards.
         // v1.1.3: removed near-duplicates resolve to the program they duplicated.
@@ -264,6 +376,9 @@ public:
         // and a later prepare() never allocate or take a lock.
         std::string err;
         engine_.load_bank(mpc::contentPath("waves/bank.bin"));
+        // v1.2.8: append the user's converted WAVs to the shared
+        // bank (wave groups kNumWaveGroups..). No-op when none.
+        purezen::user::install();
         engine_.prepare(44100.0f, 512);
         for (int i = 0; i < 128; i++) learn_cc_[i] = -1;
         for (int i = 0; i < 32; i++)
@@ -536,12 +651,12 @@ public:
         if (!isLoading() && !syncing_header_) {
             if (index == browse_cat_ && browse_cat_ >= 0) {
                 const int cat = (int)std::lround(plain);
-                const auto& fac = purezen::factory();
                 const int cur = currentProgram();
-                const bool already = (cur >= 0 && cur < (int)fac.size()
-                                      && fac[(size_t)cur].cat_index == cat);
+                const bool already = (cur >= 0 && catOfProgram(cur) == cat);
                 if (!already) {
-                    const int dest = purezen::firstProgramInCategory(cat);
+                    const int dest = (cat == purezen::kUserCat && purezen::user::count() > 0)
+                        ? purezen::factoryCount()
+                        : purezen::firstProgramInCategory(cat);
                     if (dest >= 0 && dest != cur) {
                         legacy_armed_.store(false, std::memory_order_release);
                         setProgram(dest);
@@ -896,19 +1011,30 @@ private:
     std::atomic<bool> v112_armed_{false};
     std::atomic<int>  v112_old_{-1};
     std::atomic<int64_t> v112_until_ms_{0};
-    // Library helpers (presets.h categoryMembers). Lock-free, no allocation.
+    // Library helpers. lib_members_ is presets.h categoryMembers()
+    // plus the v1.2.8 user category, built in the constructor.
+    // Lock-free, no allocation.
+    std::vector<std::vector<int>> lib_members_;
+    int catOfProgram(int pg) const {
+        const auto& fac = purezen::factory();
+        if (pg >= 0 && pg < (int)fac.size()) return fac[(size_t)pg].cat_index;
+        if (pg >= (int)fac.size() && pg < (int)fac.size() + purezen::user::count())
+            return purezen::kUserCat;
+        return 0;
+    }
     int programForSound(int pos) const {
-        const auto& mem = purezen::categoryMembers();
+        const auto& mem = lib_members_;
         int cat = browse_cat_ >= 0 ? getInt(browse_cat_) : 0;
         if (cat < 0 || cat >= (int)mem.size() || mem[(size_t)cat].empty()) return -1;
         const auto& m = mem[(size_t)cat];
         pos = std::max(1, std::min((int)m.size(), pos));
         return m[(size_t)(pos - 1)];
     }
-    static int soundForProgram(int pg) {
-        const auto& fac = purezen::factory();
-        if (pg < 0 || pg >= (int)fac.size()) return -1;
-        const auto& m = purezen::categoryMembers()[(size_t)fac[(size_t)pg].cat_index];
+    int soundForProgram(int pg) const {
+        if (pg < 0) return -1;
+        const int cat = catOfProgram(pg);
+        if (cat < 0 || cat >= (int)lib_members_.size()) return -1;
+        const auto& m = lib_members_[(size_t)cat];
         for (size_t k = 0; k < m.size(); ++k) if (m[k] == pg) return (int)k + 1;
         return -1;
     }
@@ -1215,9 +1341,7 @@ private:
             browse_moved = true;
         }
         if (browse_cat_ >= 0) {
-            int cat = 0;
-            const auto& fac = purezen::factory();
-            if (pg >= 0 && pg < (int)fac.size()) cat = fac[(size_t)pg].cat_index;
+            int cat = (pg >= 0) ? catOfProgram(pg) : 0;
             if (getInt(browse_cat_) != cat) {
                 set(browse_cat_, (float)cat);
                 browse_moved = true;
