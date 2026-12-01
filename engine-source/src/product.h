@@ -8,18 +8,18 @@
 
 namespace product {
 
-inline constexpr const char* kName         = "Pure Zen";
+inline constexpr const char* kName         = "XENOLOGY";
 inline constexpr const char* kManufacturer = "AC3 Technologies";
-inline constexpr const char* kFullName     = "Pure Zen by AC3 Technologies";
+inline constexpr const char* kFullName     = "XENOLOGY by AC3 Technologies";
 inline constexpr const char* kEngine       = "Fourfold";
-inline constexpr const char* kSlug         = "pure-zen";
-inline constexpr const char* kFolder       = "AC3 Technologies - VST - Pure Zen";
+inline constexpr const char* kSlug         = "xenology";
+inline constexpr const char* kFolder       = "AC3 Technologies - VST - XENOLOGY";
 inline constexpr const char* kUid          = "PuZn";
 inline constexpr char        kUid0         = 'P';
 inline constexpr char        kUid1         = 'u';
 inline constexpr char        kUid2         = 'Z';
 inline constexpr char        kUid3         = 'n';
-inline constexpr int         kVersion      = 1208;      // 1.2.8
-inline constexpr const char* kVersionString = "1.2.8";
+inline constexpr int         kVersion      = 1209;      // 1.2.9
+inline constexpr const char* kVersionString = "1.2.9";
 
 } // namespace product
