@@ -1,14 +1,14 @@
-# Pure Zen Effects Guide
+# Xen Plus Effects Guide
 
 **by AC3 Technologies**
 
-A companion to the [Pure Zen user manual](MANUAL.md). This guide covers the fifteen multi-effect (MFX) types used by the two MFX slots, and the 69 original factory effect presets.
+A companion to the [Xen Plus user manual](MANUAL.md). This guide covers the fifteen multi-effect (MFX) types used by the two MFX slots, and the 69 original factory effect presets.
 
 **Version 0.9.6** (this guide)
 
 The effects library (purezen-engine `fx/`, commit `f7f2fa5`, an MFX level pass on `1d9b1ac` / `2b329b4`) has **fifteen** MFX types and **69** factory presets (the original 54, plus 15 in pack 3). All fifteen types and all 69 presets are processed by the v0.9.6 plugin. A hard −0.3 dBFS (0.966) safety ceiling sits on the comb, phaser, drive, wah, Bloom Chamber and Tone Bands outputs. Eight hot factory presets are trimmed (see the catalogue below); factory programs that use them sound a little quieter or cleaner, which is intended. Output and Drive figures in this guide were recomputed in v0.9.6 from each effect’s own `formatDisplay` (the same formatter the plugin uses). Edge Drive Output is a linear map from 0–1 onto −24…+12 dB, so Broken Radio’s Output of 0.61 displays as **−2.0dB** (physical −2.04 dB), not 20·log10(0.61). Tone Bands Output is linear −24…+24 dB. Twin Rotor Drive is 0–100%.
 
-Pure Zen also has a separate insert effect (Chorus or Delay) and a dedicated reverb (Hall, Room, or Plate). Those live on the FX page and are described in the user manual. They are not part of this MFX library.
+Xen Plus also has a separate insert effect (Chorus or Delay) and a dedicated reverb (Hall, Room, or Plate). Those live on the FX page and are described in the user manual. They are not part of this MFX library.
 
 The signal order is:
 
@@ -52,7 +52,7 @@ Continuous parameters are smoothed (about 15–25 ms) so they do not zipper. Dis
 
 Every effect except Level Press uses an equal-power dry/wet **Mix**. Level Press uses a linear parallel mix, which is the usual way to blend a compressor, and keeps the dry side aligned with its 1 ms lookahead.
 
-If either slot is set to **Level Press**, Pure Zen reports **1 ms** of latency to the host per active Level Press slot.
+If either slot is set to **Level Press**, Xen Plus reports **1 ms** of latency to the host per active Level Press slot.
 
 The sections below list every parameter with its range, the factory default, and what the display shows at 0, at the default, and at 1. Do not invent values between those points unless a later preset table gives one; the display column is taken from the effect’s own formatter.
 
@@ -574,4 +574,4 @@ Bloom Chamber and Gate Bloom.
 
 ---
 
-*Pure Zen by AC3 Technologies — effects guide, version 0.9.6. Library source: purezen-engine fx/ at commit f7f2fa5 (MFX level pass on 1d9b1ac / 2b329b4). See also MANUAL.md.*
+*Xen Plus by AC3 Technologies — effects guide, version 0.9.6. Library source: purezen-engine fx/ at commit f7f2fa5 (MFX level pass on 1d9b1ac / 2b329b4). See also MANUAL.md.*

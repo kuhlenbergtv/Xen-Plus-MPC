@@ -1,4 +1,4 @@
-# Pure Zen Core wave ROM — attribution
+# Xen Plus Core wave ROM — attribution
 
 This bank (`bank.bin`, 222.1 MB, 1632 waves, 82 groups, 16-bit mono 44.1 kHz) is a
 curated pack of openly licensed recordings. It is **not** a Roland, NI, or
@@ -19,7 +19,7 @@ and the `LICENSE-*.txt` files for the legal texts.
 Salamander Grand Piano by Alexander Holm, licensed under Creative Commons Attribution 3.0 Unported (CC BY 3.0).
 License: https://creativecommons.org/licenses/by/3.0/
 Source: https://github.com/sfzinstruments/SalamanderGrandPiano
-This copy was adapted by AC3 Technologies for Pure Zen (resampled to 16-bit mono 44.1 kHz and reduced in layer count). It is not endorsed by the original author.
+This copy was adapted by AC3 Technologies for Xen Plus (resampled to 16-bit mono 44.1 kHz and reduced in layer count). It is not endorsed by the original author.
 
 The CC BY 3.0 legal code is in `LICENSE-CC-BY-3.0.txt`.
 

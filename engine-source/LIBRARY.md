@@ -1,9 +1,9 @@
-# Pure Zen factory library — v1.1.3
+# Xen Plus factory library — v1.1.3
 
 196 original factory programs in 20 instrument categories, and an 82-group
 Core wave ROM. Every program is a distinct sound: v1.1.3 removed four
 near-duplicate programs (below). Every program and every wave group has a
-category. No Roland or ZENOLOGY names.
+category. No Roland or other third-party names.
 
 ## Removed in v1.1.3 (no duplicate sounds)
 

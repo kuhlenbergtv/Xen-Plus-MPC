@@ -1,4 +1,4 @@
-# Xenology v1.2.8 — user sample loading
+# Xen Plus v1.2.8 — user sample loading
 
 User WAV files dropped into the plugin's Content folder become
 playable library programs at startup. This document records the
@@ -137,7 +137,7 @@ VST2 entry path (`effSetProgram`, `effProcessEvents`,
   legacy_session, library_host).
 * Package gates: version.xml 1.2.8.0 / uiversion 0.1.0.0;
   Q-Link bounds "0 0 0 0" (skins byte-identical to v1.2.7);
-  LICENSE names Xenology / AC3 Technologies; GLIBC ceiling
+  LICENSE names Xen Plus / AC3 Technologies; GLIBC ceiling
   2.27 on both ARM slices, same as shipped. Package assembled by
   surgery on the verified v1.2.7 package: only the two engine
   binaries, plugin.json (version + description) and version.xml

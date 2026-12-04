@@ -1,4 +1,4 @@
-# Pure Zen
+# Xen Plus
 
 **by AC3 Technologies**
 
@@ -6,7 +6,7 @@ A Fourfold instrument for Akai MPC standalone, built with the official MPC Plugi
 
 **Version 0.9.8** (this manual)
 
-Pure Zen is a single-timbral synth and sample instrument. One tone plays at a time on one MPC track. A tone holds common (tone-wide) settings plus up to four **partials**. Each partial is a full voice path: oscillator, pitch, filter, amplifier, envelopes, and two LFOs. The in-product engine name is **Fourfold**.
+Xen Plus is a single-timbral synth and sample instrument. One tone plays at a time on one MPC track. A tone holds common (tone-wide) settings plus up to four **partials**. Each partial is a full voice path: oscillator, pitch, filter, amplifier, envelopes, and two LFOs. The in-product engine name is **Fourfold**.
 
 This build ships **176** original factory programs, a Core wave ROM (optional, about 175 MB), chorus, delay and hall/room/plate reverb, two multi-effect (MFX) slots with **fifteen** types and **69** original presets (all of them processed), performance macros, a four-slot modulation matrix that can also modulate MFX parameters, selectable 12/18/24 dB filter slopes including the Junction analogue-style filter, a 4-stage envelope with an ADSR switch and optional T1–T4 / L0–L4 controls, a 1–9-saw MultiSaw oscillator, two LFOs with fade, offset, rate keyfollow and tempo sync (including LFO 2), a 16-step LFO with a per-step editor, designable drum kits with per-key editing and six compressors (as parameters, not on the touchscreen), FXM colours 1–4 and a dual-mono PCM right wave (the bank itself is still mono — see §6 and §18), per-partial 3-band EQ, key and velocity fades, pitch keyfollow, stretch tuning and soft pedal, MIDI learn, plugin-side program change, user program slots, and an optional Eco quality mode (Quality, as a parameter).
 
@@ -59,7 +59,7 @@ This build ships **176** original factory programs, a Core wave ROM (optional, a
 1. **The plugin zip** — ARM 32-bit and 64-bit binaries, touchscreen skins, and this documentation. A few megabytes.
 2. **The wave-ROM bank zip** (separate, about 175 MB — the v0.4.1 bank). v0.5 uses the same bank as v0.4.1; you do not need a new one if you already joined those parts. If the bank is over an upload limit it may be split into parts; rejoin them first, following the instructions that come with the parts.
 
-If you skip the bank, Pure Zen still loads and plays a built-in virtual-analog sound. Any factory program that uses samples falls back to that sound until the bank is in place.
+If you skip the bank, Xen Plus still loads and plays a built-in virtual-analog sound. Any factory program that uses samples falls back to that sound until the bank is in place.
 
 ### Install from a USB drive or SD card
 
@@ -72,33 +72,33 @@ If you skip the bank, Pure Zen still loads and plays a built-in virtual-analog s
 2. Unzip the plugin zip into that folder. You should get:
 
    ```
-   VST2 Plugins/AC3 Technologies - VST - Pure Zen/
-     VST/pure-zen-arm32.so
-     VST/pure-zen-arm64.so
+   VST2 Plugins/AC3 Technologies - VST - Xen Plus/
+     VST/xen-plus-arm32.so
+     VST/xen-plus-arm64.so
      Plugin Skins/   (or skins/)
      Content/        (after the bank is unzipped)
      plugin.json, INSTALL.txt, …
    ```
 
-3. Unzip the wave-ROM bank into the same plugin folder so that `Content/waves/bank.bin` sits inside `AC3 Technologies - VST - Pure Zen`. Keep `ATTRIBUTION.md` and the LICENSE files next to the bank.
+3. Unzip the wave-ROM bank into the same plugin folder so that `Content/waves/bank.bin` sits inside `AC3 Technologies - VST - Xen Plus`. Keep `ATTRIBUTION.md` and the LICENSE files next to the bank.
 
-4. Eject the drive, put it in the MPC if needed, enable External Plugin Support as above, and restart. Pure Zen appears under **External Plugins**.
+4. Eject the drive, put it in the MPC if needed, enable External Plugin Support as above, and restart. Xen Plus appears under **External Plugins**.
 
 ### Install over the network (optional)
 
-If you have the official MPC Plugin SDK tools and the MPC is on the same network, you can push the built plugin folder with `tools/mpc_remote.py` (see the SDK’s GETTING STARTED). The folder name must stay `AC3 Technologies - VST - Pure Zen`.
+If you have the official MPC Plugin SDK tools and the MPC is on the same network, you can push the built plugin folder with `tools/mpc_remote.py` (see the SDK’s GETTING STARTED). The folder name must stay `AC3 Technologies - VST - Xen Plus`.
 
 `mpc_remote add` and `mpc_remote update` replace the **whole** plugin folder. If your wave-ROM bank is already in that folder, merge or re-add the bank afterwards, or you will lose `Content/waves/bank.bin`.
 
 ### After updating
 
-Re-add Pure Zen on any existing tracks so the new screens and programs load.
+Re-add Xen Plus on any existing tracks so the new screens and programs load.
 
 ---
 
 ## 2. Quick start
 
-1. Create or select a track and load **Pure Zen** from External Plugins.
+1. Create or select a track and load **Xen Plus** from External Plugins.
 2. On the **PLAY** page, tap a **Category** button and turn **Sound** (Q12) to choose a factory program (or use the MPC’s program list) — start with something simple such as **Init Tone**, **River Ivory** (Piano), or **Simple Saw** (Synth). The list is grouped by category.
 3. Play the MPC pads or a MIDI keyboard. You should hear sound. If a sample-based program is thin or clearly synthetic, check that `Content/waves/bank.bin` is in the plugin folder and restart.
 4. Go to the **PLAY** page. Raise **Volume** if needed (it is an output trim in dB). Try **Cutoff**, **Reso**, **Attack**, and **Release** — these are performance macros that offset the tone without rewriting every partial by hand — and **Vibrato**, which adds LFO 1 pitch movement. The **Category** buttons jump to the first program in that category; **Sound** steps through that category and **Program** steps through all 196 (labels are `Category: Name`).
@@ -123,7 +123,7 @@ The header keeps the program name, its category, Quality and `PROGRAM nnn / 196`
 
 From v0.9.2 this instrument has **three** function-key pages: **PLAY**, **SOUND** and **FX**. Each page is deliberately light. Every parameter from earlier versions is still there (append-only; 868 in v1.0.1), still works inside factory programs, and still saves with the session. Only the on-screen set is smaller.
 
-From **v0.9.5** those three pages use a charcoal software-synth-style editor: an identity header inside the 1280×628 tab (the **AC3 TECHNOLOGIES** wordmark, **PURE ZEN**, an Init Tone / category bay, a live **QUALITY** readout of parameter 291, and **PROGRAM nnn / 176**), a left rail for PLAY / SOUND / FX, and **PART 1–4** tabs on SOUND that write the existing Partial parameter (param 17, still Q5). The function keys still switch pages; the rail is a visual indicator of the current page. From **v0.9.6** the program name and the PROGRAM index in the header are live Labels (parameters 864 and 865); in v0.9.5 they were baked into the background. Graphics are original (Titillium Web); there are no Roland or ZENOLOGY names, logos or assets. Q-Link assignments are unchanged from v0.9.4. From **v0.9.7** each on-screen control shows its Screen-Mode Q-Link caption (Q13, Q9, and so on) on the tab; the left-rail PLAY / SOUND / FX labels are still a visual indicator — the function keys switch pages.
+From **v0.9.5** those three pages use a charcoal software-synth-style editor: an identity header inside the 1280×628 tab (the **AC3 TECHNOLOGIES** wordmark, **XEN PLUS**, an Init Tone / category bay, a live **QUALITY** readout of parameter 291, and **PROGRAM nnn / 176**), a left rail for PLAY / SOUND / FX, and **PART 1–4** tabs on SOUND that write the existing Partial parameter (param 17, still Q5). The function keys still switch pages; the rail is a visual indicator of the current page. From **v0.9.6** the program name and the PROGRAM index in the header are live Labels (parameters 864 and 865); in v0.9.5 they were baked into the background. Graphics are original (Titillium Web); there are no Roland or other third-party names, logos or assets. Q-Link assignments are unchanged from v0.9.4. From **v0.9.7** each on-screen control shows its Screen-Mode Q-Link caption (Q13, Q9, and so on) on the tab; the left-rail PLAY / SOUND / FX labels are still a visual indicator — the function keys switch pages.
 
 From **v1.0.0** the 176 factory programs are grouped by instrument category in the host program list, and PLAY has a **Library** row: **Category** (parameter 867, Q11) jumps to the first program in that category, and **Program** (parameter 866, Q12) selects among all 176. The header category kicker under the program name is live (parameter 38). You can still use the MPC’s own program list; names there stay the original short titles (`River Ivory`) so they fit the 24-character host limit. A full list, with counts, is in `LIBRARY.md`. Sessions from v0.9.9 still load the same sound. From **v1.0.1**, a project saved in v0.9.9 or earlier has its old program number mapped onto the new list by name, so the header and Program menu show the right program, and if the host re-sends the saved number the right program stays selected. **v1.0.2** makes that redirect one-shot: it closes after 2 seconds, or when you pick another program, so later picks from the program list play what they show. Program *numbers* in the host list have still moved because the bank is grouped, so when you pick a program yourself, pick it by name or use Category + Program. Six programs were recategorised (audio unchanged): Ledger Clavi and Harpsichord Study to Keys/EP; Steel Porch, Worn Six-String, Thumb And Wire and Strumstick Porch to Guitar. Wave IDs are unchanged; the Part PCM menu now shows `Category: Group`.
 
@@ -439,7 +439,7 @@ The original ten MFX types have **no tempo sync**. Rate knobs are in Hz (or the 
 
 The **Eighth Chop** Slice Gate preset is applied at 1/8-note (Rate 0.3125, the 0.5-beat step of the sync table). The vendor file stores Rate 0.50 (2/3 of a beat); the plugin overrides it when the preset is applied, without editing the vendor library.
 
-If either slot is set to **Level Press**, Pure Zen reports **1 ms** of latency to the host per active Level Press slot (the effect’s lookahead). The dry side of that effect’s Mix is delayed by the same amount so dry and wet stay aligned.
+If either slot is set to **Level Press**, Xen Plus reports **1 ms** of latency to the host per active Level Press slot (the effect’s lookahead). The dry side of that effect’s Mix is delayed by the same amount so dry and wet stay aligned.
 
 ### The fifteen shipping MFX types
 
@@ -660,7 +660,7 @@ Already-sounding notes keep the quality they were started with. Change Quality, 
 
 Use **Voices** (Light / Mid / Heavy) as your first CPU control. Light is the safest cap on a busy track.
 
-If a processing block overruns **85%** of real time, Pure Zen fades out the oldest *released* voices (about 8 ms) so the next block is cheaper. **Held notes are left alone.** If you still hear crackles, that safety net has nothing eligible to shed — switch to Eco, lower Voices, thin the tone, or use fewer MFX slots.
+If a processing block overruns **85%** of real time, Xen Plus fades out the oldest *released* voices (about 8 ms) so the next block is cheaper. **Held notes are left alone.** If you still hear crackles, that safety net has nothing eligible to shed — switch to Eco, lower Voices, thin the tone, or use fewer MFX slots.
 
 ### Practical tips for the MPC
 
@@ -671,7 +671,7 @@ This build has not been tested on a real MPC. Desktop simulator figures are only
 - Four partials, 24 dB slopes, MultiSaw, and two busy MFX slots all add up. Eco is the fastest way to keep a dense part playable.
 - **Open Ah Choir**, **Distant Vespers**, and **Octave Choir** are among the heavier factory programs. In v0.4, Open Ah Choir no longer uses unison (its two partials were already panned). Try them with Eco on and off (Quality is a parameter, not on the touchscreen) and watch the meter. The factory **Tri2 Lead** program already has Eco on, because Tri 2 in Full is costly.
 - Sample-based programs need the wave ROM. If the bank is missing they still play, but as virtual-analog fallback, which is a different (usually cheaper) sound, not a missing-file silence.
-- After a plugin update, re-add Pure Zen on existing tracks.
+- After a plugin update, re-add Xen Plus on existing tracks.
 
 Factory drum-kit programs (**Acoustic Kit**, **Percussion Rack**, **Hat Closet**, and **Studio Kit**) are in the Perc category. Eco paths are used inside MultiSaw, Tri 2, the ladder filter, and Junction, on heavy or unison-side voices and whenever Quality is Eco. Junction Full is about 4.5× the Ladder at mid or high resonance (~19 µs per voice on a desktop, not an MPC figure), and about twice as fast at zero resonance, with the same sound. A four-note Junction Pad chord in Full was 4.80% of one desktop core (eight voices); in this build, any tone that uses Junction is capped at **four** voices when Quality is Full, which brings that case to about 2.4%. Eco keeps the programmed voice limit. The factory **Junction Lead** and **Junction Pad** programs still ship Eco — leave them there unless you have the CPU to spare, then play a new note after you switch Quality.
 
@@ -801,7 +801,7 @@ Tine Evening, FM Parlour, Suitcase Glow, Warm Tine, Tremolo Tine
 
 ## 15. Wave ROM and licenses
 
-The Core bank is `Content/waves/bank.bin`: **175.09 MB** (183,598,326 bytes), **1169 waves**, **60 groups**, packed as 16-bit mono 44.1 kHz. It is memory-mapped once and shared by every Pure Zen instance on the machine. This is the v0.4.1 bank (loop seams, TineEP tuning, and ensemble-string levels); v0.5 does not need a newer one.
+The Core bank is `Content/waves/bank.bin`: **175.09 MB** (183,598,326 bytes), **1169 waves**, **60 groups**, packed as 16-bit mono 44.1 kHz. It is memory-mapped once and shared by every Xen Plus instance on the machine. This is the v0.4.1 bank (loop seams, TineEP tuning, and ensemble-string levels); v0.5 does not need a newer one.
 
 If the bank is missing, the engine falls back to built-in virtual-analog.
 
@@ -820,7 +820,7 @@ The Grand group is adapted from **Salamander Grand Piano by Alexander Holm**, li
 - License: https://creativecommons.org/licenses/by/3.0/
 - Source: https://github.com/sfzinstruments/SalamanderGrandPiano
 
-This copy was adapted by AC3 Technologies for Pure Zen (resampled to 16-bit mono 44.1 kHz and reduced in layer count). It is not endorsed by the original author.
+This copy was adapted by AC3 Technologies for Xen Plus (resampled to 16-bit mono 44.1 kHz and reduced in layer count). It is not endorsed by the original author.
 
 The other groups are CC0 1.0 (VSCO-2-CE, VCSL, Meta Steel Guitar, FreePats Upright Piano KW), plus original synthesised waves. Courtesy credits are in `Content/waves/ATTRIBUTION.md`. See also `MANIFEST.md` and `LICENSE` next to the bank. Those licenses govern the recordings.
 
@@ -980,7 +980,7 @@ Desktop checks in this release include new `fx_sw_load_test` and `userbank_round
 
 v0.9.5 is a touchscreen and MFX-level release on v0.9.4. Parameters and programs are unchanged (864 parameters, append-only; 176 factory programs). Sessions from v0.5 through v0.9.4 still load. `Plugin::LoadGuard` behaviour is unchanged.
 
-The three pages — PLAY, SOUND and FX — are drawn as a charcoal software-synth-style editor. The identity header sits at the top of the 1280×628 tab (the host still draws its own 110 px bar above that), with the AC3 TECHNOLOGIES wordmark, PURE ZEN, an Init Tone / category bay, a live QUALITY readout, and PROGRAM nnn / 176. A left rail marks the current page; the function keys still switch tabs. On SOUND, PART 1–4 tabs on the rail write param 17 (Q5) and replace the Partial knob. Volume, Attack, Release, the Part ADSR, Rev Send and FX Mix are knobs, matching the rest of the editor. Font is Titillium Web. Art is original; there are no Roland or ZENOLOGY names, logos or assets. Q-Link assignments are the same as v0.9.4.
+The three pages — PLAY, SOUND and FX — are drawn as a charcoal software-synth-style editor. The identity header sits at the top of the 1280×628 tab (the host still draws its own 110 px bar above that), with the AC3 TECHNOLOGIES wordmark, XEN PLUS, an Init Tone / category bay, a live QUALITY readout, and PROGRAM nnn / 176. A left rail marks the current page; the function keys still switch tabs. On SOUND, PART 1–4 tabs on the rail write param 17 (Q5) and replace the Partial knob. Volume, Attack, Release, the Part ADSR, Rev Send and FX Mix are knobs, matching the rest of the editor. Font is Titillium Web. Art is original; there are no Roland or other third-party names, logos or assets. Q-Link assignments are the same as v0.9.4.
 
 Known limits of this skin: the Init Tone name and the PROGRAM index in the header do not update when you change program (the MPC’s own program list is the live name). The left-rail PLAY / SOUND / FX labels are not themselves tappable. Q-Link captions are not painted on the device UI — the firmware does not draw them.
 
@@ -1057,7 +1057,7 @@ v0.9.7 sits on v0.9.6 and is aimed at three known limits of that release, plus t
 
 **The left rail still cannot switch pages.** The TUI action list is only `Q-Link`, `Show Overlay`, `Toggle Switch` and `Focus Lost`. None of those tell the MPC to change a function-key tab. A Button can only write a plugin parameter (as PART 1–4 already do for param 17). `Local/` handles are UI-only and stay on the current tab. The plugin has no host opcode that selects a tab. Folding the three pages into one tab with a local page parameter would make the rail work, but it would take page switching away from the function keys, which is how the MPC is meant to change tabs. So the PLAY / SOUND / FX labels stay a visual indicator; use the function keys.
 
-**The remaining FX auto-enable gap is still there, and it cannot be closed without a timing guess or a change in live behaviour.** A host that writes only a *new* FX Type, never sends the FX switch, and is not inside LoadGuard, still looks like a live Type edit and will turn the insert on. v0.9.7 re-checked the SDK for a non-timing origin, including the idea of auto-enabling only while a Pure Zen page is focused and only after a UI or Q-Link gesture the plugin can observe:
+**The remaining FX auto-enable gap is still there, and it cannot be closed without a timing guess or a change in live behaviour.** A host that writes only a *new* FX Type, never sends the FX switch, and is not inside LoadGuard, still looks like a live Type edit and will turn the insert on. v0.9.7 re-checked the SDK for a non-timing origin, including the idea of auto-enabling only while a Xen Plus page is focused and only after a UI or Q-Link gesture the plugin can observe:
 
 - Every change arrives as `setParameter(index, value)`, with no origin flag.
 - `audioMasterBeginEdit` / `EndEdit` are plugin-to-host, not the other way around. The MPC draws the touchscreen itself, so the plugin never sees a touch or a Q-Link turn begin.
@@ -1096,7 +1096,7 @@ Desktop checks in this release include `validate.py`, the existing plugin tests,
 
 ---
 
-*Pure Zen by AC3 Technologies — Fourfold instrument, version 0.9.9. Software MIT; wave ROM under the licenses in Content/waves. DSP and FX library notes use purezen-engine at commit f7f2fa5 (MFX level pass on 1d9b1ac / 2b329b4), vendored from that commit, not the working tree.*
+*Xen Plus by AC3 Technologies — Fourfold instrument, version 0.9.9. Software MIT; wave ROM under the licenses in Content/waves. DSP and FX library notes use purezen-engine at commit f7f2fa5 (MFX level pass on 1d9b1ac / 2b329b4), vendored from that commit, not the working tree.*
 
 ## v1.0.1
 
@@ -1116,11 +1116,11 @@ v1.1.3 removes every pop-up and list window, puts the library on the PLAY page, 
 
 v1.1.1 fixes the Program menu on the PLAY page. In v1.1.0 the menu still listed the original 176 names against 200 programs, so a pick from it could open a different program than the one shown, and programs 177–200 could not be reached from it. The menu now lists all 200 programs in order, and a new build check fails if any menu's labels ever disagree with its parameter. It also sends display updates only after the plugin's internal program bookkeeping is released, which removes a possible freeze with hosts that hold a lock around both program changes and display updates; picking a program right after opening a pre-v1.0.0 project now always plays that pick; and the new looped waves (v1.1.0 groups 60–81) have their DC offset removed, which mostly affects Pulse Strings. The original 176 programs still render bit-identically to v1.0.3, and the original 1,169 waves are byte-for-byte unchanged. Parameters (868), Q-Links and the 3 pages are unchanged. The painted header version reads **v1.1.1**.
 
-**Automation note (since v1.1.0).** The Program menu and the four PCM wave menus grew (176 to 200 programs, 60 to 82 waves). Saved projects are unaffected, because Pure Zen restores these by their stored value. Host automation lanes or parameter-only snapshots recorded on these five menus in v1.0.x store a 0–1 position, which now points at a different entry; re-record those lanes.
+**Automation note (since v1.1.0).** The Program menu and the four PCM wave menus grew (176 to 200 programs, 60 to 82 waves). Saved projects are unaffected, because Xen Plus restores these by their stored value. Host automation lanes or parameter-only snapshots recorded on these five menus in v1.0.x store a 0–1 position, which now points at a different entry; re-record those lanes.
 
 ## v1.1.2
 
-v1.1.2 fixes the pop-up menus, which opened empty on the MPC. The **Program**, **Category** (PLAY) and **M1 Preset** (FX) fields used the MPC's built-in menu (MenuOverlay). The MPC fills that menu only for its own instruments and never asks an external VST2 plugin for its choices, so the menu always opened empty. The 200 names added to the skin in v1.1.1 couldn't fix this, because the MPC doesn't read them for that menu. Each field now opens a full-screen list that Pure Zen draws itself:
+v1.1.2 fixes the pop-up menus, which opened empty on the MPC. The **Program**, **Category** (PLAY) and **M1 Preset** (FX) fields used the MPC's built-in menu (MenuOverlay). The MPC fills that menu only for its own instruments and never asks an external VST2 plugin for its choices, so the menu always opened empty. The 200 names added to the skin in v1.1.1 couldn't fix this, because the MPC doesn't read them for that menu. Each field now opens a full-screen list that Xen Plus draws itself:
 
 - Tap the field (or press Enter on it) to open the list. The current choice is lit.
 - Tap a choice to select it, and the list closes. Tap **X** at the top right to close without a change. Tapping the choice that is already lit does nothing, so use X.

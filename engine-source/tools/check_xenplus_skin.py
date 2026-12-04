@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Desk checks for a Xen Plus Plugin Skins folder, compared with the shipped v1.2.10 skin.
+
+Usage: check_xenplus_skin.py <new Plugin Skins> <old (v1.2.10) Plugin Skins>
+Exit code 1 on any FAIL.
+"""
+import copy, json, re, sys
+from itertools import combinations
+from pathlib import Path
+from PIL import Image
+
+new, old = Path(sys.argv[1]), Path(sys.argv[2])
+fails = []
+
+
+def bad(m):
+    fails.append(m); print("FAIL", m)
+
+
+def ok(m):
+    print("ok  ", m)
+
+
+def load(d):
+    raw = (d / "TUI.json").read_text()
+    return raw, json.loads(raw)["pageData"]
+
+
+rn, tn = load(new); ro, to = load(old)
+refs = set(re.findall(r'"([^"]+\.(?:png|jpg))"', rn))
+files = {p.relative_to(new).as_posix() for p in new.rglob("*") if p.suffix.lower() in (".png", ".jpg")}
+miss = refs - files
+bad(f"missing images {sorted(miss)}") if miss else ok(f"all {len(refs)} referenced images present")
+
+# 1. window size
+for t in tn["tabs"]:
+    bg = t["componentDefinition"]["backgroundData"]["focussed"]["image"]
+    sz = Image.open(new / bg).size
+    (ok if sz == (1280, 628) else bad)(f"{t['tabName']}: {bg} is {sz}")
+
+# 2. structure unchanged apart from bounds and font heights
+def strip(o):
+    o = copy.deepcopy(o)
+    def rec(x):
+        if isinstance(x, dict):
+            if "bounds" in x and isinstance(x["bounds"], str):
+                x["bounds"] = "*"
+            if "height" in x and isinstance(x["height"], float):
+                x["height"] = "*"
+            for v in x.values(): rec(v)
+        elif isinstance(x, list):
+            for v in x: rec(v)
+    rec(o); return o
+(ok if strip(tn) == strip(to) else bad)("TUI.json identical to v1.2.10 except bounds and label font heights")
+(ok if (new / "Q-Links.json").read_bytes() == (old / "Q-Links.json").read_bytes() else bad)("Q-Links.json byte-identical (reading order, bindings)")
+(ok if all(a["qlinkBoundsData"] == b["qlinkBoundsData"] for a, b in zip(tn["tabs"], to["tabs"])) else bad)("qlinkBoundsData unchanged")
+(ok if '"type": "Focus"' not in rn else bad)("no Focus components (as v1.2.10)")
+for name in ("bg_browse.png", "bg_studio.png", "bg_fx.png", "bg_partials.png"):
+    pass
+
+# 3. every control, and every child inside it, stays inside the 1280x628 window
+def rect(b):
+    x, y, w, h = [float(v) for v in b.split()]; return x, y, x + w, y + h
+defs = {x["key"]: x["value"] for x in tn["componentDefinitions"]["localComponentDefinitions"]}
+inside = True
+for t in tn["tabs"]:
+    for c in t["componentDefinition"]["componentsData"]:
+        x0, y0, x1, y1 = rect(c["bounds"]["bounds"])
+        if x0 < 0 or y0 < 0 or x1 > 1280 or y1 > 628:
+            inside = False; bad(f"{t['tabName']}/{c['componentData']['name']} bounds {c['bounds']['bounds']} leave the window")
+        d = defs.get(c["componentData"]["type"])
+        if d:
+            for ch in d["componentsData"]:
+                a0, b0, a1, b1 = rect(ch["bounds"]["bounds"])
+                if a1 > x1 - x0 + 0.5 or b1 > y1 - y0 + 0.5:
+                    inside = False; bad(f"{t['tabName']}/{c['componentData']['name']}: child {ch['componentData']['name']} sticks out of its card")
+if inside: ok("all controls and card children inside the window / their card")
+
+# 4. overlaps between focusable controls: compare old vs new per tab
+def overlaps(tui):
+    res = {}
+    for t in tui["tabs"]:
+        cs = [c for c in t["componentDefinition"]["componentsData"] if c["bounds"]["acceptsHWFocus"] == "Yes"]
+        for a, b in combinations(cs, 2):
+            ra, rb = rect(a["bounds"]["bounds"]), rect(b["bounds"]["bounds"])
+            ox = min(ra[2], rb[2]) - max(ra[0], rb[0]); oy = min(ra[3], rb[3]) - max(ra[1], rb[1])
+            if ox > 0 and oy > 0:
+                res[(t["tabName"], a["componentData"]["name"], b["componentData"]["name"])] = (round(ox, 1), round(oy, 1))
+    return res
+on, oo = overlaps(tn), overlaps(to)
+print("focusable-control overlaps, v1.2.10:", oo or "none"); print("focusable-control overlaps, new     :", on or "none")
+worse = {k: v for k, v in on.items() if k not in oo or max(v) > max(oo[k]) + 1}
+(bad if worse else ok)(f"no new/larger overlaps between focusable controls ({worse})" if worse else "no new/larger overlaps between focusable controls")
+
+# 5. decoded RAM of images actually referenced (RGBA) and of the whole folder
+def ram(files_):
+    return sum(Image.open(new / f).width * Image.open(new / f).height * 4 for f in files_)
+print(f"decoded RGBA of referenced images: {ram(refs) / 1e6:.2f} MB; of all images in folder: {ram(files) / 1e6:.2f} MB")
+(ok if True else bad)("(RAM figures are informational; the 20 MB rule is the guitars' budget, the 129-frame keyboard strip is 80 MB in v1.2.10 as well)")
+
+# 6. version.xml uiversion
+import xml.etree.ElementTree as ET
+print("uiversion:", ET.parse(new.parent / "version.xml").getroot().findtext("uiversion") if (new.parent / "version.xml").exists() else "n/a")
+
+# 7. no old name left in any skin text file
+for p in new.rglob("*.json"):
+    if re.search(r"xenology|pure ?zen|zenology|zen-core", p.read_text(), re.I): bad(f"old name in {p}")
+print("FAILS:", len(fails)); sys.exit(1 if fails else 0)

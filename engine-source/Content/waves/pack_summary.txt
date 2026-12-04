@@ -1,7 +1,7 @@
 waves 1169
-size 183598326
+size 183325798
 group 0 Upright 66 16.85MB
-group 1 Grand 120 48.92MB
+group 1 Grand 120 48.84MB
 group 2 SteelGtr 126 25.28MB
 group 3 EnsStr 38 2.50MB
 group 4 Pizzicato 29 2.85MB
@@ -14,11 +14,11 @@ group 10 Bassoon 23 1.53MB
 group 11 Trumpet 20 1.32MB
 group 12 Horn 19 1.23MB
 group 13 Trombone 22 1.49MB
-group 14 Harp 23 5.02MB
+group 14 Harp 23 4.91MB
 group 15 Marimba 10 1.78MB
 group 16 Organ 13 0.75MB
 group 17 ReedTenor 32 2.06MB
-group 18 Kalimba 25 3.78MB
+group 18 Kalimba 25 3.72MB
 group 19 Tubes 10 3.36MB
 group 20 Glock 6 1.36MB
 group 21 BassDrum 4 0.57MB
@@ -69,14 +69,14 @@ group 63 DriveGtr 24 1.52MB  FreePats (CC0)
 group 64 TineEP2 38 7.03MB  AC3 Technologies original render (Meridian engine)
 group 65 ReedEP 34 5.72MB  AC3 Technologies original render (Meridian engine)
 group 66 FMEP 38 6.39MB  AC3 Technologies original render (Meridian engine)
-group 67 WheelRock 21 1.38MB  AC3 Technologies original render (Meridian engine)
-group 68 WheelJazz 21 1.33MB  AC3 Technologies original render (Meridian engine)
-group 69 AnaBass 20 1.05MB  AC3 Technologies original render (Meridian engine)
-group 70 GrowlBass 20 1.13MB  AC3 Technologies original render (Meridian engine)
-group 71 SawLead 16 1.05MB  AC3 Technologies original render (Meridian engine)
-group 72 SawPad 16 0.98MB  AC3 Technologies original render (Meridian engine)
-group 73 PWMStr 16 1.30MB  AC3 Technologies original render (Meridian engine)
-group 74 VoxPadWT 16 0.99MB  AC3 Technologies original render (Meridian engine)
+group 67 WheelRock 21 1.24MB  AC3 Technologies original render (Meridian engine)
+group 68 WheelJazz 21 1.22MB  AC3 Technologies original render (Meridian engine)
+group 69 AnaBass 20 1.25MB  AC3 Technologies original render (Meridian engine)
+group 70 GrowlBass 20 1.29MB  AC3 Technologies original render (Meridian engine)
+group 71 SawLead 16 0.95MB  AC3 Technologies original render (Meridian engine)
+group 72 SawPad 16 1.00MB  AC3 Technologies original render (Meridian engine)
+group 73 PWMStr 16 0.98MB  AC3 Technologies original render (Meridian engine)
+group 74 VoxPadWT 16 1.09MB  AC3 Technologies original render (Meridian engine)
 group 75 SynBras2 12 0.78MB  FreePats (CC0)
 group 76 AkSaw 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)
 group 77 AkSquare 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)
@@ -84,3 +84,13 @@ group 78 AkVoice 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstran
 group 79 AkChip 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)
 group 80 AkFM 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)
 group 81 AkOver 15 0.63MB  AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand)
+group 82 ZP500-Air_Choir 10 0.98MB  Zen-Plus 500 Preset Bank (Wallace, synthesized)
+group 83 ZP500-Analog_Lead 10 0.98MB  Zen-Plus 500 Preset Bank (Wallace, synthesized)
+group 84 ZP500-Crystal_Bell 10 1.68MB  Zen-Plus 500 Preset Bank (Wallace, synthesized)
+group 85 ZP500-Felt_Piano 10 0.98MB  Zen-Plus 500 Preset Bank (Wallace, synthesized)
+group 86 ZP500-Metal_Perc 10 1.68MB  Zen-Plus 500 Preset Bank (Wallace, synthesized)
+group 87 ZP500-Round_Bass 10 0.98MB  Zen-Plus 500 Preset Bank (Wallace, synthesized)
+group 88 ZP500-Soft_Strings 10 0.98MB  Zen-Plus 500 Preset Bank (Wallace, synthesized)
+group 89 ZP500-Velvet_EP 10 0.98MB  Zen-Plus 500 Preset Bank (Wallace, synthesized)
+group 90 ZP500-Warm_Pad 10 0.98MB  Zen-Plus 500 Preset Bank (Wallace, synthesized)
+group 91 ZP500-Wood_Mallet 10 1.68MB  Zen-Plus 500 Preset Bank (Wallace, synthesized)

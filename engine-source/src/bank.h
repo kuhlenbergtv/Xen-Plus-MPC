@@ -118,7 +118,7 @@ struct SampleBank {
         std::fclose(f);
 
         if (std::memcmp(base, "PZBN001", 7) != 0) {
-            error = "not a Pure Zen bank."; close(); return false;
+            error = "not a Xen Plus bank."; close(); return false;
         }
         std::memcpy(&sr, base + 8, 4);
         std::memcpy(&count, base + 12, 4);

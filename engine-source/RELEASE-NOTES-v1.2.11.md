@@ -1,0 +1,62 @@
+# Xen Plus v1.2.11 — renamed, borderless touchscreen
+
+## Rename
+The instrument is now **Xen Plus** (it was called Xenology from v1.2.8 to v1.2.10). The name is
+changed everywhere the host looks, as the v1.2.9 lesson requires:
+
+| Where | Before | Now |
+| --- | --- | --- |
+| `src/product.h` kName / kFullName | XENOLOGY | Xen Plus / Xen Plus by AC3 Technologies |
+| `src/product.h` kFolder | AC3 Technologies - VST - XENOLOGY | AC3 Technologies - VST - Xen Plus |
+| `src/product.h` kSlug (names the .so files) | xenology | xen-plus |
+| binaries | xenology-arm32.so / xenology-arm64.so | xen-plus-arm32.so / xen-plus-arm64.so |
+| `plugin.json` name, file32, file64 | XENOLOGY, xenology-… | Xen Plus, xen-plus-… |
+| header art in every page background | XENOLOGY | XEN PLUS |
+| docs, LICENSE, Content/waves notices | Xenology / Pure Zen | Xen Plus |
+
+The plugin ID (`PuZn`) is unchanged, so existing projects load into Xen Plus.
+Internal source names (class `PureZen`, `purezen-dsp`/`purezen-fx` folders, source comments) and
+git history are untouched; they are not shown to users.
+
+**Install note:** delete the old `AC3 Technologies - VST - XENOLOGY` folder before installing, and
+move any WAVs from its `Content/user/samples` into the new folder.
+
+## Touchscreen
+The page backgrounds had a dark outer border: a 4 px near-black margin, a 2 px light highlight
+stroke along the top and left edge, and rounded corners of about 12 px, all inside the 1280×628
+window. Every page now zooms in 2 % (about the horizontal centre, anchored at the top, because the
+top row of knobs starts at y = 4), which pushes that border outside the window. The remaining gap
+between the panels and the window edge is 7–10 px.
+
+- Header text ("AC3 TECHNOLOGIES", "XEN PLUS", "FOUR-PARTIAL WORKSTATION") is re-drawn crisp at the new
+  scale; the rest of each background is a Lanczos resample of the v1.2.10 background.
+- Every control moves with the zoom. Cards, knob film strips, chevrons, labels and the keyboard image
+  are scaled by 1.02 through their bounds and font heights (the firmware draws them to size); button
+  bitmaps keep their own pixels and are re-centred.
+- TUI.json is otherwise identical to v1.2.10 (including the no-popup Program/FX controls); Q-Links.json,
+  qlinkBoundsData, parameter handles and `uiversion` are unchanged.
+- Stale, unreferenced images that still carried the old name (`approved-studio-mockup.png`,
+  `bg_play.png`, `bg_sound.png`, and the four `*-ui-preview.png`) are removed from the skin.
+- `tools/make_xenplus_skin.py` reproduces the skin from the v1.2.10 Plugin Skins folder;
+  `tools/check_xenplus_skin.py` runs the desk checks; `tools/preview_tab.py` renders a stand-in preview.
+  `engine-source/skins/` now holds the shipped skin (the older generator scripts `make_skins.py`,
+  `make_studio_ui.py` and `render_preview.py` describe the v1.1.x skin and are no longer the source).
+
+## Audio and engine
+Source unchanged except the product identity strings (and the "not a Xen Plus bank." error text).
+Verified against the shipped v1.2.10 engine (xenology-arm64.so), both run under qemu-aarch64:
+
+- Parameter dump (host_sim `dump`): 871 parameters and 926 program names identical; only `name`
+  (XENOLOGY -> Xen Plus) and `version` (1209 -> 1211) differ.
+- SDK validator (`tools/validate.py`): 0 errors, 0 warnings; the name in plugin.json matches the binary.
+- Render of all 926 factory programs (4-note chord, 0.5 s held + 0.25 s release, one fresh process per
+  program): 568 programs are bit-identical. The other 358 differ, but every one of them also differs
+  between two runs of the *shipped* v1.2.10 engine and/or between two runs of the new engine (258 and 208
+  of the 358 respectively); none is stable-but-different. The engine is not run-to-run deterministic
+  under emulation (an elapsed-time quality governor in `engine.h` reads `steady_clock`), as the v1.2.9
+  notes already recorded for 7 programs. Peak levels are the same.
+- Build: `python3 tools/build.py engine-source --target all` (stock SDK framework, zig). The final
+  binaries are xen-plus-arm32.so sha256 e3120665e3d9eaa40df58729026dc48dbc377780287fd5baa399ce755d4ce3c8 and
+  xen-plus-arm64.so sha256 e79e142799402edc76b9a872aa6a512f2e7d0927dd90c1739d5fc798e3710b9f.
+  (The shipped v1.2.10 binaries were built against a different SDK framework copy, so the new binaries are
+  not byte-identical to them; the parameter dump and renders above are the equivalence evidence.)

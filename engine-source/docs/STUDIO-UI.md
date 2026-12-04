@@ -1,6 +1,6 @@
-# Pure Zen STUDIO screen
+# Xen Plus STUDIO screen
 
-The approved visual concept is saved at `assets/approved-studio-mockup.png`.
+The approved visual concept mockup (assets/approved-studio-mockup.png) was removed in v1.2.11 because it still showed the previous product name.
 The MPC skin is an original 1280x628 adaptation for the host surface. It uses
 three working panels, a four-part selector, 18 live edit controls, and eight
 on-screen controls bound to the same parameters as the Screen Mode Q-Links.

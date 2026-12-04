@@ -1,5 +1,5 @@
 #pragma once
-// Xenology v1.2.3 factory programs (130) — recovered from the shipped
+// Xen Plus v1.2.3 factory programs (130) — recovered from the shipped
 // v1.2.5 engine binary. The v1.2.3 engine source was lost; these programs'
 // parameter vectors were read back through the plugin's own VST2 interface
 // (effSetProgram + getParameter, %.9g) and inverted to plain values with

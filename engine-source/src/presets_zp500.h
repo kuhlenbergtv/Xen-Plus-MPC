@@ -1,5 +1,5 @@
 #pragma once
-// Xenology v1.2.6 -- Zen-Plus 500 conversion (Wallace's SFZ bank, Nov 26 2026).
+// Xen Plus v1.2.6 -- Zen-Plus 500 conversion (Wallace's SFZ bank, Nov 26 2026).
 // 500 factory programs converted from the Zen-Plus-500-Preset-Bank SFZ set:
 // one PCM partial per program on the preset's timbre group (bank groups
 // 82-91, appended in v1.2.6). Table values are SFZ-native (seconds, dB, Hz,

@@ -1,15 +1,15 @@
-# Pure Zen by AC3 Technologies
+# Xen Plus by AC3 Technologies
 
 A Fourfold instrument for Akai MPC standalone, built with the official
 MPC Plugin SDK. Version 1.1.3.
 
-Pure Zen is an original instrument. It recreates *behaviour* of a modern
+Xen Plus is an original instrument. It recreates *behaviour* of a modern
 multi-partial rompler/synth — not a particular company's samples, art,
 waveforms, effects, or names. The in-product engine name is **Fourfold**.
 
 **Studio UI source update (unreleased):** `tools/make_skins.py` now generates a
-single 1280×628 **STUDIO** screen adapted from the approved Pure Zen mockup.
-Its controls are live MPC components tied to Pure Zen parameters; the partial
+single 1280×628 **STUDIO** screen adapted from the approved Xen Plus mockup.
+Its controls are live MPC components tied to Xen Plus parameters; the partial
 selector and eight on-screen Q-Link slots are mapped in `skins/Q-Links.json`.
 Generate it with `MPC_SDK=/path/to/mpc-plugin-builder-sdk python3 tools/make_skins.py`.
 This is source UI work and has not yet been packaged or tested on an MPC.
@@ -25,7 +25,7 @@ DC fix (less low thump, same level as v1.1.0). See
 
 **v1.1.2** fixed the empty pop-up menus. The MPC's own menu opens
 empty for an external plugin, so the Program, Category and M1 Preset
-fields now open full-screen lists that Pure Zen draws itself. Program
+fields now open full-screen lists that Xen Plus draws itself. Program
 lists all 200 programs over 4 pages. Tap a choice to pick it, or tap X
 to close the list. See `RELEASE-NOTES-v1.1.2.md`.
 
@@ -260,11 +260,11 @@ factory audio (matched by name) are unchanged from v0.9.9.
 
 - A charcoal three-page touchscreen in the style of a software-synth editor:
   an identity header inside the 1280×628 tab (AC3 TECHNOLOGIES wordmark,
-  PURE ZEN, an Init Tone / category bay, a live QUALITY readout of
+  XEN PLUS, an Init Tone / category bay, a live QUALITY readout of
   parameter 291, and PROGRAM nnn/176), a left rail for PLAY / SOUND / FX,
   and PART 1–4 tabs on SOUND that write the existing Partial parameter
   (param 17, Q5). The function keys still switch pages. Original art and
-  Titillium Web only — no Roland or ZENOLOGY names, logos or assets.
+  Titillium Web only — no Roland or other third-party names, logos or assets.
   Q-Link assignments are unchanged. The Init Tone name and the PROGRAM
   index in the header are baked visuals; the live program name still
   comes from the MPC’s own list.
@@ -306,7 +306,7 @@ The Grand group is adapted from **Salamander Grand Piano by Alexander Holm**,
 licensed under Creative Commons Attribution 3.0 Unported (CC BY 3.0).
 License: https://creativecommons.org/licenses/by/3.0/
 Source: https://github.com/sfzinstruments/SalamanderGrandPiano
-This copy was adapted by AC3 Technologies for Pure Zen (resampled to 16-bit
+This copy was adapted by AC3 Technologies for Xen Plus (resampled to 16-bit
 mono 44.1 kHz and reduced in layer count). It is not endorsed by the original
 author.
 

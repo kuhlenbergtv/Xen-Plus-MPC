@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""AC3 Technologies — original re-renders for Xenology wave groups 64-74.
+"""AC3 Technologies — original re-renders for Xen Plus wave groups 64-74.
 
 The original Meridian-engine SFZ render packs (groups 64-74 of the Pure Zen /
-Xenology bank) lived only under the lost meridian-samples/ tree. These packs
+Xen Plus bank) lived only under the lost meridian-samples/ tree. These packs
 are NEW original renders, synthesised here from first principles (additive,
 FM and drawbar models). They contain no third-party audio. They are laid out
 exactly where tools/append_waves.py looks for them and reproduce the original
@@ -226,7 +226,7 @@ def emit_pack(folder: Path, sfz_name: str, tag: str, roots, layers: int,
     """render(f_hz, hard)->waveform. layers: 1 (1..127) or 2 (1..80, 81..127)."""
     folder.mkdir(parents=True, exist_ok=True)
     lines = ["// AC3 Technologies original render (Meridian-style), CC0.",
-             "// Re-rendered 2026 for the Xenology bank rebuild; no third-party audio.",
+             "// Re-rendered 2026 for the Xen Plus bank rebuild; no third-party audio.",
              "<global>", ""]
     count = 0
     for root in roots:

@@ -1,4 +1,4 @@
-# Xenology wave-ROM bank — v1.2.5 rebuild record
+# Xen Plus wave-ROM bank — v1.2.5 rebuild record
 
 The original `Content/waves/bank.bin` (1,632 waves / 82 groups,
 232,894,280 bytes) was lost. For v1.2.5 the bank was rebuilt from the

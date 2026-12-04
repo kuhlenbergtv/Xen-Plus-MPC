@@ -1,16 +1,30 @@
-# Xenology
+# Xen Plus
 
 **AC3 Technologies MPC synthesizer plugin**
 
-Xenology is a sound library and instrument plugin for the Akai MPC plugin format. This repository hosts the finished MPC package.
+Xen Plus is a sound library and instrument plugin for the Akai MPC plugin format. This repository hosts the finished MPC package.
 
 ## Release
 
-- Version: 1.2.5
-- Factory library: 426 programs
-- Package: [xenology-1.2.5-mpc.zip](https://github.com/kuhlenbergtv/Zen-Plus/releases/download/v1.2.5/xenology-1.2.5-mpc.zip)
+- Version: 1.2.11
+- Factory library: 926 programs
+- Package: `xen-plus-1.2.11-mpc.zip` (attached to the GitHub release)
 
 Download the ZIP, then install it through the MPC plugin installation flow for your system.
+
+**Upgrading from an older build (called Xenology or Pure Zen): delete the old
+plugin folder from `VST2 Plugins` first** — `AC3 Technologies - VST - XENOLOGY` or
+`AC3 Technologies - VST - Pure Zen`. The plugin ID is unchanged, so two folders would
+fight over the same plugin. Existing projects still load into Xen Plus. If you keep your
+own WAVs in the old folder's `Content/user/samples`, move them into
+`AC3 Technologies - VST - Xen Plus/Content/user/samples`. See `engine-source/RELEASE-NOTES-v1.2.11.md`.
+
+## v1.2.11 — renamed Xen Plus, borderless touchscreen
+
+- The plugin is now called **Xen Plus** (package folder `AC3 Technologies - VST - Xen Plus`,
+  binaries `xen-plus-arm32.so` / `xen-plus-arm64.so`). The plugin ID `PuZn` is unchanged.
+- The touchscreen is zoomed in 2 % so the dark outer border around the window is gone.
+- Audio, programs and parameters are unchanged from v1.2.10.
 
 ## v1.2.5 — wave-ROM bank rebuilt
 
