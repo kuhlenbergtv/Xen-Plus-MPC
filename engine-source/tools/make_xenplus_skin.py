@@ -6,30 +6,30 @@ Input : the Plugin Skins folder of the shipped v1.2.10 package (the v1.2.10
 Output: the v1.2.11 Plugin Skins folder (what engine-source/skins now holds).
 
 What it does (deterministic, no randomness):
-  1. Header: erases the old header text and redraws "AC3 TECHNOLOGIES", "XEN" + a
-     "XEN PLUS" (the word PLUS in the old teal "O" colour) and "FOUR-PARTIAL WORKSTATION" crisp at the
-     zoomed scale (Open Sans, parameters fitted to the old bitmap).
-  2. Fills the 7 px top rim of every page background with the plate colour so
-     nothing of the outer frame is left at the top (the controls in the top
-     row start at y=4 and must not move up out of the window).
-  3. Zooms every page background by ZOOM about the horizontal centre, anchored
-     at the top, so the dark outer border, its highlight stroke and the rounded
-     corners fall outside the 1280x628 window.
-  4. Moves and scales every top-level control with the same transform, and
-     scales the children of every shared control definition (knob film strips,
-     chevrons, text labels) by the same factor; the firmware draws those
-     scaled to their bounds, so nothing is upscaled by us. Buttons keep their
-     own native-size bitmaps (the firmware never scales them): their centres
-     move with the background and their size is unchanged.
-  5. Deletes stale, unreferenced images that still carry the old product name.
+  1. Zooms every page background so the whole outer frame is cropped away: the
+     near-black margin, the highlight stroke, the rounded plate corners AND the
+     outlines / rounded corners of the two big panels on the left, right and bottom
+     (the panels now bleed off those edges; only the separators between the panels
+     and the panel under the header remain). Crop box in old coordinates:
+     x 29..1251 (flat panel interior is x 26..1254), y 0..599.5 (interior ends at 606). Zoom = 1280 / 1222 = 1.0475.
+  2. Erases the old header text and redraws "AC3 TECHNOLOGIES", "XEN PLUS" (the word
+     PLUS in the old teal "O" colour) and "FOUR-PARTIAL WORKSTATION" crisp at the
+     zoomed scale (Open Sans, parameters fitted to the old bitmap), moved to an
+     18 px left margin.
+  3. Moves and scales every top-level control with the same transform, and scales
+     the children of every shared control definition (knob film strips, chevrons,
+     text labels) by the same factor; the firmware draws those scaled to their
+     bounds. Buttons keep their own native-size bitmaps: their centres move and
+     their size is unchanged. The header row at the right (MIDI TRANSPOSE, LEVEL
+     knobs and the KEYS button) is shifted left so it keeps a 14 px right margin
+     without overlapping; the keyboard image on BASIC is inset to 12 px margins.
+  4. Deletes stale, unreferenced images that still carry the old product name.
 
-qlinkBoundsData, Q-Links.json, parameter handles, actions and every control
-definition are left untouched.
+qlinkBoundsData, Q-Links.json, parameter handles and actions are left untouched.
 """
-import json, os, re, shutil, sys
+import json, math, os, re, shutil, sys
 from PIL import Image, ImageDraw, ImageFont
 
-ZOOM = 1.02
 W, H = 1280, 628
 PLATE = (38, 38, 38)
 TEAL = (27, 206, 204)
@@ -38,8 +38,13 @@ STALE = ["approved-studio-mockup.png", "bg_play.png", "bg_sound.png", "browse-ui
          "fx-ui-preview.png", "partials-ui-preview.png", "studio-ui-preview.png"]
 BGS = ["bg_browse.png", "bg_studio.png", "bg_fx.png", "bg_partials.png"]
 
-CW, CH = W / ZOOM, H / ZOOM
-X0, Y0 = (W - CW) / 2.0, 0.0
+X0, CW = 29.0, 1222.0           # crop box (old coordinates), inside the flat panel interior
+ZOOM = W / CW
+CH = H / ZOOM
+Y0 = 0.0                        # (a negative value would pad the top with plate colour)
+PAD = 10
+L_MARGIN = 18                   # header left margin (new coordinates)
+R_MARGIN = 14                   # right margin of the KEYS button
 
 
 SANS = "/usr/share/fonts/truetype/sand-box/google/Open Sans/OpenSans-VariableFont_wdth,wght.ttf"
@@ -63,13 +68,13 @@ def erase_header(im):
 
 def draw_header(im):
     """Draw the header crisp at the zoomed scale (supersampled, per-glyph tracking)."""
-    ox, oy, gw, gh = 0, 0, 330, 92
+    ox, oy, gw, gh = 0, 0, 330, 97
     layer = Image.new("RGB", (gw * SS, gh * SS), PLATE)
     d = ImageDraw.Draw(layer)
     for text, size, wght, track, x, yb, col in HEADER:
         f = ImageFont.truetype(SANS, size * ZOOM * SS)
         f.set_variation_by_axes([wght, 100])
-        cx = tx(x) * SS
+        cx = (L_MARGIN + (x - 22.0) * ZOOM) * SS
         for i, ch in enumerate(text):
             c = TEAL if (text.startswith("XEN") and i >= TEAL_FROM) else col
             d.text((cx, ty(yb) * SS), ch, font=f, fill=c, anchor="ls")
@@ -85,7 +90,9 @@ def zoom_bg(path):
     for y in range(RIM_ROWS):
         for x in range(W):
             px[x, y] = PLATE
-    out = im.resize((W, H), Image.LANCZOS, box=(X0, Y0, X0 + CW, Y0 + CH))
+    padded = Image.new("RGB", (W, H + PAD), PLATE)
+    padded.paste(im, (0, PAD))
+    out = padded.resize((W, H), Image.LANCZOS, box=(X0, Y0 + PAD, X0 + CW, Y0 + PAD + CH))
     draw_header(out)
     out.save(path, optimize=True)
 
@@ -105,6 +112,8 @@ def move(bounds, scale_size):
     else:
         nw, nh = w, h
         nx, ny = tx(x + w / 2.0) - w / 2.0, ty(y + h / 2.0) - h / 2.0
+    if scale_size:   # sizes round up so a scaled card always contains its scaled children
+        return "%d %d %d %d" % (round(nx), round(ny), math.ceil(nw - 1e-6), math.ceil(nh - 1e-6))
     return "%d %d %d %d" % (round(nx), round(ny), round(nw), round(nh))
 
 
@@ -121,13 +130,25 @@ def main(src, out):
     tui = os.path.join(out, "TUI.json")
     d = json.load(open(tui))
     for tab in d["pageData"]["tabs"]:
-        for c in tab["componentDefinition"]["componentsData"]:
+        comps = tab["componentDefinition"]["componentsData"]
+        nb = {}
+        for c in comps:
             cd = c["componentData"]
             scale_size = cd["type"] != "Button"
-            c["bounds"]["bounds"] = move(c["bounds"]["bounds"], scale_size)
+            nb[cd["name"]] = [int(v) for v in move(c["bounds"]["bounds"], scale_size).split()]
             if cd["type"] == "Label":
                 f = cd["data"]["textStyle"]["font"]
                 f["height"] = round(f["height"] * ZOOM, 2)
+        # header row on the right: keep a right margin and avoid overlaps after the zoom
+        keys = nb["Keyboard view toggle"]; keys[0] = W - R_MARGIN - keys[2]
+        lvl = nb["LEVEL"]; lvl[0] = keys[0] - 8 - lvl[2]
+        mid = nb["MIDI transpose"]; mid[0] = lvl[0] - round(22 * ZOOM) - mid[2]
+        kb = nb.get("Animated three octave keyboard")
+        if kb:   # keep the aspect of the 1232x160 strip, 12 px side margins, same vertical centre
+            cy = kb[1] + kb[3] / 2.0; kb[2] = W - 24; kb[3] = round(kb[2] * 160.0 / 1232.0)
+            kb[0] = 12; kb[1] = round(cy - kb[3] / 2.0)
+        for c in comps:
+            c["bounds"]["bounds"] = "%d %d %d %d" % tuple(nb[c["componentData"]["name"]])
     for ld in d["pageData"]["componentDefinitions"]["localComponentDefinitions"]:
         for c in ld["value"].get("componentsData", []):
             x, y, w, h = [float(v) for v in c["bounds"]["bounds"].split()]

@@ -22,23 +22,28 @@ git history are untouched; they are not shown to users.
 move any WAVs from its `Content/user/samples` into the new folder.
 
 ## Touchscreen
-The page backgrounds had a dark outer border: a 4 px near-black margin, a 2 px light highlight
-stroke along the top and left edge, and rounded corners of about 12 px, all inside the 1280×628
-window. Every page now zooms in 2 % (about the horizontal centre, anchored at the top, because the
-top row of knobs starts at y = 4), which pushes that border outside the window. The remaining gap
-between the panels and the window edge is 7–10 px.
+The page backgrounds had a dark outer border: a 4 px near-black margin, a 2 px light highlight stroke
+on the top and left edge, rounded plate corners of about 12 px, and then the outlines and rounded corners
+of the two big panels about 22 px in from the window edge. Every page is now zoomed **1.0475x**
+(crop x 29..1251, y 0..599.5 of the old 1280x628 art, scaled to fill 1280x628), which crops all of that
+away. The two big panels bleed off the left, right and bottom edges; only the panel under the header and
+the separator between the two panels remain. No stroke, margin or rounded corner is left at any window edge.
 
 - Header text ("AC3 TECHNOLOGIES", "XEN PLUS", "FOUR-PARTIAL WORKSTATION") is re-drawn crisp at the new
-  scale; the rest of each background is a Lanczos resample of the v1.2.10 background.
+  scale with an 18 px left margin; the rest of each background is a Lanczos resample of the v1.2.10 background.
 - Every control moves with the zoom. Cards, knob film strips, chevrons, labels and the keyboard image
-  are scaled by 1.02 through their bounds and font heights (the firmware draws them to size); button
+  are scaled by the zoom through their bounds and font heights (the firmware draws them to size); button
   bitmaps keep their own pixels and are re-centred.
+- The top-right row (MIDI TRANSPOSE and LEVEL knobs, KEYS button) is shifted left so it keeps a 14 px right
+  margin and the three controls do not overlap; the BASIC keyboard strip is inset to 12 px side margins
+  (aspect kept).
 - TUI.json is otherwise identical to v1.2.10 (including the no-popup Program/FX controls); Q-Links.json,
   qlinkBoundsData, parameter handles and `uiversion` are unchanged.
 - Stale, unreferenced images that still carried the old name (`approved-studio-mockup.png`,
   `bg_play.png`, `bg_sound.png`, and the four `*-ui-preview.png`) are removed from the skin.
 - `tools/make_xenplus_skin.py` reproduces the skin from the v1.2.10 Plugin Skins folder;
-  `tools/check_xenplus_skin.py` runs the desk checks; `tools/preview_tab.py` renders a stand-in preview.
+  `tools/check_xenplus_skin.py` runs the desk checks (including a no-frame check on the page edges);
+  `tools/preview_tab.py` renders a stand-in preview.
   `engine-source/skins/` now holds the shipped skin (the older generator scripts `make_skins.py`,
   `make_studio_ui.py` and `render_preview.py` describe the v1.1.x skin and are no longer the source).
 

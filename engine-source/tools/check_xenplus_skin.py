@@ -76,6 +76,26 @@ for t in tn["tabs"]:
                     inside = False; bad(f"{t['tabName']}/{c['componentData']['name']}: child {ch['componentData']['name']} sticks out of its card")
 if inside: ok("all controls and card children inside the window / their card")
 
+# 3b. borderless: focusable controls keep a margin to the window edge (informational minimum), and
+# the background must not show a frame: edge pixels of the page backgrounds are panel/plate colours only
+import numpy as np
+mins = []
+for t in tn["tabs"]:
+    for c in t["componentDefinition"]["componentsData"]:
+        x0, y0, x1, y1 = rect(c["bounds"]["bounds"])
+        mins.append((min(x0, y0, 1280 - x1, 628 - y1), t["tabName"], c["componentData"]["name"]))
+print("smallest control-to-edge margin:", min(mins))
+for bgn in ("bg_browse.png", "bg_studio.png", "bg_fx.png", "bg_partials.png"):
+    a = np.array(Image.open(new / bgn).convert("L")).astype(int)
+    left, right, bottom = a[100:, 0:3], a[100:, -3:], a[-3:, :]
+    # the old frame had a 96-grey highlight stroke and 0-6 near-black rim lines at 4..6 px from the edge
+    frame = [(n, int((v > 80).sum()) , int((v < 12).sum())) for n, v in (("left", left), ("right", right), ("bottom", bottom))]
+    bad_ = [f for f in frame if f[1]]   # near-black counts are only the separator rims touching the edge
+    (bad if bad_ else ok)(f"{bgn}: no highlight stroke / rim line in the outer 3 px {frame}")
+    # corners: all four corner 6x6 blocks are flat panel/plate colour (no rounded cut-out)
+    for nm, blk in (("TL", a[0:6, 0:6]), ("TR", a[0:6, -6:]), ("BL", a[-6:, 0:6]), ("BR", a[-6:, -6:])):
+        (ok if blk.max() - blk.min() <= 3 else bad)(f"{bgn}: {nm} corner flat")
+
 # 4. overlaps between focusable controls: compare old vs new per tab
 def overlaps(tui):
     res = {}

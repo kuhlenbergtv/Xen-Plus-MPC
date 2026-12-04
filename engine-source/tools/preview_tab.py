@@ -73,8 +73,11 @@ def render(skin, tabname, out):
         elif typ == "Button":
             im = Image.open(os.path.join(skin, cd["data"]["offImage"])).convert("RGBA")
             img.alpha_composite(im, (int(round(x + (w - im.width) / 2)), int(round(y + (h - im.height) / 2))))
-        elif typ == "Image":
-            pass
+        elif typ == "Image" and c["bounds"].get("whenVisible", "Always") == "Always":
+            fs = Image.open(os.path.join(skin, cd["data"]["image"])).convert("RGBA")
+            n = cd["data"].get("numFrames", 1); fh = fs.height // n
+            fr = fs.crop((0, 0, fs.width, fh)).resize((int(w), int(h)), Image.LANCZOS)
+            img.alpha_composite(fr, (int(round(x)), int(round(y))))
         elif typ in defs:
             draw_children(img, skin, defs[typ]["componentsData"], x, y, handle, cd["name"])
     img.convert("RGB").save(out)
