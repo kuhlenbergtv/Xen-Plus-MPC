@@ -47,11 +47,13 @@ def strip(o):
                 x["bounds"] = "*"
             if "height" in x and isinstance(x["height"], float):
                 x["height"] = "*"
+            if "filmStrip" in x:
+                x["filmStrip"] = "*"
             for v in x.values(): rec(v)
         elif isinstance(x, list):
             for v in x: rec(v)
     rec(o); return o
-(ok if strip(tn) == strip(to) else bad)("TUI.json identical to v1.2.10 except bounds and label font heights")
+(ok if strip(tn) == strip(to) else bad)("TUI.json identical to v1.2.10 except bounds, label font heights and film-strip file names")
 (ok if (new / "Q-Links.json").read_bytes() == (old / "Q-Links.json").read_bytes() else bad)("Q-Links.json byte-identical (reading order, bindings)")
 (ok if all(a["qlinkBoundsData"] == b["qlinkBoundsData"] for a, b in zip(tn["tabs"], to["tabs"])) else bad)("qlinkBoundsData unchanged")
 (ok if '"type": "Focus"' not in rn else bad)("no Focus components (as v1.2.10)")
@@ -95,6 +97,30 @@ for bgn in ("bg_browse.png", "bg_studio.png", "bg_fx.png", "bg_partials.png"):
     # corners: all four corner 6x6 blocks are flat panel/plate colour (no rounded cut-out)
     for nm, blk in (("TL", a[0:6, 0:6]), ("TR", a[0:6, -6:]), ("BL", a[-6:, 0:6]), ("BR", a[-6:, -6:])):
         (ok if blk.max() - blk.min() <= 3 else bad)(f"{bgn}: {nm} corner flat")
+
+# 3c. 1:1 drawing: knob strips, chevrons and the keyboard strip are drawn at exactly their bounds size
+def _img_size(name):
+    return Image.open(new / name).size
+for ld in tn["pageData"]["componentDefinitions"]["localComponentDefinitions"] if "pageData" in tn else tn["componentDefinitions"]["localComponentDefinitions"]:
+    for c in ld["value"].get("componentsData", []):
+        cd = c["componentData"]; bw, bh = [int(v) for v in c["bounds"]["bounds"].split()[2:]]
+        if cd["type"] == "Knob":
+            n = cd["data"]["numFrames"]; w_, h_ = _img_size(cd["data"]["filmStrip"])
+            (ok if (w_, h_ // n) == (bw, bh) and h_ % n == 0 else bad)(f"{ld['key']}: knob strip {cd['data']['filmStrip']} frame {(w_, h_ // n)} vs bounds {(bw, bh)}")
+        if cd["type"] == "Image":
+            (ok if _img_size(cd["data"]["image"]) == (bw, bh) else bad)(f"{ld['key']}: {cd['name']} {_img_size(cd['data']['image'])} vs bounds {(bw, bh)}")
+for t in tn["tabs"]:
+    for c in t["componentDefinition"]["componentsData"]:
+        cd = c["componentData"]
+        if cd["type"] == "Image":
+            n = cd["data"]["numFrames"]; w_, h_ = _img_size(cd["data"]["image"])
+            bw, bh = [int(v) for v in c["bounds"]["bounds"].split()[2:]]
+            (ok if (w_, h_ // n) == (bw, bh) else bad)(f"{t['tabName']}: {cd['name']} frame {(w_, h_ // n)} vs bounds {(bw, bh)}")
+for bgn in ("bg_browse.png", "bg_studio.png", "bg_fx.png", "bg_partials.png"):
+    a = np.array(Image.open(new / bgn).convert("RGB")).astype(int)
+    flat = float((a == 20).all(2).mean())
+    greys = int(((a[..., 0] == a[..., 1]) & (a[..., 1] == a[..., 2]) & (a[..., 0] >= 24) & (a[..., 0] <= 64)).sum())
+    (ok if flat > 0.9 else bad)(f"{bgn}: {flat:.1%} of pixels are exactly the 20,20,20 surface; {greys} neutral-grey pixels (hairlines, dividers and text only)")
 
 # 4. overlaps between focusable controls: compare old vs new per tab
 def overlaps(tui):

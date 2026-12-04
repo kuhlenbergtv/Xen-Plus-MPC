@@ -26,6 +26,9 @@ What it does (deterministic, no randomness):
   4. Deletes stale, unreferenced images that still carry the old product name.
 
 qlinkBoundsData, Q-Links.json, parameter handles and actions are left untouched.
+
+Run tools/polish_xenplus_skin.py on the output afterwards (procedural backgrounds, exact-size knob
+strips, one layout grid); the shipped skin is the result of both steps.
 """
 import json, math, os, re, shutil, sys
 from PIL import Image, ImageDraw, ImageFont

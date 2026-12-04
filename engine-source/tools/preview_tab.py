@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Composite a 1280x628 preview of one Xen Plus touchscreen tab from a Plugin Skins folder.
 
-Usage: preview_tab.py <Plugin Skins dir> <tab name, e.g. BROWSE> <out.png>
+Usage: preview_tab.py <Plugin Skins dir> <tab name, e.g. BROWSE> <out.png> [keys]
+("keys" renders the BASIC keyboard view instead of the knob/button view)
 Stand-in for the MPC firmware (it draws background, film-strip knobs, button
 bitmaps and Titillium Web labels at the bounds in TUI.json) with sample values
 for the BROWSE page. Used only to eyeball layout; it is not the real renderer.
@@ -57,7 +58,7 @@ def draw_children(img, skin, comps, ox, oy, handle, name):
             img.alpha_composite(im, (int(round(b[0])), int(round(b[1]))))
 
 
-def render(skin, tabname, out):
+def render(skin, tabname, out, keys=False):
     tui = json.load(open(os.path.join(skin, "TUI.json")))["pageData"]
     defs = {x["key"]: x["value"] for x in tui["componentDefinitions"]["localComponentDefinitions"]}
     tab = next(t for t in tui["tabs"] if t["tabName"] == tabname)
@@ -66,6 +67,9 @@ def render(skin, tabname, out):
     for c in cdf["componentsData"]:
         cd = c["componentData"]; typ = cd["type"]
         x, y, w, h = [float(v) for v in c["bounds"]["bounds"].split()]
+        inv = " ".join(c["bounds"].get("additionalInvalidatingHandles", []))
+        if ("IndexedEnabling/1/" in inv) != keys and ("IndexedEnabling/" in inv):
+            continue   # BASIC: the keyboard view and the knob/button view are exclusive
         handle = next((m["value"] for m in c.get("handle remapping", {}).get("map", []) if m["key"] == "Data"), "")
         if typ == "Label":
             s = VALUES.get(handle, (0, ""))[1]
@@ -76,7 +80,9 @@ def render(skin, tabname, out):
         elif typ == "Image" and c["bounds"].get("whenVisible", "Always") == "Always":
             fs = Image.open(os.path.join(skin, cd["data"]["image"])).convert("RGBA")
             n = cd["data"].get("numFrames", 1); fh = fs.height // n
-            fr = fs.crop((0, 0, fs.width, fh)).resize((int(w), int(h)), Image.LANCZOS)
+            fr = fs.crop((0, 0, fs.width, fh))
+            if fr.size != (int(w), int(h)):
+                fr = fr.resize((int(w), int(h)), Image.LANCZOS)
             img.alpha_composite(fr, (int(round(x)), int(round(y))))
         elif typ in defs:
             draw_children(img, skin, defs[typ]["componentsData"], x, y, handle, cd["name"])
@@ -84,4 +90,4 @@ def render(skin, tabname, out):
 
 
 if __name__ == "__main__":
-    render(sys.argv[1], sys.argv[2], sys.argv[3])
+    render(sys.argv[1], sys.argv[2], sys.argv[3], len(sys.argv) > 4 and sys.argv[4] == "keys")

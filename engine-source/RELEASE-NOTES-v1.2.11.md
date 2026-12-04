@@ -33,19 +33,36 @@ the separator between the two panels remain. No stroke, margin or rounded corner
   (38,38,38 with 58/42 highlight and 0/6 rim rows) are now the panel black (20,20,20), so the screen is
   one dark surface; a 1 px (30,30,30) hairline marks the header edge and the panel split.
 - In the "XEN PLUS" wordmark only the P is teal; "XEN" and "LUS" are white.
-- Header text ("AC3 TECHNOLOGIES", "XEN PLUS", "FOUR-PARTIAL WORKSTATION") is re-drawn crisp at the new
-  scale with an 18 px left margin; the rest of each background is a Lanczos resample of the v1.2.10 background.
-- Every control moves with the zoom. Cards, knob film strips, chevrons, labels and the keyboard image
-  are scaled by the zoom through their bounds and font heights (the firmware draws them to size); button
-  bitmaps keep their own pixels and are re-centred.
-- The top-right row (MIDI TRANSPOSE and LEVEL knobs, KEYS button) is shifted left so it keeps a 14 px right
-  margin and the three controls do not overlap; the BASIC keyboard strip is inset to 12 px side margins
-  (aspect kept).
+- **Polish pass** (`tools/polish_xenplus_skin.py`, run on the zoomed skin):
+  - The four page backgrounds are redrawn procedurally at native 1280x628 on a flat 20,20,20 surface:
+    whole-pixel 1 px hairlines (header edge y=101, panel split y=372), 1 px dividers, a 2 px teal
+    rule under the section title, the section titles (Titillium Web SemiBold, one size and tracking),
+    PRESET and the FX group titles, tab pills and the PARTIALS OSC > FILTER > AMP/EQ pills. Nothing in the
+    background is a resampled edge any more; the wordmark is redrawn with its ink starting exactly at the
+    20 px margin (AC3 TECHNOLOGIES, XEN PLUS with only the P teal, FOUR-PARTIAL WORKSTATION).
+  - Knob film strips are rendered at the exact size each knob is shown (50, 64 and 100 px,
+    `knob_uni_50/64/100.png`, same 127 frames and the same look as before) so the firmware no longer
+    rescales an 84 px strip (it used to enlarge it to 101 px). Chevrons are redrawn at 30x21 and shown 1:1.
+    The BASIC keyboard strip is shown 1:1 (1232x127, x=24) instead of stretched to 1256x163.
+  - One grid: 20 px side margins; tabs equal width (128, 10 px gaps) centred between the wordmark and the
+    knobs; the tabs, KEYS, MIDI TRANSPOSE and LEVEL share one centre line (y=36); KEYS, WRITE and the
+    section rules end at the same right margin; WRITE sits on the preset "Init" row and the REV SEND knob
+    on the big preset-name row; BROWSE preset block moved to the left margin (chevrons at x=20, text at
+    x=70) and down 9 px to balance the panel; the lower-panel knobs are vertically centred between the
+    teal rule and the window bottom; FX is three equal columns centred on the window (it was 38 px off
+    centre); the BASIC mode buttons sit on the 20 px margin.
+  - Every knob card uses one rule: knob centred, name and value centred under it with equal gaps; label
+    font heights are whole pixels (12/14 top row, 13/15 small knobs, 14/16 large knobs; preset text 19/52,
+    tuning 16). Only bounds, font heights, film-strip and chevron file names changed in TUI.json.
+  - The off-state bitmaps of the teal buttons (tabs' look-alikes: WRITE, partial, mode, FX and category
+    buttons) get a faint 1 px lighter rim (52,92,97) so they read on the black; KEYS is unchanged.
+  - Decoded RAM of the referenced skin images: 97.6 MB -> 102.4 MB (+4.8 MB: three exact-size knob strips,
+    10.4 MB, replace the single 84 px strip, 3.6 MB; the 80 MB keyboard strip dominates as before).
 - TUI.json is otherwise identical to v1.2.10 (including the no-popup Program/FX controls); Q-Links.json,
   qlinkBoundsData, parameter handles and `uiversion` are unchanged.
 - Stale, unreferenced images that still carried the old name (`approved-studio-mockup.png`,
   `bg_play.png`, `bg_sound.png`, and the four `*-ui-preview.png`) are removed from the skin.
-- `tools/make_xenplus_skin.py` reproduces the skin from the v1.2.10 Plugin Skins folder;
+- `tools/make_xenplus_skin.py` then `tools/polish_xenplus_skin.py` reproduce the skin from the v1.2.10 Plugin Skins folder;
   `tools/check_xenplus_skin.py` runs the desk checks (including a no-frame check on the page edges);
   `tools/preview_tab.py` renders a stand-in preview.
   `engine-source/skins/` now holds the shipped skin (the older generator scripts `make_skins.py`,
