@@ -23,7 +23,7 @@ own WAVs in the old folder's `Content/user/samples`, move them into
 
 - The plugin is now called **Xen Plus** (package folder `AC3 Technologies - VST - Xen Plus`,
   binaries `xen-plus-arm32.so` / `xen-plus-arm64.so`). The plugin ID `PuZn` is unchanged.
-- The touchscreen is zoomed in (1.0475x) so the outer border and the panel outlines at the window edges are gone; the panels run edge to edge.
+- The touchscreen is zoomed in (1.0475x) so the outer border and the panel outlines at the window edges are gone; the panels run edge to edge on one dark surface (no grey bars).
 - Audio, programs and parameters are unchanged from v1.2.10.
 
 ## v1.2.5 — wave-ROM bank rebuilt

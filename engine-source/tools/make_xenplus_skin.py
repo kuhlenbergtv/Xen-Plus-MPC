@@ -55,7 +55,7 @@ HEADER = [
     ("XEN PLUS", 38.0, 700, 2.0, 22.0, 70.0, (242, 243, 245)),
     ("FOUR-PARTIAL WORKSTATION", 9.0, 600, 2.0, 24.0, 86.0, (118, 121, 125)),
 ]
-TEAL_FROM = 4   # in the wordmark, glyphs from index 4 on ("PLUS") are teal, "XEN " stays white
+TEAL_FROM = 4   # in the wordmark only glyph 4 (the "P") is teal; "XEN " and "LUS" stay white
 SS = 8
 
 
@@ -69,18 +69,46 @@ def erase_header(im):
 def draw_header(im):
     """Draw the header crisp at the zoomed scale (supersampled, per-glyph tracking)."""
     ox, oy, gw, gh = 0, 0, 330, 97
-    layer = Image.new("RGB", (gw * SS, gh * SS), PLATE)
+    layer = Image.new("RGB", (gw * SS, gh * SS), DARK)
     d = ImageDraw.Draw(layer)
     for text, size, wght, track, x, yb, col in HEADER:
         f = ImageFont.truetype(SANS, size * ZOOM * SS)
         f.set_variation_by_axes([wght, 100])
         cx = (L_MARGIN + (x - 22.0) * ZOOM) * SS
         for i, ch in enumerate(text):
-            c = TEAL if (text.startswith("XEN") and i >= TEAL_FROM) else col
+            c = TEAL if (text.startswith("XEN") and i == TEAL_FROM) else col   # only the P is teal
             d.text((cx, ty(yb) * SS), ch, font=f, fill=c, anchor="ls")
             cx += f.getlength(ch) + track * ZOOM * SS
     patch = layer.resize((gw, gh), Image.LANCZOS)
     im.paste(patch, (ox, oy))
+
+
+DARK = (20, 20, 20)        # panel interior colour
+HAIR = (30, 30, 30)        # 1 px separator left where a grey band was
+
+
+def _greyish(p):
+    r, g, b = p
+    return max(r, g, b) - min(r, g, b) <= 3 and (24 <= r <= 64 or r <= 12)
+
+
+def remove_grey(im):
+    """Grey plate (38) header bar and grey bands between panels -> panel black, 1 px hairline each."""
+    px = im.load()
+    rows = [y for y in range(H) if y < 102 or sum(_greyish(px[x, y]) for x in range(0, W, 4)) >= 0.95 * W / 4]
+    for y in rows:
+        for x in range(W):
+            if _greyish(px[x, y]):
+                px[x, y] = DARK
+    groups, start = [], None
+    for y in range(H + 1):
+        if y in rows and start is None: start = y
+        if y not in rows and start is not None: groups.append((start, y - 1)); start = None
+    for a, b in groups:
+        yl = b - 2 if a == 0 else (a + b) // 2
+        for x in range(W):
+            if px[x, yl] == DARK: px[x, yl] = HAIR
+    print("  grey removed rows", groups)
 
 
 def zoom_bg(path):
@@ -93,6 +121,7 @@ def zoom_bg(path):
     padded = Image.new("RGB", (W, H + PAD), PLATE)
     padded.paste(im, (0, PAD))
     out = padded.resize((W, H), Image.LANCZOS, box=(X0, Y0 + PAD, X0 + CW, Y0 + PAD + CH))
+    remove_grey(out)
     draw_header(out)
     out.save(path, optimize=True)
 

@@ -29,6 +29,10 @@ of the two big panels about 22 px in from the window edge. Every page is now zoo
 away. The two big panels bleed off the left, right and bottom edges; only the panel under the header and
 the separator between the two panels remain. No stroke, margin or rounded corner is left at any window edge.
 
+- The grey plate is gone: the header bar (RGB 38,38,38) and the grey band between the two panels
+  (38,38,38 with 58/42 highlight and 0/6 rim rows) are now the panel black (20,20,20), so the screen is
+  one dark surface; a 1 px (30,30,30) hairline marks the header edge and the panel split.
+- In the "XEN PLUS" wordmark only the P is teal; "XEN" and "LUS" are white.
 - Header text ("AC3 TECHNOLOGIES", "XEN PLUS", "FOUR-PARTIAL WORKSTATION") is re-drawn crisp at the new
   scale with an 18 px left margin; the rest of each background is a Lanczos resample of the v1.2.10 background.
 - Every control moves with the zoom. Cards, knob film strips, chevrons, labels and the keyboard image
