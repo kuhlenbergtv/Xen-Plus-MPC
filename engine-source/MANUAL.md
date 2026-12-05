@@ -4,7 +4,7 @@
 
 A Fourfold instrument for Akai MPC standalone, built with the official MPC Plugin SDK.
 
-**Version 1.2.12** (this manual)
+**Version 1.3.0** (this manual)
 
 Xen Plus is a single-timbral synth and sample instrument. One tone plays at a time on one MPC track. A tone holds common (tone-wide) settings plus up to four **partials**. Each partial is a full voice path: oscillator, pitch, filter, amplifier, envelopes, and two LFOs. The in-product engine name is **Fourfold**.
 
@@ -118,7 +118,7 @@ Pitch bend defaults to ±2 semitones and sits at centre at rest. The mod wheel (
 
 ## 3. Touchscreen pages
 
-**v1.2.12 layout (current, unchanged from v1.2.11).** There are four function-key pages: **BROWSE**, **BASIC**, **FX** and **PARTIALS**. They share one dark surface, edge to edge, with a common header. No control opens a pop-up menu or list window. Every choice is on its page as buttons or a stepped knob with a readout. Tapping a control moves the Q-Links and the data wheel to it; the data wheel then steps it. Knobs also follow a vertical drag.
+**v1.3.0 layout (current).** There are four function-key pages: **BASIC**, **BROWSE**, **FX** and **PARTIALS** — BASIC is the first page since v1.3.0 (it was second before); each page keeps the controls and Q-Links it always had. They share one dark surface, edge to edge, with a common header. No control opens a pop-up menu or list window. Every choice is on its page as buttons or a stepped knob with a readout. Tapping a control moves the Q-Links and the data wheel to it; the data wheel then steps it. Knobs also follow a vertical drag. The up/down preset arrows beside the program name are buttons: one tap steps one preset (up = next, down = previous), clamped at the first and last preset, exactly like the PROGRAM knob. Since v1.3.0 the 926 factory programs are stored in category order — one unbroken block per category — so stepping walks category by category.
 
 The header on every page shows the program category, program number (`001 / 926`), program name and tuning (440 Hz default), plus these controls:
 
@@ -128,13 +128,13 @@ The header on every page shows the program category, program number (`001 / 926`
 | **LEVEL** | 0, Volume, −24 to +12 dB (default −8 dB) | Q2 | Output trim. |
 | **REV SEND** | 1, Rev Send | Q3 | Send to the dedicated reverb. |
 | **WRITE** | 640, Save User | — | Stores the current program in a user slot (see §13). |
-| **Preset arrows** | 866, Program | — | Step the current program. |
+| **Preset arrows** | 871 Prog Prev / 872 Prog Next | — | Buttons: one tap steps one preset (down = previous, up = next), clamped at the first and last preset. They never open an overlay. |
 | **Keyboard view toggle** | (local, not a parameter) | — | Shows or hides the on-screen keyboard. An animated three-octave keyboard (parameter 870, MIDI Key) is drawn on the BASIC page. |
 
 | Page | Section titles (painted) | On-screen controls | Screen Mode Q-Links |
 |------|--------------------------|--------------------|---------------------|
-| **BROWSE** | SOUND LIBRARY | **CATEGORY**, **SOUND**, **PROGRAM** knobs. CATEGORY chooses one of the 20 factory categories (Init, Piano, Keys/EP, Organ, Synth Lead, Synth Pad, Synth, Bass, Strings, Brass, SynBrass, Woodwind, Guitar, Plucks, Bells/Mallets, Choir/Vox, Drums/Perc, Arp, LoFi, FX/Atmos). SOUND steps through that category. PROGRAM steps through all 926 factory programs; the readout is `Category: Name`. If you have dropped WAV files into `Content/user/samples`, a **User Samples** category appears after the factory list. | Q4 CATEGORY (867), Q5 SOUND (868), Q6 PROGRAM (866) |
 | **BASIC** | TONE | **MONO**, **UNISON**, **LEGATO** and **PORTAMENTO** buttons (parameters 7 Mode, 8 Unison, 11 Legato, 12 Porto), plus **CUTOFF**, **RESONANCE**, **ATTACK**, **RELEASE** and **VIBRATO** knobs, and the animated keyboard. | Q4 CUTOFF (2), Q5 RESONANCE (3, parameter name Reso), Q6 ATTACK (4), Q7 RELEASE (5), Q8 VIBRATO (6) |
+| **BROWSE** | SOUND LIBRARY | **CATEGORY**, **SOUND**, **PROGRAM** knobs. CATEGORY chooses one of the 20 factory categories (Init, Piano, Keys/EP, Organ, Synth Lead, Synth Pad, Synth, Bass, Strings, Brass, SynBrass, Woodwind, Guitar, Plucks, Bells/Mallets, Choir/Vox, Drums/Perc, Arp, LoFi, FX/Atmos). SOUND steps through that category. PROGRAM steps through all 926 factory programs; the readout is `Category: Name`. If you have dropped WAV files into `Content/user/samples`, a **User Samples** category appears after the factory list. | Q4 CATEGORY (867), Q5 SOUND (868), Q6 PROGRAM (866) |
 | **FX** | EFFECTS, with GLOBAL FX, MULTI FX 1 and MULTI FX 2 | **FX TYPE** (Off / Chorus / Delay) and **FX MIX** for the insert effect; **MFX 1 ON** and **MFX 1 TYPE**; **MFX 2 ON** and **MFX 2 TYPE**. The type knobs list the fifteen MFX types (Off, then Phase Lattice, Comb Sweep, Twin Rotor, Edge Drive, Level Press, Tone Bands, Trem Pan, Carrier Ring, Quant Crush, Bloom Chamber, Wah Sweep, Slice Gate, Tape Echo, Pitch Shift, Gate Bloom). Moving FX Type or FX Mix still turns the insert on when Type is Chorus or Delay, and off when Type is Off. There is no on-screen MFX preset knob; presets remain parameters. | Q4 FX TYPE (20), Q5 FX MIX (23), Q6 MFX 1 ON (263), Q7 MFX 1 TYPE (264), Q8 MFX 2 ON (276), Q9 MFX 2 TYPE (277) |
 | **PARTIALS** | PARTIALS | **P1–P4 ON** and **P1–P4 LEVEL** for the four partials (on/off parameters 51, 104, 157, 210; level parameters 82, 135, 188, 241). | Q4 P1 LEVEL (82), Q5 P2 LEVEL (135), Q6 P3 LEVEL (188), Q7 P4 LEVEL (241) |
 

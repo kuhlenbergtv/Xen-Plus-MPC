@@ -6,10 +6,10 @@ Xen Plus is a sound library and instrument plugin for the Akai MPC plugin format
 
 ## Release
 
-- Version: 1.2.12
+- Version: 1.3.0
 - Factory library: 926 programs
 - Wave-ROM bank: about 234 MB (`Content/waves/bank.bin`, 244,859,320 bytes), included in the zip
-- Package: `xen-plus-1.2.12-mpc.zip` (attached to the GitHub release)
+- Package: `xen-plus-1.3.0-mpc.zip` (attached to the GitHub release)
 
 Download the ZIP, then install it through the MPC plugin installation flow for your system.
 
@@ -21,6 +21,13 @@ own WAVs in the old folder's `Content/user/samples`, move them into
 `AC3 Technologies - VST - Xen Plus/Content/user/samples`. See `engine-source/RELEASE-NOTES-v1.2.11.md`.
 
 The zip includes the user manual (`MANUAL.md`), `INSTALL.txt`, `README.md`, `FX_GUIDE.md`, `LIBRARY.md`, `SAMPLE-LOADING.md`, and an empty `Content/user/samples` folder. Drop your own WAV files in that folder and reload Xen Plus; if the folder is missing, create it yourself. The plugin does not create it at runtime.
+
+## v1.3.0 — category order, tapping preset arrows, BASIC first
+
+- The 926 factory programs are now stored in category order — one unbroken block per category (Init, Piano, Keys/EP, Organ, Synth Lead, Synth Pad, Synth, Bass, Strings, Brass, SynBrass, Woodwind, Guitar, Plucks, Bells/Mallets, Choir/Vox, Drums/Perc, Arp, LoFi, FX/Atmos) — so the Program knob, the preset arrows and the MPC program list walk category by category instead of jumping between families. No tone changed; every program renders the same as v1.2.12. Program numbers moved (that is the point of the regrouping): projects saved in v1.2.12 or earlier load onto the same program by name, and a program number re-sent by the host right after load is mapped once, the same way older upgrades were handled.
+- The up/down preset arrows beside the program name are now real buttons on every page: one tap steps one preset, clamped at the first and last preset, exactly like the Program knob. They never open the knob overlay. The Program knob, Category and Sound controls, and all Q-Links work as before.
+- The BASIC page is now the first page and BROWSE the second; each page keeps its controls and its Q-Link map. FX and PARTIALS are unchanged.
+- The full program map for this order is in `engine-source/LIBRARY-MAP-v1.3.0.txt`; per-category counts are in `LIBRARY.md`.
 
 ## v1.2.12 — help files in the plugin folder
 

@@ -1,5 +1,18 @@
 // Pure Zen by AC3 Technologies — Fourfold instrument for Akai MPC standalone.
 //
+// v1.3.0: the factory library is regrouped into category blocks (see
+// presets.h factory()). A session chunk from v1.1.3..v1.2.12 stores its
+// program index in the old order; finishChunkLoad remaps it by name
+// (mapV1212Program, order_v1212.h) and arms the same one-shot 2 s
+// window for the host's re-send of the old number (mapV1212HostProgram).
+// A v1.3.0 chunk is recognised by the two append-only trigger
+// parameters it writes (871/872 below), the same vintage-marker pattern
+// as 868 for v1.1.3. New append-only parameters 871/872: Prog Prev /
+// Prog Next triggers for the touchscreen preset arrows. Any live set
+// (the arrows' Toggle Switch flips the value) steps the program by
+// one, clamped at both ends like the Program knob; sets under
+// LoadGuard (chunk / program / user-slot loads) never step. Audio,
+// tones and the first 871 parameters are unchanged from v1.2.12.
 // v1.2.8: user sample loading. WAV files dropped in
 // Content/user/samples/ are scanned once at startup (userwaves.h),
 // converted to the bank's 44.1 kHz mono 16-bit pool format and
@@ -285,6 +298,19 @@ public:
             mpc::Param kf = mpc::intParam("midi_key_frame", "MIDI Key", 0, 128, 0);
             kf.automatable = false;
             key_frame_ = addParam(kf);
+        }
+        // v1.3.0 append-only (871/872): Prog Prev / Prog Next triggers
+        // for the touchscreen preset arrows. Momentary: the stored
+        // value means nothing; a live set steps the program (see
+        // parameterChanged). Their presence in a chunk also marks the
+        // chunk as v1.3.0+ (the program order changed in v1.3.0).
+        {
+            mpc::Param pv = mpc::boolParam("prog_prev", "Prog Prev", false);
+            pv.automatable = false;
+            prog_prev_ = addParam(pv);
+            mpc::Param nx = mpc::boolParam("prog_next", "Prog Next", false);
+            nx.automatable = false;
+            prog_next_ = addParam(nx);
         }
 
         const auto& fac = purezen::factory();
@@ -626,6 +652,11 @@ public:
                 // v1.1.3+ chunk: its 864/865 are already in the 196 order.
                 chunk_saw_browse_.store(true, std::memory_order_release);
                 chunk_saw_v113_.store(true, std::memory_order_release);
+            } else if (index == prog_prev_ || index == prog_next_) {
+                // v1.3.0+ chunk: it writes the arrow triggers, so its
+                // program index is already in the category-block order
+                // and must not be remapped by remapV1212Chunk.
+                chunk_saw_v130_.store(true, std::memory_order_release);
             }
         }
         // Compare against the previous Type/Mix *before* we update the
@@ -676,6 +707,18 @@ public:
                 if (pg >= 0 && pg != currentProgram()) {
                     legacy_armed_.store(false, std::memory_order_release);
                     setProgram(pg);
+                    return;
+                }
+            } else if (index == prog_prev_ || index == prog_next_) {
+                // v1.3.0 preset arrows: any live set steps by one. The
+                // value itself is meaningless (the TUI's Toggle Switch
+                // flips it), so every tap steps, clamped at both ends
+                // exactly like the Program choice knob.
+                const int dest = currentProgram() + ((index == prog_next_) ? 1 : -1);
+                if (dest >= 0 && dest < numPrograms() && dest != currentProgram()) {
+                    legacy_armed_.store(false, std::memory_order_release);
+                    v1212_armed_.store(false, std::memory_order_release);
+                    setProgram(dest);
                     return;
                 }
             }
@@ -1002,10 +1045,15 @@ private:
     int hdr_name_ = -1, hdr_num_ = -1;
     int browse_prog_ = -1, browse_cat_ = -1;
     int sound_ = -1;
+    int prog_prev_ = -1, prog_next_ = -1;   // v1.3.0 arrow triggers (871/872)
     int transpose_ = -1, key_frame_ = -1;
     int held_[128] = {};   // raw notes currently held, in press order
     int held_n_ = 0;
     std::atomic<bool> chunk_saw_v113_{false};  // this chunk wrote 868 (v1.1.3+)
+    std::atomic<bool> chunk_saw_v130_{false};  // this chunk wrote 871/872 (v1.3.0+)
+    std::atomic<bool> v1212_armed_{false};
+    std::atomic<int>  v1212_old_{-1};
+    std::atomic<int64_t> v1212_until_ms_{0};
     // v1.1.3: one-shot host re-send window after a v1.0.0..v1.1.2 chunk,
     // whose host program number is in the 200-program order.
     std::atomic<bool> v112_armed_{false};
@@ -1690,7 +1738,9 @@ public:
         // flags cannot make a later pre-v1.0.0 chunk look new-order.
         chunk_saw_browse_.store(false, std::memory_order_release);
         chunk_saw_v113_.store(false, std::memory_order_release);
+        chunk_saw_v130_.store(false, std::memory_order_release);
         v112_armed_.store(false, std::memory_order_release);
+        v1212_armed_.store(false, std::memory_order_release);
         // Mark the coming LoadGuard writes as a session chunk, so a
         // later setProgram (which also uses LoadGuard) cannot re-arm
         // the legacy redirect by setting chunk_pending_finish_.
@@ -1703,8 +1753,16 @@ public:
         const bool from_session = chunk_from_session_.exchange(false, std::memory_order_acq_rel);
         const bool v100 = chunk_saw_browse_.load(std::memory_order_acquire);
         const bool hdr  = chunk_saw_hdr_.exchange(false, std::memory_order_acq_rel);
-        if (v100 && from_session && !chunk_saw_v113_.load(std::memory_order_acquire))
-            remapV112Chunk(hdr);
+        if (v100 && from_session && !chunk_saw_v130_.load(std::memory_order_acquire)) {
+            // Pre-v1.3.0 session: its program index is in an older
+            // order. v1.0.0..v1.1.2 chunks go through the 200-program
+            // remap (which resolves by name into the current order);
+            // v1.1.3..v1.2.12 chunks go through the v1.2.12 remap.
+            if (!chunk_saw_v113_.load(std::memory_order_acquire))
+                remapV112Chunk(hdr);
+            else
+                remapV1212Chunk(hdr);
+        }
         if (v100 || !from_session) {
             // Leave chunk_saw_browse_ set when this was a v1.0.0+ chunk
             // so syncHeaderReadouts knows the index is already new-order.
@@ -1781,6 +1839,46 @@ public:
         const int old = v112_old_.load(std::memory_order_acquire);
         if (old >= 0 && i != old) return i;
         const int nw = purezen::mapV112Program(i);
+        return nw >= 0 ? nw : i;
+    }
+
+    // v1.3.0: a v1.1.3..v1.2.12 session chunk carries its program
+    // number in the v1.2.12 order (926 programs, categories
+    // interleaved). Move it (864/865 and an HDRU program) to the
+    // category-block order, and open a 2 s window in which the host's
+    // re-send of that old number is mapped the same way (see
+    // mapV1212HostProgram). Mirrors remapV112Chunk exactly.
+    void remapV1212Chunk(bool hdr) {
+        int old = -1;
+        if (hdr && hdr_name_ >= 0 && hdr_num_ >= 0) {
+            const int na = getInt(hdr_name_);
+            const int nu = getInt(hdr_num_);
+            if (na == nu && na >= 0 && na < purezen::kV1212ProgramCount) {
+                old = na;
+                const int nw = purezen::mapV1212Program(na);
+                if (nw >= 0) {
+                    syncing_header_ = true;
+                    set(hdr_name_, (float)nw);
+                    set(hdr_num_,  (float)nw);
+                    syncing_header_ = false;
+                    currentProgram_ = nw;
+                }
+            }
+        }
+        const int pp = pending_hdr_user_prog_.load(std::memory_order_acquire);
+        if (pp >= 0 && pp < purezen::kV1212ProgramCount && purezen::mapV1212Program(pp) >= 0)
+            pending_hdr_user_prog_.store(purezen::mapV1212Program(pp), std::memory_order_release);
+        v1212_old_.store(old, std::memory_order_release);
+        v1212_until_ms_.store(nowMs() + kLegacyReplayMs_, std::memory_order_release);
+        v1212_armed_.store(true, std::memory_order_release);
+    }
+    // Called from the dispatcher before effSetProgram. One-shot.
+    int mapV1212HostProgram(int i) {
+        if (!v1212_armed_.exchange(false, std::memory_order_acq_rel)) return i;
+        if (nowMs() > v1212_until_ms_.load(std::memory_order_acquire)) return i;
+        const int old = v1212_old_.load(std::memory_order_acquire);
+        if (old >= 0 && i != old) return i;
+        const int nw = purezen::mapV1212Program(i);
         return nw >= 0 ? nw : i;
     }
 
@@ -1965,6 +2063,7 @@ static VstIntPtr pzDispatch(AEffect* e, VstInt32 opcode, VstInt32 index,
     if (guarded) z->hostEnter();
     if (z && opcode == effSetProgram) {
         value = (VstIntPtr)z->mapV112HostProgram((int)value);
+        value = (VstIntPtr)z->mapV1212HostProgram((int)value);
         int mapped = (int)value;
         if (z->swallowLegacySetProgram((int)value, mapped)) {
             z->adoptProgramIndex(mapped);

@@ -1,10 +1,45 @@
 # Xen Plus factory library
 
-The current v1.2.12 instrument ships **926** factory programs in the same
+The current v1.3.0 instrument ships **926** factory programs in the same
 20 categories, and a 92-group Core wave ROM (about 234 MB; 244,859,320
 bytes). Browse them on the **BROWSE** page with the **CATEGORY**, **SOUND**
-and **PROGRAM** knobs (not category buttons). The header shows the live
-program name, its category, and `001 / 926`.
+and **PROGRAM** knobs (not category buttons), or tap the preset arrows on
+any page. The header shows the live program name, its category, and
+`001 / 926`.
+
+Since v1.3.0 the programs are stored in category order — every preset
+sits in exactly one category, and each category is one unbroken block, so
+stepping through the library walks category by category:
+
+| Category | Programs | Count |
+|---|---|---:|
+| Init | 1 | 1 |
+| Piano | 2–75 | 74 |
+| Keys/EP | 76–160 | 85 |
+| Organ | 161–174 | 14 |
+| Synth Lead | 175–246 | 72 |
+| Synth Pad | 247–353 | 107 |
+| Synth | 354–393 | 40 |
+| Bass | 394–494 | 101 |
+| Strings | 495–576 | 82 |
+| Brass | 577–593 | 17 |
+| SynBrass | 594–598 | 5 |
+| Woodwind | 599–611 | 13 |
+| Guitar | 612–623 | 12 |
+| Plucks | 624–690 | 67 |
+| Bells/Mallets | 691–780 | 90 |
+| Choir/Vox | 781–847 | 67 |
+| Drums/Perc | 848–889 | 42 |
+| Arp | 890–903 | 14 |
+| LoFi | 904–909 | 6 |
+| FX/Atmos | 910–926 | 17 |
+
+The full program-by-program map for this order is in
+`LIBRARY-MAP-v1.3.0.txt` in the source tree. Programs from your own WAV
+files (`Content/user/samples`) appear after the factory list in a
+**User Samples** category, as before. No tone changed in the regrouping:
+every program renders exactly as it did in v1.2.12, and projects saved in
+v1.2.12 or earlier load onto the same program by name.
 
 The catalogue below is the v1.1.3 library (196 programs, 82 wave groups)
 and is kept as a record of that earlier set. It is not a complete list of

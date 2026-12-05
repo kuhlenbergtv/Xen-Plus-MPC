@@ -3,6 +3,7 @@
 // No Roland, BOSS, or model product names.
 #include "tone.h"
 #include "fx.h"
+#include "order_v1212.h"
 #include <vector>
 #include <utility>
 #include <cstring>
@@ -1697,6 +1698,19 @@ inline const std::vector<FactoryPreset>& factory() {
         auto zp = makeFactoryZP500();
         for (auto& pr : zp) { pr.category = catName(pr.cat_index); pr.tone.category = pr.cat_index; }
         o.insert(o.end(), zp.begin(), zp.end());
+        // v1.3.0: the whole library is regrouped into category blocks.
+        // Until now only the first 196 programs were category-sorted;
+        // the v1.2.0 / v1.2.3 / Zen-Plus 500 blocks were appended in
+        // authored order, so the Program list (and the host browser)
+        // interleaved categories (548 category runs over 926 programs).
+        // A stable sort by browse rank puts every program in exactly
+        // one contiguous category block, keeping the within-category
+        // order each block already had. No program's category or tone
+        // changes. Session chunks from v1.1.3..v1.2.12 carry indices in
+        // the old order and are remapped by name (mapV1212Program).
+        std::stable_sort(o.begin(), o.end(), [](const FactoryPreset& a, const FactoryPreset& b) {
+            return catBrowseRank(a.cat_index) < catBrowseRank(b.cat_index);
+        });
         return o;
     }();
     return v;
@@ -1716,6 +1730,20 @@ inline int mapV112Program(int i) {
     static const std::vector<int> m = [] {
         std::vector<int> v;
         for (const auto& pr : factoryV112()) v.push_back(programIndexByName(pr.name));
+        return v;
+    }();
+    return (i >= 0 && i < (int)m.size()) ? m[(size_t)i] : -1;
+}
+
+// v1.2.12 program index (0..925) -> v1.3.0 index, by name through the
+// fixed v1.2.12 order table (order_v1212.h). Every v1.1.3..v1.2.12
+// session stores its program in the v1.2.12 order (later libraries only
+// appended), so this one map covers them all.
+inline int mapV1212Program(int i) {
+    static const std::vector<int> m = [] {
+        std::vector<int> v;
+        for (int k = 0; k < kV1212ProgramCount; ++k)
+            v.push_back(programIndexByName(kV1212ProgramOrder[k]));
         return v;
     }();
     return (i >= 0 && i < (int)m.size()) ? m[(size_t)i] : -1;
