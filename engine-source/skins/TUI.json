@@ -357,7 +357,7 @@
                                     "data": {
                                         "version": 2,
                                         "knobType": "FilmStrip",
-                                        "filmStrip": "knob_uni_64.png",
+                                        "filmStrip": "knob_uni_50.png",
                                         "numFrames": 127,
                                         "invert": false,
                                         "handleName": "Data"
@@ -373,7 +373,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "27 0 64 64"
+                                    "bounds": "34 0 50 50"
                                 }
                             },
                             {
@@ -410,7 +410,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 61 118 18"
+                                    "bounds": "0 48 118 18"
                                 }
                             },
                             {
@@ -447,7 +447,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 77 118 20"
+                                    "bounds": "0 64 118 20"
                                 }
                             }
                         ]
@@ -1556,7 +1556,7 @@
                                             "style": "SemiBold",
                                             "height": 16.0
                                         },
-                                        "colour": "ffC9CCCE",
+                                        "colour": "ff1BD1CF",
                                         "justification": "left verticallyCentred",
                                         "case": "Original"
                                     },
@@ -2021,7 +2021,7 @@
                                             "style": "SemiBold",
                                             "height": 16.0
                                         },
-                                        "colour": "ffC9CCCE",
+                                        "colour": "ff1BD1CF",
                                         "justification": "left verticallyCentred",
                                         "case": "Original"
                                     },
@@ -2738,7 +2738,7 @@
                                             "style": "SemiBold",
                                             "height": 16.0
                                         },
-                                        "colour": "ffC9CCCE",
+                                        "colour": "ff1BD1CF",
                                         "justification": "left verticallyCentred",
                                         "case": "Original"
                                     },
@@ -2824,7 +2824,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "74 495 118 97"
+                                "bounds": "74 508 118 84"
                             }
                         },
                         {
@@ -2853,7 +2853,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "262 495 118 97"
+                                "bounds": "262 508 118 84"
                             }
                         },
                         {
@@ -2882,7 +2882,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "487 495 118 97"
+                                "bounds": "487 508 118 84"
                             }
                         },
                         {
@@ -2911,7 +2911,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "675 495 118 97"
+                                "bounds": "675 508 118 84"
                             }
                         },
                         {
@@ -2940,7 +2940,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "900 495 118 97"
+                                "bounds": "900 508 118 84"
                             }
                         },
                         {
@@ -2969,7 +2969,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1088 495 118 97"
+                                "bounds": "1088 508 118 84"
                             }
                         },
                         {
@@ -3290,7 +3290,7 @@
                                             "style": "SemiBold",
                                             "height": 16.0
                                         },
-                                        "colour": "ffC9CCCE",
+                                        "colour": "ff1BD1CF",
                                         "justification": "left verticallyCentred",
                                         "case": "Original"
                                     },

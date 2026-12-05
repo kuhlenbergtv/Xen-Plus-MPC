@@ -168,7 +168,7 @@ def page_common(im, active):
     draw_text(im, "PRESET", PRESET_X, 123 + DY + 11, "SemiBold", 14, 2.5, TXT_DIM)
     hline(im, PRESET_X, PRESET_X + 668, 277 + DY, (40, 40, 40))
     # tuning prefix: sits left of the Tuning label (x 1167), centred on the label's mid line
-    draw_text(im, "A =", 1161, 328 + 6, "SemiBold", 16, 1.0, TEAL, "r")
+    draw_text(im, "A =", 1156, 328 + 6, "SemiBold", 16, 1.0, TEAL, "r")
     hline(im, 0, W, HAIR_BODY_Y, HAIR)
 
 
@@ -178,12 +178,12 @@ def make_bg(name, out):
     if name == "bg_browse.png":
         section(im, "SOUND LIBRARY")
     elif name == "bg_studio.png":
-        section(im, "LEVEL")
+        section(im, "TONE")
     elif name == "bg_fx.png":
         section(im, "EFFECTS")
         for cx, t in ((227, "GLOBAL FX"), (640, "MULTI FX 1"), (1053, "MULTI FX 2")):
             draw_text(im, t, cx, 471, "SemiBold", 14, 2.0, TXT_MID, "c")
-        for x in (433, 846):
+        for x in (427, 853):
             vline(im, x, 452, 598, DIV)
     else:
         section(im, "PARTIALS")
@@ -306,13 +306,14 @@ KINDS = {  # card key -> (card width, knob size, name font, value font)
     "largeCompactKnobCard": (118, 64, 12, 14),
     "largeHeaderKnobCard": (118, 64, 13, 15),
     "compactKnobCard": (118, 50, 13, 15),
-    "compactKnobCardNP": (118, 64, 13, 15),
+    "compactKnobCardNP": (118, 50, 13, 15),  # same 50 px as compactKnobCard (v1.2.10 / zoomed skin)
     "knobCard": (118, 64, 13, 15),
     "macroKnobCard": (168, 100, 14, 16),
     "macroKnobCardNP": (168, 100, 14, 16),
 }
 STRIP = {50: "knob_uni_50.png", 64: "knob_uni_64.png", 100: "knob_uni_100.png"}
 LABEL_FONT = {"Preset category": 19, "Preset number": 52, "Preset name": 52, "Tuning": 16}
+VALUE_TEAL = "ff1BD1CF"  # same as the preset number/name values
 
 TOP = {  # per control: bounds in new coordinates, same on every tab
     "MIDI transpose": (931, 4), "LEVEL": (1066, 4), "Keyboard view toggle": (1184, 20, 76, 32),
@@ -327,8 +328,8 @@ PAGE = {
               "MONO": (MARGIN, 443, 154, 34), "UNISON": (MARGIN, 487, 154, 34), "LEGATO": (MARGIN, 531, 154, 34),
               "PORTAMENTO": (MARGIN, 575, 154, 34),
               "CUTOFF": (213, 459), "RESONANCE": (422, 459), "ATTACK": (632, 459), "RELEASE": (841, 459), "VIBRATO": (1051, 459)},
-    "FX": {"FX TYPE": (74, 495), "FX MIX": (262, 495), "MFX 1 ON": (487, 495), "MFX 1 TYPE": (675, 495),
-           "MFX 2 ON": (900, 495), "MFX 2 TYPE": (1088, 495)},
+    "FX": {"FX TYPE": (74, 508), "FX MIX": (262, 508), "MFX 1 ON": (487, 508), "MFX 1 TYPE": (675, 508),
+           "MFX 2 ON": (900, 508), "MFX 2 TYPE": (1088, 508)},
     "PARTIALS": {"P1 ON": (100, 438, 150, 40), "P2 ON": (410, 438, 150, 40), "P3 ON": (720, 438, 150, 40),
                  "P4 ON": (1030, 438, 150, 40),
                  "P1 LEVEL": (116, 530), "P2 LEVEL": (426, 530), "P3 LEVEL": (736, 530), "P4 LEVEL": (1046, 530)},
@@ -365,6 +366,8 @@ def polish_tui(skin):
             cd = c["componentData"]; nm = cd["name"]
             if cd["type"] == "Label" and nm in LABEL_FONT:
                 cd["data"]["textStyle"]["font"]["height"] = float(LABEL_FONT[nm])
+                if nm == "Tuning":
+                    cd["data"]["textStyle"]["colour"] = VALUE_TEAL
             if nm in table:
                 b = table[nm]
                 if len(b) == 2:   # card: size from its definition

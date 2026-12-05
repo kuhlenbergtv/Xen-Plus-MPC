@@ -24,7 +24,9 @@ own WAVs in the old folder's `Content/user/samples`, move them into
 - The plugin is now called **Xen Plus** (package folder `AC3 Technologies - VST - Xen Plus`,
   binaries `xen-plus-arm32.so` / `xen-plus-arm64.so`). The plugin ID `PuZn` is unchanged.
 - The touchscreen is zoomed in (1.0475x) so the outer border and the panel outlines at the window edges are gone; the panels run edge to edge on one dark surface (no grey bars).
-- Audio, programs and parameters are unchanged from v1.2.10.
+- A polish pass redraws the four pages sharp at native resolution (whole-pixel hairlines, exact-size knobs, one layout grid). In the XEN PLUS wordmark only the P is teal.
+- The BASIC page section title is **TONE** (it used to say LEVEL, which was also the name of the header output knob).
+- Audio, programs and parameters are unchanged from v1.2.10. The plugin ID `PuZn` is unchanged.
 
 ## v1.2.5 — wave-ROM bank rebuilt
 

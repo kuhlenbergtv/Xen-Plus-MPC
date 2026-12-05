@@ -49,11 +49,19 @@ def strip(o):
                 x["height"] = "*"
             if "filmStrip" in x:
                 x["filmStrip"] = "*"
+
             for v in x.values(): rec(v)
         elif isinstance(x, list):
             for v in x: rec(v)
     rec(o); return o
-(ok if strip(tn) == strip(to) else bad)("TUI.json identical to v1.2.10 except bounds, label font heights and film-strip file names")
+def blank_tuning_colour(o):
+    o = copy.deepcopy(o)
+    for t in o["tabs"]:
+        for c in t["componentDefinition"]["componentsData"]:
+            if c["componentData"]["name"] == "Tuning":
+                c["componentData"]["data"]["textStyle"]["colour"] = "*"
+    return o
+(ok if blank_tuning_colour(strip(tn)) == blank_tuning_colour(strip(to)) else bad)("TUI.json identical to v1.2.10 except bounds, label font heights, film-strip file names and the Tuning value colour")
 (ok if (new / "Q-Links.json").read_bytes() == (old / "Q-Links.json").read_bytes() else bad)("Q-Links.json byte-identical (reading order, bindings)")
 (ok if all(a["qlinkBoundsData"] == b["qlinkBoundsData"] for a, b in zip(tn["tabs"], to["tabs"])) else bad)("qlinkBoundsData unchanged")
 (ok if '"type": "Focus"' not in rn else bad)("no Focus components (as v1.2.10)")
@@ -121,6 +129,24 @@ for bgn in ("bg_browse.png", "bg_studio.png", "bg_fx.png", "bg_partials.png"):
     flat = float((a == 20).all(2).mean())
     greys = int(((a[..., 0] == a[..., 1]) & (a[..., 1] == a[..., 2]) & (a[..., 0] >= 24) & (a[..., 0] <= 64)).sum())
     (ok if flat > 0.9 else bad)(f"{bgn}: {flat:.1%} of pixels are exactly the 20,20,20 surface; {greys} neutral-grey pixels (hairlines, dividers and text only)")
+
+# 3d. Tuning value colour is the same teal as the other value readouts
+for t in tn["tabs"]:
+    for comp in t["componentDefinition"]["componentsData"]:
+        if comp["componentData"]["name"] == "Tuning":
+            col = comp["componentData"]["data"]["textStyle"]["colour"]
+            (ok if col.lower() == "ff1bd1cf" else bad)(f"{t['tabName']}: Tuning colour {col} (expected ff1BD1CF)")
+
+# 3e. every button graphic is no larger than its touch bounds (firmware centres the bitmap)
+for t in tn["tabs"]:
+    for comp in t["componentDefinition"]["componentsData"]:
+        cd = comp["componentData"]
+        if cd["type"] != "Button":
+            continue
+        x, y, w, h = [int(v) for v in comp["bounds"]["bounds"].split()]
+        for k in ("onImage", "offImage"):
+            iw, ih = Image.open(new / cd["data"][k]).size
+            (ok if iw <= w and ih <= h else bad)(f"{t['tabName']}/{cd['name']}: {k} {iw}x{ih} vs touch {w}x{h}")
 
 # 4. overlaps between focusable controls: compare old vs new per tab
 def overlaps(tui):

@@ -1,7 +1,15 @@
 # Xen Plus by AC3 Technologies
 
 A Fourfold instrument for Akai MPC standalone, built with the official
-MPC Plugin SDK. Version 1.1.3.
+MPC Plugin SDK. Current version: **1.2.11**.
+
+v1.2.11 is the current release: the product is named Xen Plus (plugin ID
+`PuZn` unchanged), the touchscreen is borderless and polished, and the
+BASIC page section title is TONE. See `RELEASE-NOTES-v1.2.11.md` and the
+top-level `README.md`. Delete the old `AC3 Technologies - VST - XENOLOGY`
+folder before installing.
+
+The notes below are historical (v1.1.3 and earlier).
 
 Xen Plus is an original instrument. It recreates *behaviour* of a modern
 multi-partial rompler/synth — not a particular company's samples, art,

@@ -1,4 +1,4 @@
-# Xen Plus v1.2.11 — renamed, borderless touchscreen
+# Xen Plus v1.2.11 — renamed, borderless touchscreen, polish
 
 ## Rename
 The instrument is now **Xen Plus** (it was called Xenology from v1.2.8 to v1.2.10). The name is
@@ -58,6 +58,12 @@ the separator between the two panels remain. No stroke, margin or rounded corner
     buttons) get a faint 1 px lighter rim (52,92,97) so they read on the black; KEYS is unchanged.
   - Decoded RAM of the referenced skin images: 97.6 MB -> 102.4 MB (+4.8 MB: three exact-size knob strips,
     10.4 MB, replace the single 84 px strip, 3.6 MB; the 80 MB keyboard strip dominates as before).
+- The BASIC page section title is **TONE** (over the mode buttons and the CUTOFF / RESONANCE / ATTACK /
+  RELEASE / VIBRATO knobs, and over the keyboard view). It used to say LEVEL, which was also the name of
+  the header output-level knob.
+- QA follow-ups on the polish pass: the FX page's compact knobs are the same 50 px size as in v1.2.10
+  (the polish pass had drawn them at 64 px); the "A = 440.0 Hz" tuning readout is one teal colour with a
+  clearer gap after "A ="; the FX column dividers sit on equal thirds of the window.
 - TUI.json is otherwise identical to v1.2.10 (including the no-popup Program/FX controls); Q-Links.json,
   qlinkBoundsData, parameter handles and `uiversion` are unchanged.
 - Stale, unreferenced images that still carried the old name (`approved-studio-mockup.png`,
