@@ -15,8 +15,10 @@ Requirements
 What you need
   This full zip is the complete plugin: ARM 32-bit and 64-bit binaries,
   touchscreen skins, the wave-ROM bank (Content/waves/bank.bin, about
-  175 MB), this notice, the user manual (MANUAL.md), the effects guide
-  (FX_GUIDE.md) and the library list (LIBRARY.md).
+  234 MB; 244,859,320 bytes), this notice, the user manual (MANUAL.md),
+  the effects guide (FX_GUIDE.md), the library notes (LIBRARY.md), the
+  user-sample notes (SAMPLE-LOADING.md), and an empty
+  Content/user/samples folder for your own WAV files.
 
   If you ever install a plugin-only folder without the bank, Xen Plus
   still loads and plays a built-in virtual-analog sound, and any factory
@@ -36,8 +38,10 @@ Install from a USB drive or SD card
          VST/xen-plus-arm32.so
          VST/xen-plus-arm64.so
          Plugin Skins/   (or skins/)
-         Content/        (after the bank is unzipped)
-         plugin.json, INSTALL.txt, README.md, MANUAL.md, FX_GUIDE.md, …
+         Content/waves/bank.bin
+         Content/user/samples/   (empty; drop your own WAVs here)
+         plugin.json, INSTALL.txt, README.md, MANUAL.md, FX_GUIDE.md,
+         LIBRARY.md, SAMPLE-LOADING.md, …
 
   3. Confirm Content/waves/bank.bin sits inside
      "AC3 Technologies - VST - Xen Plus", with ATTRIBUTION.md and the
@@ -45,6 +49,13 @@ Install from a USB drive or SD card
 
   4. Eject the drive, put it in the MPC if needed, enable External Plugin
      Support as above, and restart. Xen Plus appears under External Plugins.
+
+User samples
+  To load your own WAV files, place them in
+  Content/user/samples/ inside the plugin folder, then reload Xen Plus.
+  The folder is included empty in this zip; it is not created automatically
+  if you delete it. Each WAV becomes a program in the User Samples
+  category, after the 926 factory programs. See SAMPLE-LOADING.md.
 
 Install over your network (optional)
   If you have the official MPC Plugin SDK tools and the MPC is on the same
@@ -54,7 +65,8 @@ Install over your network (optional)
 
   mpc_remote add and mpc_remote update replace the WHOLE plugin folder.
   If your wave-ROM bank is already in that folder, merge or re-add the
-  bank afterwards, or you will lose Content/waves/bank.bin.
+  bank afterwards, or you will lose Content/waves/bank.bin. The same is
+  true of Content/user/samples.
 
 After updating
   Restart the MPC so it loads the new screens (it keeps skins in memory),

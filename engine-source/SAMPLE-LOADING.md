@@ -55,7 +55,10 @@ registration, library membership, category resolution),
 ## File contract
 
 * Folder: `Content/user/samples/` inside the installed plugin
-  folder. Files are picked up at plugin load; reload to refresh.
+  folder. The release zip includes this folder empty (with a short
+  README). If it is missing, create it yourself; the plugin does not
+  create it at runtime. Files are picked up at plugin load; reload to
+  refresh.
 * Format: WAV (RIFF), PCM 16/24/32-bit integer or 32-bit float,
   mono or stereo. **Stereo is summed to mono** — the wave pool is
   mono. Any sample rate: converted to 44.1 kHz on load by linear

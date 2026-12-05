@@ -5,9 +5,13 @@ MPC Plugin SDK. Current version: **1.2.11**.
 
 v1.2.11 is the current release: the product is named Xen Plus (plugin ID
 `PuZn` unchanged), the touchscreen is borderless and polished, and the
-BASIC page section title is TONE. See `RELEASE-NOTES-v1.2.11.md` and the
-top-level `README.md`. Delete the old `AC3 Technologies - VST - XENOLOGY`
-folder before installing.
+BASIC page section title is TONE. The wave-ROM bank is about 234 MB
+(`Content/waves/bank.bin`, 244,859,320 bytes) and ships inside the plugin
+zip, along with INSTALL.txt, README.md, MANUAL.md, FX_GUIDE.md,
+LIBRARY.md, SAMPLE-LOADING.md, and an empty Content/user/samples folder
+for user WAVs. See `RELEASE-NOTES-v1.2.11.md` and the top-level
+`README.md`. Delete the old `AC3 Technologies - VST - XENOLOGY` folder
+before installing.
 
 The notes below are historical (v1.1.3 and earlier).
 

@@ -4,11 +4,11 @@
 
 A Fourfold instrument for Akai MPC standalone, built with the official MPC Plugin SDK.
 
-**Version 0.9.8** (this manual)
+**Version 1.2.11** (this manual)
 
 Xen Plus is a single-timbral synth and sample instrument. One tone plays at a time on one MPC track. A tone holds common (tone-wide) settings plus up to four **partials**. Each partial is a full voice path: oscillator, pitch, filter, amplifier, envelopes, and two LFOs. The in-product engine name is **Fourfold**.
 
-This build ships **176** original factory programs, a Core wave ROM (optional, about 175 MB), chorus, delay and hall/room/plate reverb, two multi-effect (MFX) slots with **fifteen** types and **69** original presets (all of them processed), performance macros, a four-slot modulation matrix that can also modulate MFX parameters, selectable 12/18/24 dB filter slopes including the Junction analogue-style filter, a 4-stage envelope with an ADSR switch and optional T1–T4 / L0–L4 controls, a 1–9-saw MultiSaw oscillator, two LFOs with fade, offset, rate keyfollow and tempo sync (including LFO 2), a 16-step LFO with a per-step editor, designable drum kits with per-key editing and six compressors (as parameters, not on the touchscreen), FXM colours 1–4 and a dual-mono PCM right wave (the bank itself is still mono — see §6 and §18), per-partial 3-band EQ, key and velocity fades, pitch keyfollow, stretch tuning and soft pedal, MIDI learn, plugin-side program change, user program slots, and an optional Eco quality mode (Quality, as a parameter).
+This build ships **926** original factory programs, a Core wave ROM (about 234 MB; 244,859,320 bytes, included in the plugin zip), chorus, delay and hall/room/plate reverb, two multi-effect (MFX) slots with **fifteen** types and **69** original presets (all of them processed), performance macros, a four-slot modulation matrix that can also modulate MFX parameters, selectable 12/18/24 dB filter slopes including the Junction analogue-style filter, a 4-stage envelope with an ADSR switch and optional T1–T4 / L0–L4 controls, a 1–9-saw MultiSaw oscillator, two LFOs with fade, offset, rate keyfollow and tempo sync (including LFO 2), a 16-step LFO with a per-step editor, designable drum kits with per-key editing and six compressors (as parameters, not on the touchscreen), FXM colours 1–4 and a dual-mono PCM right wave (the bank itself is still mono — see §6 and §18), per-partial 3-band EQ, key and velocity fades, pitch keyfollow, stretch tuning and soft pedal, MIDI learn, plugin-side program change, user program slots, optional user WAV loading from `Content/user/samples`, and an optional Eco quality mode (Quality, as a parameter).
 
 > This release was tested in the SDK’s MPC host simulator, not on a real MPC. After you install it, work through the sound on your own unit and watch the MPC’s CPU meter, especially on denser programs.
 
@@ -19,7 +19,7 @@ This build ships **176** original factory programs, a Core wave ROM (optional, a
 1. [Install on the MPC](#1-install-on-the-mpc)
 2. [Quick start](#2-quick-start)
 3. [Touchscreen pages](#3-touchscreen-pages)
-4. [The PLAY page and macros](#4-the-play-page-and-macros)
+4. [The BASIC page and macros](#4-the-basic-page-and-macros)
 5. [Tone and partial editing](#5-tone-and-partial-editing)
 6. [Oscillators](#6-oscillators)
 7. [Filters](#7-filters)
@@ -56,10 +56,11 @@ This build ships **176** original factory programs, a Core wave ROM (optional, a
 
 ### What you need
 
-1. **The plugin zip** — ARM 32-bit and 64-bit binaries, touchscreen skins, and this documentation. A few megabytes.
-2. **The wave-ROM bank zip** (separate, about 175 MB — the v0.4.1 bank). v0.5 uses the same bank as v0.4.1; you do not need a new one if you already joined those parts. If the bank is over an upload limit it may be split into parts; rejoin them first, following the instructions that come with the parts.
+The plugin zip is the complete instrument: ARM 32-bit and 64-bit binaries, touchscreen skins, the wave-ROM bank (`Content/waves/bank.bin`, about **234 MB**; 244,859,320 bytes), this manual, `INSTALL.txt`, `README.md`, `FX_GUIDE.md`, `LIBRARY.md`, `SAMPLE-LOADING.md`, and an empty `Content/user/samples` folder for your own WAV files.
 
 If you skip the bank, Xen Plus still loads and plays a built-in virtual-analog sound. Any factory program that uses samples falls back to that sound until the bank is in place.
+
+**Upgrading from an older build called Xenology or Pure Zen:** delete the old plugin folder from `VST2 Plugins` first — `AC3 Technologies - VST - XENOLOGY` or `AC3 Technologies - VST - Pure Zen`. The plugin ID is unchanged, so existing projects still load. If you keep your own WAVs in the old folder's `Content/user/samples`, move them into `AC3 Technologies - VST - Xen Plus/Content/user/samples`.
 
 ### Install from a USB drive or SD card
 
@@ -76,87 +77,99 @@ If you skip the bank, Xen Plus still loads and plays a built-in virtual-analog s
      VST/xen-plus-arm32.so
      VST/xen-plus-arm64.so
      Plugin Skins/   (or skins/)
-     Content/        (after the bank is unzipped)
-     plugin.json, INSTALL.txt, …
+     Content/waves/bank.bin
+     Content/user/samples/   (empty; drop your own WAVs here)
+     plugin.json, INSTALL.txt, README.md, MANUAL.md, FX_GUIDE.md,
+     LIBRARY.md, SAMPLE-LOADING.md, …
    ```
 
-3. Unzip the wave-ROM bank into the same plugin folder so that `Content/waves/bank.bin` sits inside `AC3 Technologies - VST - Xen Plus`. Keep `ATTRIBUTION.md` and the LICENSE files next to the bank.
+3. Confirm `Content/waves/bank.bin` sits inside `AC3 Technologies - VST - Xen Plus`. Keep `ATTRIBUTION.md` and the LICENSE files next to the bank (they are already in this zip).
 
 4. Eject the drive, put it in the MPC if needed, enable External Plugin Support as above, and restart. Xen Plus appears under **External Plugins**.
+
+### User samples
+
+The zip includes an empty `Content/user/samples` folder. To play your own WAV files, drop them in that folder and reload Xen Plus. Each file becomes one program in a **User Samples** category, after the 926 factory programs. If you delete the folder, create it again yourself — the plugin does not create it at runtime. See `SAMPLE-LOADING.md` for the file contract (WAV, 16/24/32-bit PCM or 32-bit float, mono or stereo; stereo is summed to mono).
 
 ### Install over the network (optional)
 
 If you have the official MPC Plugin SDK tools and the MPC is on the same network, you can push the built plugin folder with `tools/mpc_remote.py` (see the SDK’s GETTING STARTED). The folder name must stay `AC3 Technologies - VST - Xen Plus`.
 
-`mpc_remote add` and `mpc_remote update` replace the **whole** plugin folder. If your wave-ROM bank is already in that folder, merge or re-add the bank afterwards, or you will lose `Content/waves/bank.bin`.
+`mpc_remote add` and `mpc_remote update` replace the **whole** plugin folder. If your wave-ROM bank is already in that folder, merge or re-add the bank afterwards, or you will lose `Content/waves/bank.bin`. The same is true of `Content/user/samples`.
 
 ### After updating
 
-Re-add Xen Plus on any existing tracks so the new screens and programs load.
+Restart the MPC so it loads the new screens (it keeps skins in memory), then re-add Xen Plus on any existing tracks so the new screens and programs load.
 
 ---
 
 ## 2. Quick start
 
 1. Create or select a track and load **Xen Plus** from External Plugins.
-2. On the **PLAY** page, tap a **Category** button and turn **Sound** (Q12) to choose a factory program (or use the MPC’s program list) — start with something simple such as **Init Tone**, **River Ivory** (Piano), or **Simple Saw** (Synth). The list is grouped by category.
+2. On the **BROWSE** page, turn **CATEGORY** to pick a group, then **SOUND** to step through that group — or turn **PROGRAM** to step through all 926 factory programs (the readout is `Category: Name`). You can also use the MPC’s program list. Start with something simple such as **Init Tone**, **River Ivory** (Piano), or **Simple Saw** (Synth).
 3. Play the MPC pads or a MIDI keyboard. You should hear sound. If a sample-based program is thin or clearly synthetic, check that `Content/waves/bank.bin` is in the plugin folder and restart.
-4. Go to the **PLAY** page. Raise **Volume** if needed (it is an output trim in dB). Try **Cutoff**, **Reso**, **Attack**, and **Release** — these are performance macros that offset the tone without rewriting every partial by hand — and **Vibrato**, which adds LFO 1 pitch movement. The **Category** buttons jump to the first program in that category; **Sound** steps through that category and **Program** steps through all 196 (labels are `Category: Name`).
-5. Open the **FX** page. Raise **Rev Send** for space, or pick an **M1 Preset** (and confirm **M1 On**) for a multi-effect. To hear chorus or delay, set **FX Type** to Chorus or Delay and raise **FX Mix**. Moving **FX Type** or **FX Mix** turns the insert on (or off, if you set Type to Off). Init Tone stores the insert off; that stays off until you edit, so factory sound is unchanged.
-6. Save your MPC project to keep the current program and any edits. Reloading the project restores them. Changing programs mid-note does not cut held notes.
+4. Go to the **BASIC** page (the main section title is **TONE**). Raise **LEVEL** in the header if needed (it is Volume, an output trim in dB). Try **CUTOFF**, **RESONANCE**, **ATTACK**, and **RELEASE** — these are performance macros that offset the tone without rewriting every partial by hand — and **VIBRATO**, which adds LFO 1 pitch movement.
+5. Open the **FX** page. Raise **REV SEND** in the header for space. Under **GLOBAL FX**, set **FX TYPE** to Chorus or Delay and raise **FX MIX**. Under **MULTI FX 1** or **MULTI FX 2**, turn the slot on and pick a type.
+6. Save your MPC project to keep the current program and any edits. Reloading the project restores them. Changing programs mid-note does not cut held notes. The **WRITE** button in the header is Save User (parameter 640); user slots are described in [§13](#13-midi-and-performance).
 
-Pitch bend defaults to ±2 semitones and sits at centre at rest. The mod wheel (MIDI CC 1) adds vibrato. Sustain (CC 64) is honoured.
+Pitch bend defaults to ±2 semitones and sits at centre at rest. The mod wheel (MIDI CC 1) adds vibrato. Sustain (CC 64) is honoured. **MIDI Transpose** in the header shifts incoming notes by −24 to +24 semitones.
 
 ---
 
 ## 3. Touchscreen pages
 
-**v1.1.3 layout (current).** Each page is a 4 × 4 grid of Q-Link cells under the header, and every control sits in its own cell, so the Q-Link in that cell (Screen Mode, Bank Direction "Column") turns it. Nothing opens a pop-up menu or list window. Tapping a control moves the Q-Links and the data wheel to it; the data wheel then steps it. Knobs also follow a vertical drag.
+**v1.2.11 layout (current).** There are four function-key pages: **BROWSE**, **BASIC**, **FX** and **PARTIALS**. They share one dark surface, edge to edge, with a common header. No control opens a pop-up menu or list window. Every choice is on its page as buttons or a stepped knob with a readout. Tapping a control moves the Q-Links and the data wheel to it; the data wheel then steps it. Knobs also follow a vertical drag.
 
-| Page | Cells (Q-Link: control) |
-|------|--------------------------|
-| **PLAY** | Q13 Volume, Q14 Cutoff, Q15 Reso, Q16 Vibrato, Q9 Attack, Q10 Release, Q11 **Program** (stepped, all 196, `Category: Name` readout), Q12 **Sound** (stepped through the chosen category, program-name readout). Q5, Q6, Q7, Q8 and Q1 each hold four **Category** buttons (20 in all: Init, Piano, Keys/EP, Organ · Synth Lead, Synth Pad, Synth, Bass · Strings, Brass, SynBrass, Woodwind · Guitar, Plucks, Bells/Mallets, Choir/Vox · Drums/Perc, Arp, LoFi, FX/Atmos). Tap one to jump to the first program in that category; the lit button is the current category; each block's Q-Link steps the category. |
-| **SOUND** | Q13 Part Cutoff, Q14 Part Reso, Q15 Part LFO1 Rt, Q16 Part LFO1Amp, Q9 Part Attack, Q10 Part Decay, Q11 Part Sustain, Q12 Part Release, Q5 **Partial** (four buttons, 1–4). |
-| **FX** | Q13 Rev Send, Q14 FX Mix, Q15 **FX Type** (Off / Chorus / Delay buttons; picking Chorus or Delay still turns the insert on, Off turns it off), Q16 **M1 Preset** (stepped knob, preset-name readout), Q9 **M1 On** (Off / On buttons). |
+The header on every page shows the program category, program number (`001 / 926`), program name and tuning (440 Hz default), plus these controls:
 
-The header keeps the program name, its category, Quality and `PROGRAM nnn / 196`. The history below describes earlier layouts.
+| Control | Parameter | Screen Mode Q-Link | Role |
+|---------|-----------|--------------------|------|
+| **MIDI transpose** | 869, MIDI Transpose, −24 to +24 st | Q1 | Shifts incoming notes. |
+| **LEVEL** | 0, Volume, −24 to +12 dB (default −8 dB) | Q2 | Output trim. |
+| **REV SEND** | 1, Rev Send | Q3 | Send to the dedicated reverb. |
+| **WRITE** | 640, Save User | — | Stores the current program in a user slot (see §13). |
+| **Preset arrows** | 866, Program | — | Step the current program. |
+| **Keyboard view toggle** | (local, not a parameter) | — | Shows or hides the on-screen keyboard. An animated three-octave keyboard (parameter 870, MIDI Key) is drawn on the BASIC page. |
+
+| Page | Section titles (painted) | On-screen controls | Screen Mode Q-Links |
+|------|--------------------------|--------------------|---------------------|
+| **BROWSE** | SOUND LIBRARY | **CATEGORY**, **SOUND**, **PROGRAM** knobs. CATEGORY chooses one of the 20 factory categories (Init, Piano, Keys/EP, Organ, Synth Lead, Synth Pad, Synth, Bass, Strings, Brass, SynBrass, Woodwind, Guitar, Plucks, Bells/Mallets, Choir/Vox, Drums/Perc, Arp, LoFi, FX/Atmos). SOUND steps through that category. PROGRAM steps through all 926 factory programs; the readout is `Category: Name`. If you have dropped WAV files into `Content/user/samples`, a **User Samples** category appears after the factory list. | Q4 CATEGORY (867), Q5 SOUND (868), Q6 PROGRAM (866) |
+| **BASIC** | TONE | **MONO**, **UNISON**, **LEGATO** and **PORTAMENTO** buttons (parameters 7 Mode, 8 Unison, 11 Legato, 12 Porto), plus **CUTOFF**, **RESONANCE**, **ATTACK**, **RELEASE** and **VIBRATO** knobs, and the animated keyboard. | Q4 CUTOFF (2), Q5 RESONANCE (3, parameter name Reso), Q6 ATTACK (4), Q7 RELEASE (5), Q8 VIBRATO (6) |
+| **FX** | EFFECTS, with GLOBAL FX, MULTI FX 1 and MULTI FX 2 | **FX TYPE** (Off / Chorus / Delay) and **FX MIX** for the insert effect; **MFX 1 ON** and **MFX 1 TYPE**; **MFX 2 ON** and **MFX 2 TYPE**. The type knobs list the fifteen MFX types (Off, then Phase Lattice, Comb Sweep, Twin Rotor, Edge Drive, Level Press, Tone Bands, Trem Pan, Carrier Ring, Quant Crush, Bloom Chamber, Wah Sweep, Slice Gate, Tape Echo, Pitch Shift, Gate Bloom). Moving FX Type or FX Mix still turns the insert on when Type is Chorus or Delay, and off when Type is Off. There is no on-screen MFX preset knob; presets remain parameters. | Q4 FX TYPE (20), Q5 FX MIX (23), Q6 MFX 1 ON (263), Q7 MFX 1 TYPE (264), Q8 MFX 2 ON (276), Q9 MFX 2 TYPE (277) |
+| **PARTIALS** | PARTIALS | **P1–P4 ON** and **P1–P4 LEVEL** for the four partials (on/off parameters 51, 104, 157, 210; level parameters 82, 135, 188, 241). | Q4 P1 LEVEL (82), Q5 P2 LEVEL (135), Q6 P3 LEVEL (188), Q7 P4 LEVEL (241) |
+
+In **Program Mode**, the sixteen Q-Links are the first sixteen parameters: Q1 Volume, Q2 Rev Send, Q3 Cutoff, Q4 Reso, Q5 Attack, Q6 Release, Q7 Vibrato, Q8 Mode, Q9 Unison, Q10 Uni Size, Q11 Uni Det, Q12 Legato, Q13 Porto, Q14 Porto Time, Q15 Porto Type, Q16 Bend Rng.
+
+Off the screen, and still fully usable as parameters (host automation, MIDI learn maps already made, session and program state): kit per-key editing and the six kit compressors; the modulation matrix; MIDI Learn, Clear Learn, program-change enable, user-slot Load and User Slot (WRITE on the header is Save User); Quality (Full / Eco); voice limit; insert FX on/off, reverb on/off and type; each MFX slot’s P-knobs and presets; per-partial oscillator, filter type and slope, EQ, 4-stage envelope, LFO 2, FXM, and the rest of the Part edit buffer; and the former TONE, PIT and SYS controls. Later sections of this manual still describe those parameters. The **Partial** parameter (17) is not on the touchscreen in this layout; it still chooses which partial the Part edit buffer targets.
+
+The history below describes earlier layouts (three pages named PLAY, SOUND and FX, category buttons, a Quality readout in the header, and no on-screen Save User). It is not the current screen.
 
 From v0.9.2 this instrument has **three** function-key pages: **PLAY**, **SOUND** and **FX**. Each page is deliberately light. Every parameter from earlier versions is still there (append-only; 868 in v1.0.1), still works inside factory programs, and still saves with the session. Only the on-screen set is smaller.
 
 From **v0.9.5** those three pages use a charcoal software-synth-style editor: an identity header inside the 1280×628 tab (the **AC3 TECHNOLOGIES** wordmark, **XEN PLUS**, an Init Tone / category bay, a live **QUALITY** readout of parameter 291, and **PROGRAM nnn / 176**), a left rail for PLAY / SOUND / FX, and **PART 1–4** tabs on SOUND that write the existing Partial parameter (param 17, still Q5). The function keys still switch pages; the rail is a visual indicator of the current page. From **v0.9.6** the program name and the PROGRAM index in the header are live Labels (parameters 864 and 865); in v0.9.5 they were baked into the background. Graphics are original (Titillium Web); there are no Roland or other third-party names, logos or assets. Q-Link assignments are unchanged from v0.9.4. From **v0.9.7** each on-screen control shows its Screen-Mode Q-Link caption (Q13, Q9, and so on) on the tab; the left-rail PLAY / SOUND / FX labels are still a visual indicator — the function keys switch pages.
 
-From **v1.0.0** the 176 factory programs are grouped by instrument category in the host program list, and PLAY has a **Library** row: **Category** (parameter 867, Q11) jumps to the first program in that category, and **Program** (parameter 866, Q12) selects among all 176. The header category kicker under the program name is live (parameter 38). You can still use the MPC’s own program list; names there stay the original short titles (`River Ivory`) so they fit the 24-character host limit. A full list, with counts, is in `LIBRARY.md`. Sessions from v0.9.9 still load the same sound. From **v1.0.1**, a project saved in v0.9.9 or earlier has its old program number mapped onto the new list by name, so the header and Program menu show the right program, and if the host re-sends the saved number the right program stays selected. **v1.0.2** makes that redirect one-shot: it closes after 2 seconds, or when you pick another program, so later picks from the program list play what they show. Program *numbers* in the host list have still moved because the bank is grouped, so when you pick a program yourself, pick it by name or use Category + Program. Six programs were recategorised (audio unchanged): Ledger Clavi and Harpsichord Study to Keys/EP; Steel Porch, Worn Six-String, Thumb And Wire and Strumstick Porch to Guitar. Wave IDs are unchanged; the Part PCM menu now shows `Category: Group`.
+From **v1.0.0** the 176 factory programs are grouped by instrument category in the host program list, and PLAY has a **Library** row: **Category** (parameter 867, Q11) jumps to the first program in that category, and **Program** (parameter 866, Q12) selects among all 176. The header category kicker under the program name is live (parameter 38). You can still use the MPC’s own program list; names there stay the original short titles (`River Ivory`) so they fit the 24-character host limit. A full list of that earlier library, with counts, is in `LIBRARY.md`. Sessions from v0.9.9 still load the same sound. From **v1.0.1**, a project saved in v0.9.9 or earlier has its old program number mapped onto the new list by name, so the header and Program menu show the right program, and if the host re-sends the saved number the right program stays selected. **v1.0.2** makes that redirect one-shot: it closes after 2 seconds, or when you pick another program, so later picks from the program list play what they show. Program *numbers* in the host list have still moved because the bank is grouped, so when you pick a program yourself, pick it by name or use Category + Program. Six programs were recategorised (audio unchanged): Ledger Clavi and Harpsichord Study to Keys/EP; Steel Porch, Worn Six-String, Thumb And Wire and Strumstick Porch to Guitar. Wave IDs are unchanged; the Part PCM menu now shows `Category: Group`.
 
-| Page | On-screen controls (Q-Links in parentheses) |
-|------|-----------------------------------------------|
-| **PLAY** | **Volume** (Q13), **Cutoff** (Q14), **Reso** (Q15), **Vibrato** (Q16), **Attack** (Q9), **Release** (Q10). Cutoff, Reso, Attack and Release are performance macros that offset the tone. Vibrato adds LFO 1 pitch movement (it is not a macro). |
-| **SOUND** | For the partial chosen by **Partial**: **Part Cutoff** (Q13), **Part Reso** (Q14), **Part LFO1 Rt** (Q15), **Part LFO1Amp** (Q16), **Part Attack** (Q9), **Part Decay** (Q10), **Part Sustain** (Q11), **Part Release** (Q12), and **PART 1–4** on the left rail (Q5, 1–4; these replace the Partial knob). |
-| **FX** | **Rev Send** (Q13), **FX Mix** (Q14, chorus or delay amount), **FX Type** (Q15: Off / Chorus / Delay), **M1 Preset** (Q16: Manual, then the 69 named presets — 70 steps), **M1 On** (Q9). Moving **FX Type** or **FX Mix** turns the insert on if Type is Chorus or Delay, and off if Type is Off. Loaded programs and sessions keep their stored insert switch until you edit. There is no single MFX mix parameter — mix lives on a different P-knob for each effect type — so the preset (which includes its mix) is the on-screen control. |
-
-**Q-Link 13** is Volume (param 0) on the PLAY page and in Program Mode. Other Program Mode Q-Links are still the first sixteen parameters, with Q13 held at Volume (so Program Mode Q1 is also Volume; Q2 is Rev Send, not Quality).
-
-Off the screen, and still fully usable as parameters (host automation, MIDI learn maps already made, session and program state): kit per-key editing and the six kit compressors; the modulation matrix; MIDI Learn, Clear Learn, program-change enable, and user-slot Save / Load; Quality (Full / Eco); voice mode, unison, portamento, bend range, and the voice limit; insert FX on/off, reverb on/off and type; MFX slot 1’s type and P1–P11 knobs, and all of MFX slot 2; per-partial oscillator, filter type and slope, EQ, 4-stage envelope, LFO 2, FXM, and the rest of the Part edit buffer; and the former TONE, PIT and SYS controls. Later sections of this manual still describe those parameters. The **PART 1–4** tabs on SOUND (param 17, Q5) choose which partial the Part knobs edit.
-
-There is no on-screen hook for **Save User**. User slots still save with the MPC session. From v0.9.4, loading that session extra blob — or `Content/user/bank.pz08` on the next launch, when the file is present and valid — also restores slot values, MIDI learn maps, kit-key edits and LFO step patterns. A missing or damaged file is ignored. The Save User, Load User and User Slot parameters can still be automated from the host if you need to write `Content/user/bank.pz08`.
+From **v1.1.3** each page is a 4 × 4 grid of Q-Link cells under the header, and every control sits in its own cell. PLAY has twenty **Category** buttons plus **Sound** (parameter 868) and **Program**. SOUND has Part knobs for the partial chosen by **Partial**. FX has Rev Send, FX Mix, FX Type, **M1 Preset** and **M1 On**. The header shows Quality and `PROGRAM nnn / 196`.
 
 ---
 
-## 4. The PLAY page and macros
+## 4. The BASIC page and macros
 
-PLAY is the page to leave up while you perform. It shows six controls. The others that used to sit here (Rev Send, Bend Rng, Mode, Unison, Porto, Voices, FX, Quality, Rev, Rev Type) are still parameters; Rev Send and FX Type now appear on the **FX** page.
+BASIC is the page to leave up while you perform. Its section title is **TONE**. It shows the voice-mode buttons (MONO, UNISON, LEGATO, PORTAMENTO) and five knobs (CUTOFF, RESONANCE, ATTACK, RELEASE, VIBRATO), plus the animated keyboard. **LEVEL** (Volume) and **REV SEND** sit in the header on every page, including this one.
 
 | Control | Range | Role |
 |---------|-------|------|
-| **Volume** | −24 to +12 dB | Output trim. This is parameter 0. Default on a new tone is −8 dB. On PLAY and in Program Mode it is **Q-Link 13**. |
-| **Cutoff** | −512 to +512 | Macro added to every partial’s filter cutoff. Q14. |
-| **Reso** | −200 to +200 | Macro added to every partial’s resonance. Q15. |
-| **Vibrato** | 0–127 | Adds LFO 1 pitch movement (on top of each partial’s own LFO 1 pitch depth and the mod wheel). Q16. |
-| **Attack** | −200 to +200 | Macro added to every partial’s amp attack time. Live: it updates sounding notes. Q9. |
-| **Release** | −200 to +200 | Macro added to every partial’s amp release time. Live: it updates sounding notes. Q10. |
+| **LEVEL** (Volume, param 0) | −24 to +12 dB | Output trim. Default on a new tone is −8 dB. On every page in Screen Mode it is **Q-Link 2**. In Program Mode it is **Q-Link 1**. |
+| **CUTOFF** | −512 to +512 | Macro added to every partial’s filter cutoff. Q4 on BASIC. |
+| **RESONANCE** (Reso) | −200 to +200 | Macro added to every partial’s resonance. Q5 on BASIC. |
+| **VIBRATO** | 0–127 | Adds LFO 1 pitch movement (on top of each partial’s own LFO 1 pitch depth and the mod wheel). Q8 on BASIC. |
+| **ATTACK** | −200 to +200 | Macro added to every partial’s amp attack time. Live: it updates sounding notes. Q6 on BASIC. |
+| **RELEASE** | −200 to +200 | Macro added to every partial’s amp release time. Live: it updates sounding notes. Q7 on BASIC. |
 
-Cutoff, Reso, Attack, and Release are **macros**. They offset the tone; they do not replace the per-partial filter and envelope settings on the SOUND page. Zero on a macro means “leave the programmed value alone.” **Vibrato** is a performance control, not a macro: it adds LFO 1 pitch movement on top of each partial’s own LFO 1 pitch depth and the mod wheel. Zero means no added vibrato.
+Cutoff, Resonance, Attack, and Release are **macros**. They offset the tone; they do not replace the per-partial filter and envelope settings (those remain parameters; the PARTIALS page shows each partial’s on/off and level). Zero on a macro means “leave the programmed value alone.” **Vibrato** is a performance control, not a macro: it adds LFO 1 pitch movement on top of each partial’s own LFO 1 pitch depth and the mod wheel. Zero means no added vibrato.
 
-**Quality** (Full / Eco, parameter 291) is a live readout in the page header from v0.9.5. It is not on a Q-Link. It is still stored with the program and can be changed from the host. Eco drops unison sides and caps a new note at two partials — see [Eco mode](#12-eco-mode-and-cpu-tips).
+**Quality** (Full / Eco, parameter 291) is not on the touchscreen in this layout. It is still stored with the program and can be changed from the host. Eco drops unison sides and caps a new note at two partials — see [Eco mode](#12-eco-mode-and-cpu-tips).
 
 ---
 
@@ -189,7 +202,7 @@ These tone-wide controls are no longer on a dedicated page. They still exist as 
 | **Str12 Dep** | 0–127 | Depth of that pairing. |
 | **Str 3-4** / **Str34 Dep** | same | The same pairing for partials 3 and 4. |
 | **Priority** | Last / Loudest | When the voice cap is reached: steal the oldest voice, or steal the quietest. Released voices are preferred as victims. Stolen voices fade out in about 8 ms. |
-| **Partial** | 1–4 | Selects which partial the SOUND page Part knobs, and the rest of the Part edit buffer, edit. |
+| **Partial** | 1–4 | Selects which partial the Part edit buffer edits. This parameter is not on the touchscreen in the v1.2.11 layout; the PARTIALS page shows each partial’s on/off and level. |
 
 Portamento glides when Porto is on. In this build the glide source is used in Mono, or when Legato is on.
 
@@ -288,7 +301,7 @@ Each partial has a filter and a filter envelope.
 ### Slope, cutoff, and resonance
 
 - **Slope:** 12 dB, 18 dB, or 24 dB per octave. The slope switch is honoured on every filter type, including Cascade, LPF 2, LPF 3, Open, and Junction. The 18 dB path tracks the same cutoff (an SVF plus a one-pole, or Junction’s 18 dB mode). LPF 2, LPF 3, and Open still ignore Resonance and mix in a little dry signal. The factory **Iron Root** program (Cascade) is set to 24 dB so it keeps the sound it had when Cascade was forced to 24 dB. **Slope Sweep** and **Step Ladder** use a 24 dB Ladder.
-- **Cutoff** and **Reso** are 0–1023. Cutoff maps logarithmically from 20 Hz (0) to 20 kHz (1023). The PLAY Cutoff and Reso macros are added on top.
+- **Cutoff** and **Reso** are 0–1023. Cutoff maps logarithmically from 20 Hz (0) to 20 kHz (1023). The BASIC Cutoff and Resonance macros are added on top.
 - **HPF** (0–1023) is a separate one-pole high-pass in front of the main filter, using the same frequency map. It is off when left at 0.
 - **Flt KF** (keyfollow) is −200 to +200. At 100, cutoff tracks the keyboard around middle C.
 - **Flt Vel** is −100 to +100.
@@ -297,7 +310,7 @@ Each partial has a filter and a filter envelope.
 
 ### Filter envelope
 
-**Flt Dep** (−63 to +63) is how much the envelope moves cutoff. **Flt A / D / S / R** are 0–1023 (sustain is a level, not a time). The PLAY Attack and Release macros do **not** offset the filter envelope — only the amp envelope.
+**Flt Dep** (−63 to +63) is how much the envelope moves cutoff. **Flt A / D / S / R** are 0–1023 (sustain is a level, not a time). The BASIC Attack and Release macros do **not** offset the filter envelope — only the amp envelope.
 
 ### Filter parameters (off-screen)
 
@@ -324,7 +337,7 @@ The **ADSR** switch is stored with the tone (default On). When it is On, Time 2 
 | **Pan** | −64 to +63 | Partial pan. Unison also spreads pan across the stack. |
 | **Width** | 0–100 | Stereo width (mid/side). Off when left at 0. |
 | **Amp Vel** | −100 to +100 | Velocity sensitivity for amplitude. Default 50. |
-| **Attack / Decay / Sustain / Release** | 0–1023 | Amp envelope. Attack and Release can be offset live by the PLAY macros. |
+| **Attack / Decay / Sustain / Release** | 0–1023 | Amp envelope. Attack and Release can be offset live by the BASIC macros. |
 
 The parameter list also has On, LFO 1 amplitude depth, and the pitch-envelope Attack and Release for the same selected partial.
 
@@ -647,7 +660,7 @@ The preset menu starts with **Manual**, then these original presets, grouped her
 
 v0.4 added a **Quality** parameter: **Full** (default) or **Eco**. It is append-only (parameter 291), so older projects and programs stay on Full.
 
-Quality (parameter 291) is stored with the program and the project. From v0.5 through v0.9.1 it was on the PLAY page and on Q-Link 2; from v0.9.2 it is a parameter only (not on the touchscreen). **Q-Link 13** is still Volume.
+Quality (parameter 291) is stored with the program and the project. From v0.5 through v0.9.1 it was on the PLAY page and on Q-Link 2; from v0.9.2 it is a parameter only (not on the touchscreen). In the v1.2.11 layout, Screen Mode **Q-Link 2** on every page is LEVEL (Volume); in Program Mode, Volume is **Q-Link 1**.
 
 At note-on, **Eco**:
 
@@ -698,13 +711,19 @@ Factory drum-kit programs (**Acoustic Kit**, **Percussion Rack**, **Hat Closet**
 
 **Stretch** (Off, Mild, Medium, Strong) applies a piano-style stretch-tune curve around middle C. Default Off.
 
-Save and reload your **MPC project** to keep edits. **User slots** (the User Slot, Save User and Load User parameters — not on the touchscreen) store up to 32 programs in the plugin’s session chunk (a `PZ08` extra-state block). Saving a slot updates that memory immediately; writing `Content/user/bank.pz08` is deferred to a background thread so the audio callback never opens a file. The writer retries until the file is written, and it never overwrites a buffer that is mid-write. The MPC Plugin SDK only exposes a read API for plugin files, not a write API, so that file write is still best-effort: it can fail if Content is read-only, and there is no rename, rating, browser, or BANK page. If the file is missing, user slots still come back with the project, because they live in the session chunk. From v0.9.4 that extra-state block also restores MIDI learn maps, kit-key edits and LFO step patterns (as well as the slot bodies themselves). Program change and Load User are also applied at a safe point at the start of the next audio block, not in the middle of rendering.
+Save and reload your **MPC project** to keep edits. **User slots** (the User Slot, Save User and Load User parameters) store up to 32 programs in the plugin’s session chunk (a `PZ08` extra-state block). Saving a slot updates that memory immediately; writing `Content/user/bank.pz08` is deferred to a background thread so the audio callback never opens a file. The writer retries until the file is written, and it never overwrites a buffer that is mid-write. The MPC Plugin SDK only exposes a read API for plugin files, not a write API, so that file write is still best-effort: it can fail if Content is read-only, and there is no rename, rating, browser, or BANK page. If the file is missing, user slots still come back with the project, because they live in the session chunk. From v0.9.4 that extra-state block also restores MIDI learn maps, kit-key edits and LFO step patterns (as well as the slot bodies themselves). Program change and Load User are also applied at a safe point at the start of the next audio block, not in the middle of rendering.
+
+The header **WRITE** button is the Save User parameter (640). **User Slot** and **Load User** remain parameters, not on the touchscreen.
+
+Your own WAV files go in `Content/user/samples/` inside the plugin folder (the folder is included empty in the zip; create it yourself if it is missing). They are scanned once when the plugin loads; reload Xen Plus to pick up new files. Each WAV becomes a program in the **User Samples** category after the 926 factory programs. See `SAMPLE-LOADING.md`.
 
 ---
 
 ## 14. Factory sound categories
 
-This build ships **176** original factory programs in 19 categories (the four added in v0.8 are unchanged). Choose them from the MPC program list. The **Category** parameter is stored with the tone; there is no category-filter page (BANK) in this build.
+This build ships **926** original factory programs in **20** categories: Init, Piano, Keys/EP, Organ, Synth Lead, Synth Pad, Synth, Bass, Strings, Brass, SynBrass, Woodwind, Guitar, Plucks, Bells/Mallets, Choir/Vox, Drums/Perc, Arp, LoFi and FX/Atmos. Browse them on the **BROWSE** page with the CATEGORY, SOUND and PROGRAM knobs, or from the MPC program list. The **Category** parameter is stored with the tone. If you have dropped WAV files into `Content/user/samples`, a **User Samples** category appears after the factory list.
+
+The category notes below were written for the earlier 176-program library and are kept as a description of those original programs. Counts in the subheadings are for that earlier set, not the current 926.
 
 Sample-based programs need the Core wave ROM. Without the bank they fall back to built-in virtual-analog.
 
@@ -801,7 +820,7 @@ Tine Evening, FM Parlour, Suitcase Glow, Warm Tine, Tremolo Tine
 
 ## 15. Wave ROM and licenses
 
-The Core bank is `Content/waves/bank.bin`: **175.09 MB** (183,598,326 bytes), **1169 waves**, **60 groups**, packed as 16-bit mono 44.1 kHz. It is memory-mapped once and shared by every Xen Plus instance on the machine. This is the v0.4.1 bank (loop seams, TineEP tuning, and ensemble-string levels); v0.5 does not need a newer one.
+The Core bank is `Content/waves/bank.bin`: about **234 MB** (244,859,320 bytes), **1,732 waves**, **92 groups**, packed as 16-bit mono 44.1 kHz (PZBN001). It is memory-mapped once and shared by every Xen Plus instance on the machine. It is included in the plugin zip. The original v0.4.1 bank was about 175 MB (1,169 waves, 60 groups); later releases appended groups, and the current file is the rebuilt bank described in `Content/waves/MANIFEST.md`.
 
 If the bank is missing, the engine falls back to built-in virtual-analog.
 

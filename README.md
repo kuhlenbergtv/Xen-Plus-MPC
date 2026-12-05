@@ -8,6 +8,7 @@ Xen Plus is a sound library and instrument plugin for the Akai MPC plugin format
 
 - Version: 1.2.11
 - Factory library: 926 programs
+- Wave-ROM bank: about 234 MB (`Content/waves/bank.bin`, 244,859,320 bytes), included in the zip
 - Package: `xen-plus-1.2.11-mpc.zip` (attached to the GitHub release)
 
 Download the ZIP, then install it through the MPC plugin installation flow for your system.
@@ -18,6 +19,8 @@ plugin folder from `VST2 Plugins` first** — `AC3 Technologies - VST - XENOLOGY
 fight over the same plugin. Existing projects still load into Xen Plus. If you keep your
 own WAVs in the old folder's `Content/user/samples`, move them into
 `AC3 Technologies - VST - Xen Plus/Content/user/samples`. See `engine-source/RELEASE-NOTES-v1.2.11.md`.
+
+The zip includes the user manual (`MANUAL.md`), `INSTALL.txt`, `README.md`, `FX_GUIDE.md`, `LIBRARY.md`, `SAMPLE-LOADING.md`, and an empty `Content/user/samples` folder. Drop your own WAV files in that folder and reload Xen Plus; if the folder is missing, create it yourself. The plugin does not create it at runtime.
 
 ## v1.2.11 — renamed Xen Plus, borderless touchscreen
 

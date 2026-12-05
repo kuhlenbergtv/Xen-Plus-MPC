@@ -8,7 +8,7 @@ A companion to the [Xen Plus user manual](MANUAL.md). This guide covers the fift
 
 The effects library (purezen-engine `fx/`, commit `f7f2fa5`, an MFX level pass on `1d9b1ac` / `2b329b4`) has **fifteen** MFX types and **69** factory presets (the original 54, plus 15 in pack 3). All fifteen types and all 69 presets are processed by the v0.9.6 plugin. A hard −0.3 dBFS (0.966) safety ceiling sits on the comb, phaser, drive, wah, Bloom Chamber and Tone Bands outputs. Eight hot factory presets are trimmed (see the catalogue below); factory programs that use them sound a little quieter or cleaner, which is intended. Output and Drive figures in this guide were recomputed in v0.9.6 from each effect’s own `formatDisplay` (the same formatter the plugin uses). Edge Drive Output is a linear map from 0–1 onto −24…+12 dB, so Broken Radio’s Output of 0.61 displays as **−2.0dB** (physical −2.04 dB), not 20·log10(0.61). Tone Bands Output is linear −24…+24 dB. Twin Rotor Drive is 0–100%.
 
-Xen Plus also has a separate insert effect (Chorus or Delay) and a dedicated reverb (Hall, Room, or Plate). Those live on the FX page and are described in the user manual. They are not part of this MFX library.
+Xen Plus also has a separate insert effect (Chorus or Delay) and a dedicated reverb (Hall, Room, or Plate). Those are not part of this MFX library. On the v1.2.11 **FX** page (section title EFFECTS) the insert is **GLOBAL FX** (**FX TYPE**, **FX MIX**), the two MFX slots are **MULTI FX 1** and **MULTI FX 2** (each with an on/off and a type knob), and reverb send is **REV SEND** in the header. The 69 MFX presets remain parameters; there is no on-screen preset knob. See the user manual for the page layout.
 
 The signal order is:
 

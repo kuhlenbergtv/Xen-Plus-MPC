@@ -1,4 +1,18 @@
-# Xen Plus factory library — v1.1.3
+# Xen Plus factory library
+
+The current v1.2.11 instrument ships **926** factory programs in the same
+20 categories, and a 92-group Core wave ROM (about 234 MB; 244,859,320
+bytes). Browse them on the **BROWSE** page with the **CATEGORY**, **SOUND**
+and **PROGRAM** knobs (not category buttons). The header shows the live
+program name, its category, and `001 / 926`.
+
+The catalogue below is the v1.1.3 library (196 programs, 82 wave groups)
+and is kept as a record of that earlier set. It is not a complete list of
+the current 926 programs.
+
+---
+
+# Xen Plus factory library — v1.1.3 (historical)
 
 196 original factory programs in 20 instrument categories, and an 82-group
 Core wave ROM. Every program is a distinct sound: v1.1.3 removed four
@@ -27,9 +41,9 @@ the saved program number is mapped by name, and the host's re-send of the
 old number right after loading is mapped the same way (one time, within
 2 seconds).
 
-## How to browse on the MPC
+## How to browse on the MPC (v1.1.3 layout, historical)
 
-The **PLAY** page has the library on it, with no pop-up lists:
+In v1.1.3 the **PLAY** page had the library on it, with no pop-up lists:
 
 - **Category buttons** — 20 buttons, one per category, in four-button
   blocks (Q5, Q6, Q7, Q8, Q1). Tap one to jump to the first program in
@@ -41,13 +55,16 @@ The **PLAY** page has the library on it, with no pop-up lists:
 - **Program** (Q11) — a stepped knob over all 196 programs, labelled
   `Category: Name`.
 
-The header shows the live program name, its category, and
+The header showed the live program name, its category, and
 `PROGRAM nnn / 196`.
 
-The host program list (Program Edit) shows the same 196 programs in the
+The host program list (Program Edit) showed the same 196 programs in the
 same grouped order. VST program names are the short names (`River
 Ivory`) so they fit the 24-character host limit. MIDI program-change
 numbers follow this list.
+
+In v1.2.11 the library lives on the **BROWSE** page as CATEGORY, SOUND
+and PROGRAM knobs, over 926 factory programs (`001 / 926` in the header).
 
 ## Program counts
 
