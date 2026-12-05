@@ -6,10 +6,10 @@ Xen Plus is a sound library and instrument plugin for the Akai MPC plugin format
 
 ## Release
 
-- Version: 1.2.11
+- Version: 1.2.12
 - Factory library: 926 programs
 - Wave-ROM bank: about 234 MB (`Content/waves/bank.bin`, 244,859,320 bytes), included in the zip
-- Package: `xen-plus-1.2.11-mpc.zip` (attached to the GitHub release)
+- Package: `xen-plus-1.2.12-mpc.zip` (attached to the GitHub release)
 
 Download the ZIP, then install it through the MPC plugin installation flow for your system.
 
@@ -21,6 +21,14 @@ own WAVs in the old folder's `Content/user/samples`, move them into
 `AC3 Technologies - VST - Xen Plus/Content/user/samples`. See `engine-source/RELEASE-NOTES-v1.2.11.md`.
 
 The zip includes the user manual (`MANUAL.md`), `INSTALL.txt`, `README.md`, `FX_GUIDE.md`, `LIBRARY.md`, `SAMPLE-LOADING.md`, and an empty `Content/user/samples` folder. Drop your own WAV files in that folder and reload Xen Plus; if the folder is missing, create it yourself. The plugin does not create it at runtime.
+
+## v1.2.12 — help files in the plugin folder
+
+- The install notes, user manual, effects guide, library notes and user-sample notes now ship inside the plugin folder.
+- The install notes and manual give the real wave-ROM bank size: about 234 MB (244,859,320 bytes).
+- The zip includes `Content/user/samples` with a short readme. Drop your own WAV files there and reload Xen Plus.
+- The manual describes the current BROWSE, BASIC (section title TONE), FX and PARTIALS pages.
+- Audio, the 926 factory programs, every parameter, the plugin ID `PuZn` and the touchscreen are unchanged from v1.2.11.
 
 ## v1.2.11 — renamed Xen Plus, borderless touchscreen
 

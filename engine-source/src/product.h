@@ -20,7 +20,7 @@ inline constexpr char        kUid0         = 'P';
 inline constexpr char        kUid1         = 'u';
 inline constexpr char        kUid2         = 'Z';
 inline constexpr char        kUid3         = 'n';
-inline constexpr int         kVersion      = 1211;      // 1.2.11
-inline constexpr const char* kVersionString = "1.2.11";
+inline constexpr int         kVersion      = 1212;      // 1.2.12
+inline constexpr const char* kVersionString = "1.2.12";
 
 } // namespace product

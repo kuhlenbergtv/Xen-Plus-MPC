@@ -4,7 +4,7 @@
 
 A Fourfold instrument for Akai MPC standalone, built with the official MPC Plugin SDK.
 
-**Version 1.2.11** (this manual)
+**Version 1.2.12** (this manual)
 
 Xen Plus is a single-timbral synth and sample instrument. One tone plays at a time on one MPC track. A tone holds common (tone-wide) settings plus up to four **partials**. Each partial is a full voice path: oscillator, pitch, filter, amplifier, envelopes, and two LFOs. The in-product engine name is **Fourfold**.
 
@@ -118,7 +118,7 @@ Pitch bend defaults to ±2 semitones and sits at centre at rest. The mod wheel (
 
 ## 3. Touchscreen pages
 
-**v1.2.11 layout (current).** There are four function-key pages: **BROWSE**, **BASIC**, **FX** and **PARTIALS**. They share one dark surface, edge to edge, with a common header. No control opens a pop-up menu or list window. Every choice is on its page as buttons or a stepped knob with a readout. Tapping a control moves the Q-Links and the data wheel to it; the data wheel then steps it. Knobs also follow a vertical drag.
+**v1.2.12 layout (current, unchanged from v1.2.11).** There are four function-key pages: **BROWSE**, **BASIC**, **FX** and **PARTIALS**. They share one dark surface, edge to edge, with a common header. No control opens a pop-up menu or list window. Every choice is on its page as buttons or a stepped knob with a readout. Tapping a control moves the Q-Links and the data wheel to it; the data wheel then steps it. Knobs also follow a vertical drag.
 
 The header on every page shows the program category, program number (`001 / 926`), program name and tuning (440 Hz default), plus these controls:
 
@@ -202,7 +202,7 @@ These tone-wide controls are no longer on a dedicated page. They still exist as 
 | **Str12 Dep** | 0–127 | Depth of that pairing. |
 | **Str 3-4** / **Str34 Dep** | same | The same pairing for partials 3 and 4. |
 | **Priority** | Last / Loudest | When the voice cap is reached: steal the oldest voice, or steal the quietest. Released voices are preferred as victims. Stolen voices fade out in about 8 ms. |
-| **Partial** | 1–4 | Selects which partial the Part edit buffer edits. This parameter is not on the touchscreen in the v1.2.11 layout; the PARTIALS page shows each partial’s on/off and level. |
+| **Partial** | 1–4 | Selects which partial the Part edit buffer edits. This parameter is not on the touchscreen in the v1.2.12 layout; the PARTIALS page shows each partial’s on/off and level. |
 
 Portamento glides when Porto is on. In this build the glide source is used in Mono, or when Legato is on.
 
@@ -660,7 +660,7 @@ The preset menu starts with **Manual**, then these original presets, grouped her
 
 v0.4 added a **Quality** parameter: **Full** (default) or **Eco**. It is append-only (parameter 291), so older projects and programs stay on Full.
 
-Quality (parameter 291) is stored with the program and the project. From v0.5 through v0.9.1 it was on the PLAY page and on Q-Link 2; from v0.9.2 it is a parameter only (not on the touchscreen). In the v1.2.11 layout, Screen Mode **Q-Link 2** on every page is LEVEL (Volume); in Program Mode, Volume is **Q-Link 1**.
+Quality (parameter 291) is stored with the program and the project. From v0.5 through v0.9.1 it was on the PLAY page and on Q-Link 2; from v0.9.2 it is a parameter only (not on the touchscreen). In the v1.2.12 layout, Screen Mode **Q-Link 2** on every page is LEVEL (Volume); in Program Mode, Volume is **Q-Link 1**.
 
 At note-on, **Eco**:
 

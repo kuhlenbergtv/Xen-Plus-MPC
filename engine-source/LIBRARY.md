@@ -1,6 +1,6 @@
 # Xen Plus factory library
 
-The current v1.2.11 instrument ships **926** factory programs in the same
+The current v1.2.12 instrument ships **926** factory programs in the same
 20 categories, and a 92-group Core wave ROM (about 234 MB; 244,859,320
 bytes). Browse them on the **BROWSE** page with the **CATEGORY**, **SOUND**
 and **PROGRAM** knobs (not category buttons). The header shows the live
@@ -63,7 +63,7 @@ same grouped order. VST program names are the short names (`River
 Ivory`) so they fit the 24-character host limit. MIDI program-change
 numbers follow this list.
 
-In v1.2.11 the library lives on the **BROWSE** page as CATEGORY, SOUND
+In v1.2.11 and v1.2.12 the library lives on the **BROWSE** page as CATEGORY, SOUND
 and PROGRAM knobs, over 926 factory programs (`001 / 926` in the header).
 
 ## Program counts
