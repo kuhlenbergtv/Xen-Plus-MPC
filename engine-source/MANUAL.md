@@ -4,7 +4,7 @@
 
 A Fourfold instrument for Akai MPC standalone, built with the official MPC Plugin SDK.
 
-**Version 1.3.2** (this manual)
+**Version 1.3.3** (this manual)
 
 Xen Plus is a single-timbral synth and sample instrument. One tone plays at a time on one MPC track. A tone holds common (tone-wide) settings plus up to four **partials**. Each partial is a full voice path: oscillator, pitch, filter, amplifier, envelopes, and two LFOs. The in-product engine name is **Fourfold**.
 

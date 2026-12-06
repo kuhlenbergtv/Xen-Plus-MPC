@@ -1,4 +1,4 @@
-Xen Plus by AC3 Technologies — v1.3.2
+Xen Plus by AC3 Technologies — v1.3.3
 
 Upgrading from Xenology / Pure Zen: delete the old plugin folder
 ("AC3 Technologies - VST - XENOLOGY" or "AC3 Technologies - VST - Pure Zen") from
@@ -73,7 +73,7 @@ After updating
   then re-add Xen Plus on any existing tracks so the new screens and
   programs load.
 
-Screens (v1.3.2)
+Screens (v1.3.3)
   Four pages, all edge to edge on one dark surface: BASIC (section title
   TONE) first, then BROWSE, FX and PARTIALS. No control opens a pop-up
   menu or list window. Every choice is on its page as buttons or a

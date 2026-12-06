@@ -1,9 +1,16 @@
 # Xen Plus by AC3 Technologies
 
 A Fourfold instrument for Akai MPC standalone, built with the official
-MPC Plugin SDK. Current version: **1.3.2**.
+MPC Plugin SDK. Current version: **1.3.3**.
 
-v1.3.2 is the current release: the BROWSE page gains the tappable sound
+v1.3.3 is the current release: the knob-overlay popup construction left
+over from an old base skin is removed (all six knob-card definitions lose
+their Double Click / Enter -> Show Overlay actions and the Generic Knob
+Overlay import is dropped — knobs drag only), and the MPC browser tile
+is regenerated as a centre-crop of the current BASIC face. Sound,
+programs, Q-Links and the BROWSE grid are unchanged.
+See `RELEASE-NOTES-v1.3.3.md`.
+v1.3.2: the BROWSE page gains the tappable sound
 library — a category grid (tap a category, its sounds open as a tappable
 name grid, 16 per page with a page stepper and a back button; the current
 category and sound are lit). The Category/Sound/Program knobs, arrows,
