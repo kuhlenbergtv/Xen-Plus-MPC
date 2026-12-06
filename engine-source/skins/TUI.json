@@ -1679,7 +1679,7 @@
                                     "onImage": "mode_mono_on.png",
                                     "offImage": "mode_mono_off.png",
                                     "buttonId": 1,
-                                    "numButtonsInGroup": 2,
+                                    "numButtonsInGroup": 1,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }

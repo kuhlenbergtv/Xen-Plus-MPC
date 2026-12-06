@@ -1,9 +1,15 @@
 # Xen Plus by AC3 Technologies
 
 A Fourfold instrument for Akai MPC standalone, built with the official
-MPC Plugin SDK. Current version: **1.3.0**.
+MPC Plugin SDK. Current version: **1.3.1**.
 
-v1.3.0 is the current release: the 926 factory programs are stored in
+v1.3.1 is the current release: the preset arrows are true tap targets
+(the trigger parameters step on ON sets only and reset after each step —
+v1.3.0 stepped on every host set, so the arrows slid on hardware), the MONO
+button toggles both ways (its radio group had no second member), BASIC
+stays the first page, and the Screen Mode Q-Link maps now bind every
+control (BASIC Q9–Q12 = the mode buttons, PARTIALS Q8–Q11 = the partial
+On buttons). See `RELEASE-NOTES-v1.3.1.md`. v1.3.0: the 926 factory programs are stored in
 category order (one block per category), the preset arrows on every page
 are tap buttons that step one preset (parameters 871/872), and the BASIC
 page is the first page with BROWSE second (Q-Link maps travel with their
@@ -14,7 +20,7 @@ is TONE. The wave-ROM bank is about 234 MB (`Content/waves/bank.bin`,
 244,859,320 bytes) and ships inside the plugin zip, along with
 INSTALL.txt, README.md, MANUAL.md, FX_GUIDE.md, LIBRARY.md,
 SAMPLE-LOADING.md, and an empty Content/user/samples folder for user
-WAVs. See `RELEASE-NOTES-v1.3.0.md` and the top-level `README.md`.
+WAVs. See `RELEASE-NOTES-v1.3.1.md` and the top-level `README.md`.
 Delete the old `AC3 Technologies - VST - XENOLOGY` folder before
 installing.
 

@@ -301,7 +301,8 @@ public:
         }
         // v1.3.0 append-only (871/872): Prog Prev / Prog Next triggers
         // for the touchscreen preset arrows. Momentary: the stored
-        // value means nothing; a live set steps the program (see
+        // value means nothing; a live ON set steps the program and the
+        // engine resets the trigger to OFF (v1.3.1 momentary law, see
         // parameterChanged). Their presence in a chunk also marks the
         // chunk as v1.3.0+ (the program order changed in v1.3.0).
         {
@@ -710,15 +711,33 @@ public:
                     return;
                 }
             } else if (index == prog_prev_ || index == prog_next_) {
-                // v1.3.0 preset arrows: any live set steps by one. The
-                // value itself is meaningless (the TUI's Toggle Switch
-                // flips it), so every tap steps, clamped at both ends
-                // exactly like the Program choice knob.
-                const int dest = currentProgram() + ((index == prog_next_) ? 1 : -1);
-                if (dest >= 0 && dest < numPrograms() && dest != currentProgram()) {
-                    legacy_armed_.store(false, std::memory_order_release);
-                    v1212_armed_.store(false, std::memory_order_release);
-                    setProgram(dest);
+                // v1.3.1 momentary law (the proven A.C.3. BASS rule,
+                // ported to this engine): step ONLY when the incoming
+                // value is ON; an OFF set never steps. v1.3.0 stepped on
+                // ANY live set, so the release half of a tap (and any
+                // other OFF traffic) stepped again -- on hardware the
+                // arrows ran on like a slide control. After a step the
+                // engine returns the trigger to OFF and tells the host
+                // (the momentary half BASS's wrapper does for free; this
+                // SDK's wrapper does not), so the skin's Toggle Switch
+                // always flips OFF->ON: every tap is exactly one ON set,
+                // a press/release pair steps once, and a held or dragged
+                // finger sends nothing more for a bool -- no accumulation.
+                // Direction law (Wallace): Prog Next (872, the ^ arrow)
+                // steps FORWARD, Prog Prev (871, the v arrow) steps BACK,
+                // clamped at both ends exactly like the Program knob.
+                if (plain >= 0.5f) {
+                    const int dest = currentProgram() + ((index == prog_next_) ? 1 : -1);
+                    if (dest >= 0 && dest < numPrograms() && dest != currentProgram()) {
+                        legacy_armed_.store(false, std::memory_order_release);
+                        v1212_armed_.store(false, std::memory_order_release);
+                        setProgram(dest);
+                    }
+                    // Momentary reset (also at the clamped ends, so the
+                    // toggle can never wedge): the re-entrant OFF set
+                    // cannot step -- OFF sets never do.
+                    set(index, 0.0f);
+                    notifyHostParameterChanged(index);
                     return;
                 }
             }

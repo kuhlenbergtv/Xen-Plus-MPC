@@ -8,10 +8,10 @@ Xen Plus is a sound library and instrument plugin for the Akai MPC plugin format
 
 ## Release
 
-- Version: 1.3.0
+- Version: 1.3.1
 - Factory library: 926 programs
 - Wave-ROM bank: about 234 MB (`Content/waves/bank.bin`, 244,859,320 bytes), included in the zip
-- Package: `xen-plus-1.3.0-mpc.zip` (attached to the GitHub release)
+- Package: `xen-plus-1.3.1-mpc.zip` (attached to the GitHub release)
 
 Download the ZIP, then install it through the MPC plugin installation flow for your system.
 
@@ -23,6 +23,12 @@ own WAVs in the old folder's `Content/user/samples`, move them into
 `AC3 Technologies - VST - Xen Plus/Content/user/samples`. See `engine-source/RELEASE-NOTES-v1.2.11.md`.
 
 The zip includes the user manual (`MANUAL.md`), `INSTALL.txt`, `README.md`, `FX_GUIDE.md`, `LIBRARY.md`, `SAMPLE-LOADING.md`, and an empty `Content/user/samples` folder. Drop your own WAV files in that folder and reload Xen Plus; if the folder is missing, create it yourself. The plugin does not create it at runtime.
+
+## v1.3.1 — true tap arrows, MONO unstuck, Q-Links completed
+
+- The preset arrows are now true tap targets: the engine steps only on an ON set (an OFF set never steps) and resets the trigger after each step, so one tap on ˄ steps one preset forward and one tap on ˅ steps one back (clamped at 001/926), and holding or dragging an arrow no longer scrolls. v1.3.0 stepped on every host set, which is why the arrows felt like a slide control on hardware.
+- The MONO button on BASIC toggles cleanly both ways again — it shipped as the only member of a 2-button radio group, so it could latch onto Mono with no way back to Poly.
+- BASIC stays the first page the plug-in opens on, and the Q-Links now cover every control: BASIC's Mode/Unison/Legato/Portamento buttons ride Q9–Q12 and PARTIALS' four partial On buttons ride Q8–Q11. Sound, programs and categories are unchanged from v1.3.0. See `engine-source/RELEASE-NOTES-v1.3.1.md`.
 
 ## v1.3.0 — category order, tapping preset arrows, BASIC first
 
