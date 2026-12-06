@@ -8,10 +8,10 @@ Xen Plus is a sound library and instrument plugin for the Akai MPC plugin format
 
 ## Release
 
-- Version: 1.3.1
+- Version: 1.3.2
 - Factory library: 926 programs
 - Wave-ROM bank: about 234 MB (`Content/waves/bank.bin`, 244,859,320 bytes), included in the zip
-- Package: `xen-plus-1.3.1-mpc.zip` (attached to the GitHub release)
+- Package: `xen-plus-1.3.2-mpc.zip` (attached to the GitHub release)
 
 Download the ZIP, then install it through the MPC plugin installation flow for your system.
 
@@ -23,6 +23,13 @@ own WAVs in the old folder's `Content/user/samples`, move them into
 `AC3 Technologies - VST - Xen Plus/Content/user/samples`. See `engine-source/RELEASE-NOTES-v1.2.11.md`.
 
 The zip includes the user manual (`MANUAL.md`), `INSTALL.txt`, `README.md`, `FX_GUIDE.md`, `LIBRARY.md`, `SAMPLE-LOADING.md`, and an empty `Content/user/samples` folder. Drop your own WAV files in that folder and reload Xen Plus; if the folder is missing, create it yourself. The plugin does not create it at runtime.
+
+## v1.3.2 — the tappable category/sound library on BROWSE
+
+- The BROWSE page now opens on a grid of the 20 factory categories with their sound counts, the current category lit. Tap a category and the grid flips to that category's sounds: a tappable name grid, 16 sounds per page, each numbered by its library number, the current sound lit; the < / > buttons step pages and < CATEGORIES goes back. Tap a sound and it loads.
+- The sound names in the grid are rendered live by the engine from the real program table — never painted into the artwork — and the grid follows the program however it changes: the preset arrows and the PROGRAM knob still walk all 926 programs flat, the CATEGORY knob still jumps to a category's first sound (and opens its grid), and the SOUND knob still walks inside the category.
+- If you keep WAV files in `Content/user/samples`, a User Samples button appears beside the SOUND LIBRARY heading and opens the same sound grid for your files.
+- Sound, the 926 programs, their category order, the Q-Link maps and project compatibility are unchanged from v1.3.1. See `engine-source/RELEASE-NOTES-v1.3.2.md`.
 
 ## v1.3.1 — true tap arrows, MONO unstuck, Q-Links completed
 

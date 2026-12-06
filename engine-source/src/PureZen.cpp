@@ -313,6 +313,62 @@ public:
             nx.automatable = false;
             prog_next_ = addParam(nx);
         }
+        // v1.3.2 append-only (873..895): the BROWSE category/sound grid.
+        // 873 browse_view: 0 = category grid, 1 = sound grid. The engine
+        // flips it to 1 on a live Category set; the skin's back button
+        // (a lone toggle on this param) flips it back. Page/zone
+        // visibility keys on it via IndexedEnabling.
+        // 874 browse_page: engine-maintained page inside the category.
+        // 875 slot_pick: choice, steps 0..15 = tap on that grid slot,
+        // 16 = idle. The engine loads the slot's program and resets to
+        // idle, so every tap is a fresh change (the 871/872 law).
+        // 876/877 page_prev/page_next: momentary triggers like 871/872.
+        // 878 slot_lit: readout, slot (0..15) holding the current
+        // program on the shown page, 16 = none.
+        // 879..894 slot_name_0..15: readouts whose VALUE is the program
+        // index shown in the slot (1023 = empty); formatValue renders
+        // "NN Name" from the real program table, never painted text.
+        // 895 cat_title: readout, value = category index; formatValue
+        // renders "Name - N sounds" for the Page B title.
+        {
+            mpc::Param vw = mpc::boolParam("browse_view", "Browse Sounds", false);
+            vw.automatable = false;
+            browse_view_ = addParam(vw);
+            mpc::Param pg = mpc::intParam("browse_page", "Browse Page", 0, 63, 0);
+            pg.automatable = false;
+            browse_page_ = addParam(pg);
+            std::vector<std::string> slotNames;
+            for (int s = 0; s < 16; ++s) {
+                char b[16]; std::snprintf(b, sizeof b, "Slot %d", s + 1);
+                slotNames.emplace_back(b);
+            }
+            slotNames.emplace_back("-");
+            mpc::Param pk = mpc::choiceParam("slot_pick", "Pick Sound", slotNames, 16);
+            pk.automatable = false;
+            slot_pick_ = addParam(pk);
+            mpc::Param pp = mpc::boolParam("page_prev", "Page Prev", false);
+            pp.automatable = false;
+            page_prev_ = addParam(pp);
+            mpc::Param pn = mpc::boolParam("page_next", "Page Next", false);
+            pn.automatable = false;
+            page_next_ = addParam(pn);
+            mpc::Param li = mpc::intParam("slot_lit", "Slot Lit", 0, 16, 16);
+            li.automatable = false;
+            slot_lit_ = addParam(li);
+            slot_name0_ = -1;
+            for (int s = 0; s < 16; ++s) {
+                char id[24], nm[24];
+                std::snprintf(id, sizeof id, "slot_name_%d", s);
+                std::snprintf(nm, sizeof nm, "Slot Name %d", s + 1);
+                mpc::Param sn = mpc::intParam(id, nm, 0, 1023, 1023);
+                sn.automatable = false;
+                int ix = addParam(sn);
+                if (s == 0) slot_name0_ = ix;
+            }
+            mpc::Param ct = mpc::intParam("cat_title", "Category Title", 0, 63, 0);
+            ct.automatable = false;
+            cat_title_ = addParam(ct);
+        }
 
         const auto& fac = purezen::factory();
         int pidx = 0;
@@ -601,6 +657,38 @@ public:
             out = buf;
             return true;
         }
+        // v1.3.2 grid readouts.
+        if (index == browse_page_ && browse_page_ >= 0) {
+            const int cat = catOfProgram(currentProgram());
+            int pages = 1;
+            if (cat >= 0 && cat < (int)lib_members_.size() &&
+                !lib_members_[(size_t)cat].empty())
+                pages = (int)((lib_members_[(size_t)cat].size() + 15) / 16);
+            std::snprintf(buf, sizeof(buf), "%d / %d",
+                          (int)std::lround(plain) + 1, pages);
+            out = buf;
+            return true;
+        }
+        if (slot_name0_ >= 0 && index >= slot_name0_ && index < slot_name0_ + 16) {
+            const int v = (int)std::lround(plain);
+            if (v < 0 || v >= numPrograms()) { out = ""; return true; }
+            const char* n = programName(v);
+            char big[96];
+            std::snprintf(big, sizeof(big), "%2d  %s", v + 1, n ? n : "");
+            out = big;
+            return true;
+        }
+        if (index == cat_title_ && cat_title_ >= 0) {
+            const int c = (int)std::lround(plain);
+            const char* nm = (c == purezen::kUserCat) ? purezen::kUserCatName
+                : (c >= 0 && c < purezen::kNumCats) ? purezen::kCatNames[c] : "";
+            const int cnt = (c >= 0 && c < (int)lib_members_.size())
+                                ? (int)lib_members_[(size_t)c].size() : 0;
+            char big[96];
+            std::snprintf(big, sizeof(big), "%s - %d sounds", nm, cnt);
+            out = big;
+            return true;
+        }
         if (index == transpose_) {
             std::snprintf(buf, sizeof(buf), "%+d", (int)std::lround(plain));
             out = buf;
@@ -692,8 +780,63 @@ public:
                     if (dest >= 0 && dest != cur) {
                         legacy_armed_.store(false, std::memory_order_release);
                         setProgram(dest);
-                        return;
                     }
+                }
+                // v1.3.2 grid: a live Category pick (grid tap or the
+                // Category knob/Q-Link) flips the BROWSE page to the
+                // sound grid, landed on the page holding the current
+                // program. The per-block sync keeps the page following
+                // the program from here.
+                if (browse_view_ >= 0) {
+                    set(browse_view_, 1.0f);
+                    notifyHostParameterChanged(browse_view_);
+                }
+                if (browse_page_ >= 0) {
+                    const int pos = soundForProgram(currentProgram());
+                    set(browse_page_, (float)(pos > 0 ? (pos - 1) / 16 : 0));
+                    notifyHostParameterChanged(browse_page_);
+                }
+                return;
+            } else if (index == slot_pick_ && slot_pick_ >= 0) {
+                // v1.3.2 grid: a tap on a sound slot loads that slot's
+                // program (page * 16 + slot inside the current
+                // category). Empty slots (past the category's end) do
+                // nothing. The pick always resets to idle (16) so the
+                // next tap is a fresh change even on the same slot.
+                const int s = (int)std::lround(plain);
+                if (s < 16) {
+                    const int cat = catOfProgram(currentProgram());
+                    if (cat >= 0 && cat < (int)lib_members_.size()) {
+                        const auto& m = lib_members_[(size_t)cat];
+                        const int idx = getInt(browse_page_) * 16 + s;
+                        if (idx >= 0 && idx < (int)m.size() && m[(size_t)idx] != currentProgram()) {
+                            legacy_armed_.store(false, std::memory_order_release);
+                            setProgram(m[(size_t)idx]);
+                        }
+                    }
+                    set(slot_pick_, 16.0f);
+                    notifyHostParameterChanged(slot_pick_);
+                    return;
+                }
+            } else if ((index == page_prev_ || index == page_next_) &&
+                       (page_prev_ >= 0 && page_next_ >= 0)) {
+                // v1.3.2 grid page stepper: momentary law like 871/872.
+                // Steps the shown page inside the current category,
+                // clamped at both ends; never moves the program.
+                if (plain >= 0.5f) {
+                    const int cat = catOfProgram(currentProgram());
+                    int pages = 1;
+                    if (cat >= 0 && cat < (int)lib_members_.size() &&
+                        !lib_members_[(size_t)cat].empty())
+                        pages = (int)((lib_members_[(size_t)cat].size() + 15) / 16);
+                    int p = getInt(browse_page_) + ((index == page_next_) ? 1 : -1);
+                    if (p < 0) p = 0;
+                    if (p > pages - 1) p = pages - 1;
+                    set(browse_page_, (float)p);
+                    notifyHostParameterChanged(browse_page_);
+                    set(index, 0.0f);
+                    notifyHostParameterChanged(index);
+                    return;
                 }
             } else if (index == browse_prog_ && browse_prog_ >= 0) {
                 const int pg = (int)std::lround(plain);
@@ -1065,6 +1208,10 @@ private:
     int browse_prog_ = -1, browse_cat_ = -1;
     int sound_ = -1;
     int prog_prev_ = -1, prog_next_ = -1;   // v1.3.0 arrow triggers (871/872)
+    int browse_view_ = -1, browse_page_ = -1, slot_pick_ = -1;  // grid (873/874/875)
+    int page_prev_ = -1, page_next_ = -1;   // grid page triggers (876/877)
+    int slot_lit_ = -1, slot_name0_ = -1, cat_title_ = -1;      // grid readouts (878/879../895)
+    int browse_last_prog_ = -1, browse_last_cat_ = -1, browse_last_page_ = -1;
     int transpose_ = -1, key_frame_ = -1;
     int held_[128] = {};   // raw notes currently held, in press order
     int held_n_ = 0;
@@ -1418,6 +1565,51 @@ private:
             const int pos = soundForProgram(pg);
             if (pos >= 1 && getInt(sound_) != pos) {
                 set(sound_, (float)pos);
+                browse_moved = true;
+            }
+        }
+        // v1.3.2 grid state: the shown page follows the program when
+        // the PROGRAM changes (arrow/knob walks included); the page
+        // stepper moves the page without moving the program, so the
+        // page is only forced on a program change. Slot names, the lit
+        // slot and the category title re-derive whenever the program,
+        // the category or the shown page moved.
+        if (browse_page_ >= 0 && pg >= 0) {
+            const int cat = catOfProgram(pg);
+            const int pos = soundForProgram(pg);
+            if (pg != browse_last_prog_) {
+                browse_last_prog_ = pg;
+                const int wp = pos > 0 ? (pos - 1) / 16 : 0;
+                if (getInt(browse_page_) != wp) {
+                    set(browse_page_, (float)wp);
+                    browse_moved = true;
+                }
+            }
+            const int page = getInt(browse_page_);
+            const int wantLit = (pos > 0 && (pos - 1) / 16 == page)
+                                    ? (pos - 1) % 16 : 16;
+            if (slot_lit_ >= 0 && getInt(slot_lit_) != wantLit) {
+                set(slot_lit_, (float)wantLit);
+                browse_moved = true;
+            }
+            if (cat_title_ >= 0 && getInt(cat_title_) != cat) {
+                set(cat_title_, (float)cat);
+                browse_moved = true;
+            }
+            if (slot_name0_ >= 0 &&
+                (cat != browse_last_cat_ || page != browse_last_page_)) {
+                browse_last_cat_ = cat;
+                browse_last_page_ = page;
+                static const std::vector<int> kEmptyMembers;
+                const std::vector<int>& m =
+                    (cat >= 0 && cat < (int)lib_members_.size())
+                        ? lib_members_[(size_t)cat] : kEmptyMembers;
+                for (int s = 0; s < 16; ++s) {
+                    const int idx = page * 16 + s;
+                    const int val = idx < (int)m.size() ? m[(size_t)idx] : 1023;
+                    if (getInt(slot_name0_ + s) != val)
+                        set(slot_name0_ + s, (float)val);
+                }
                 browse_moved = true;
             }
         }

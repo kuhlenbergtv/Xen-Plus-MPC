@@ -121,8 +121,11 @@ for t in tn["tabs"]:
     for c in t["componentDefinition"]["componentsData"]:
         cd = c["componentData"]
         if cd["type"] == "Image":
-            n = cd["data"]["numFrames"]; w_, h_ = _img_size(cd["data"]["image"])
             bw, bh = [int(v) for v in c["bounds"]["bounds"].split()[2:]]
+            if cd["data"].get("imageType") == "Regular":
+                (ok if _img_size(cd["data"]["image"]) == (bw, bh) else bad)(f"{t['tabName']}: {cd['name']} {_img_size(cd['data']['image'])} vs bounds {(bw, bh)}")
+                continue
+            n = cd["data"]["numFrames"]; w_, h_ = _img_size(cd["data"]["image"])
             (ok if (w_, h_ // n) == (bw, bh) else bad)(f"{t['tabName']}: {cd['name']} frame {(w_, h_ // n)} vs bounds {(bw, bh)}")
 for bgn in ("bg_browse.png", "bg_studio.png", "bg_fx.png", "bg_partials.png"):
     a = np.array(Image.open(new / bgn).convert("RGB")).astype(int)
