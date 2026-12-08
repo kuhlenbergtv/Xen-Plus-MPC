@@ -9,7 +9,7 @@
 
 namespace purezen {
 
-inline constexpr int kNumCats = 20;
+inline constexpr int kNumCats = 22;
 inline constexpr const char* kCatNames[kNumCats] = {
     "Init",          // 0
     "Piano",         // 1  (was Keys)
@@ -31,6 +31,8 @@ inline constexpr const char* kCatNames[kNumCats] = {
     "SynBrass",      // 17
     "Keys/EP",       // 18 (was EPiano)
     "Guitar",        // 19 (new)
+    "Acoustic",      // 20 (v1.3.4, appended: indices 0-19 keep their meaning)
+    "Trap",          // 21 (v1.3.4, appended)
 };
 
 // Host-list / Program-menu browse order (not the stored index).
@@ -55,6 +57,8 @@ inline constexpr int kCatBrowseOrder[kNumCats] = {
     15, // Arp
     16, // LoFi
     12, // FX/Atmos
+    20, // Acoustic (v1.3.4: appended last so every v1.3.0 program index is unchanged)
+    21, // Trap     (v1.3.4: appended last)
 };
 
 inline int catBrowseRank(int cat) {
@@ -72,7 +76,10 @@ inline const char* catName(int cat) {
 // Deliberately NOT part of kCatNames / kNumCats: the factory tables
 // keep their exact earlier shape, and this index only ever appears
 // when WAV files exist in Content/user/samples at startup.
-inline constexpr int kUserCat = 20;
+// v1.3.4: the factory list grew to 22, so the user category index moves
+// 20 -> 22 (it is defined as "one past the last factory category"; the
+// value is runtime-only and never stored in factory data).
+inline constexpr int kUserCat = 22;
 inline constexpr const char* kUserCatName = "User Samples";
 
 // Wave group → category. Parallel to kWaveGroupNames / kNumWaveGroups.

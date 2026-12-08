@@ -13,6 +13,14 @@
 // one, clamped at both ends like the Program knob; sets under
 // LoadGuard (chunk / program / user-slot loads) never step. Audio,
 // tones and the first 871 parameters are unchanged from v1.2.12.
+// v1.3.4: 56 new factory programs in two new categories, Acoustic
+// (20) and Trap (21), appended at the end of the browse order
+// (presets_v134.h). Every v1.3.0 program index is unchanged, so all
+// session remaps (legacy / v1.1.2 / v1.2.12) stay exact and v1.3.x
+// chunks load identically. The runtime User Samples category index
+// moves 20 -> 22 (kUserCat == kNumCats, as it must: namesCat() appends
+// it after the factory list). Parameters, tones and rendering of the
+// 926 are unchanged.
 // v1.2.8: user sample loading. WAV files dropped in
 // Content/user/samples/ are scanned once at startup (userwaves.h),
 // converted to the bank's 44.1 kHz mono 16-bit pool format and

@@ -4,11 +4,11 @@
 
 A Fourfold instrument for Akai MPC standalone, built with the official MPC Plugin SDK.
 
-**Version 1.3.3** (this manual)
+**Version 1.3.4** (this manual)
 
 Xen Plus is a single-timbral synth and sample instrument. One tone plays at a time on one MPC track. A tone holds common (tone-wide) settings plus up to four **partials**. Each partial is a full voice path: oscillator, pitch, filter, amplifier, envelopes, and two LFOs. The in-product engine name is **Fourfold**.
 
-This build ships **926** original factory programs, a Core wave ROM (about 234 MB; 244,859,320 bytes, included in the plugin zip), chorus, delay and hall/room/plate reverb, two multi-effect (MFX) slots with **fifteen** types and **69** original presets (all of them processed), performance macros, a four-slot modulation matrix that can also modulate MFX parameters, selectable 12/18/24 dB filter slopes including the Junction analogue-style filter, a 4-stage envelope with an ADSR switch and optional T1–T4 / L0–L4 controls, a 1–9-saw MultiSaw oscillator, two LFOs with fade, offset, rate keyfollow and tempo sync (including LFO 2), a 16-step LFO with a per-step editor, designable drum kits with per-key editing and six compressors (as parameters, not on the touchscreen), FXM colours 1–4 and a dual-mono PCM right wave (the bank itself is still mono — see §6 and §18), per-partial 3-band EQ, key and velocity fades, pitch keyfollow, stretch tuning and soft pedal, MIDI learn, plugin-side program change, user program slots, optional user WAV loading from `Content/user/samples`, and an optional Eco quality mode (Quality, as a parameter).
+This build ships **982** original factory programs, a Core wave ROM (about 234 MB; 244,859,320 bytes, included in the plugin zip), chorus, delay and hall/room/plate reverb, two multi-effect (MFX) slots with **fifteen** types and **69** original presets (all of them processed), performance macros, a four-slot modulation matrix that can also modulate MFX parameters, selectable 12/18/24 dB filter slopes including the Junction analogue-style filter, a 4-stage envelope with an ADSR switch and optional T1–T4 / L0–L4 controls, a 1–9-saw MultiSaw oscillator, two LFOs with fade, offset, rate keyfollow and tempo sync (including LFO 2), a 16-step LFO with a per-step editor, designable drum kits with per-key editing and six compressors (as parameters, not on the touchscreen), FXM colours 1–4 and a dual-mono PCM right wave (the bank itself is still mono — see §6 and §18), per-partial 3-band EQ, key and velocity fades, pitch keyfollow, stretch tuning and soft pedal, MIDI learn, plugin-side program change, user program slots, optional user WAV loading from `Content/user/samples`, and an optional Eco quality mode (Quality, as a parameter).
 
 > This release was tested in the SDK’s MPC host simulator, not on a real MPC. After you install it, work through the sound on your own unit and watch the MPC’s CPU meter, especially on denser programs.
 
@@ -89,7 +89,7 @@ If you skip the bank, Xen Plus still loads and plays a built-in virtual-analog s
 
 ### User samples
 
-The zip includes an empty `Content/user/samples` folder. To play your own WAV files, drop them in that folder and reload Xen Plus. Each file becomes one program in a **User Samples** category, after the 926 factory programs. If you delete the folder, create it again yourself — the plugin does not create it at runtime. See `SAMPLE-LOADING.md` for the file contract (WAV, 16/24/32-bit PCM or 32-bit float, mono or stereo; stereo is summed to mono).
+The zip includes an empty `Content/user/samples` folder. To play your own WAV files, drop them in that folder and reload Xen Plus. Each file becomes one program in a **User Samples** category, after the 982 factory programs. If you delete the folder, create it again yourself — the plugin does not create it at runtime. See `SAMPLE-LOADING.md` for the file contract (WAV, 16/24/32-bit PCM or 32-bit float, mono or stereo; stereo is summed to mono).
 
 ### Install over the network (optional)
 
@@ -106,7 +106,7 @@ Restart the MPC so it loads the new screens (it keeps skins in memory), then re-
 ## 2. Quick start
 
 1. Create or select a track and load **Xen Plus** from External Plugins.
-2. On the **BROWSE** page, tap a category in the **SOUND LIBRARY** grid — the grid flips to that category's sounds; tap a sound name to load it, step through the pages with the **<** / **>** buttons, and tap **< CATEGORIES** to go back. Or turn **CATEGORY** to pick a group, then **SOUND** to step through that group — or turn **PROGRAM** to step through all 926 factory programs (the readout is `Category: Name`). You can also use the MPC’s program list. Start with something simple such as **Init Tone**, **River Ivory** (Piano), or **Simple Saw** (Synth).
+2. On the **BROWSE** page, tap a category in the **SOUND LIBRARY** grid — the grid flips to that category's sounds; tap a sound name to load it, step through the pages with the **<** / **>** buttons, and tap **< CATEGORIES** to go back. Or turn **CATEGORY** to pick a group, then **SOUND** to step through that group — or turn **PROGRAM** to step through all 982 factory programs (the readout is `Category: Name`). You can also use the MPC’s program list. Start with something simple such as **Init Tone**, **River Ivory** (Piano), or **Simple Saw** (Synth).
 3. Play the MPC pads or a MIDI keyboard. You should hear sound. If a sample-based program is thin or clearly synthetic, check that `Content/waves/bank.bin` is in the plugin folder and restart.
 4. Go to the **BASIC** page (the main section title is **TONE**). Raise **LEVEL** in the header if needed (it is Volume, an output trim in dB). Try **CUTOFF**, **RESONANCE**, **ATTACK**, and **RELEASE** — these are performance macros that offset the tone without rewriting every partial by hand — and **VIBRATO**, which adds LFO 1 pitch movement.
 5. Open the **FX** page. Raise **REV SEND** in the header for space. Under **GLOBAL FX**, set **FX TYPE** to Chorus or Delay and raise **FX MIX**. Under **MULTI FX 1** or **MULTI FX 2**, turn the slot on and pick a type.
@@ -118,9 +118,9 @@ Pitch bend defaults to ±2 semitones and sits at centre at rest. The mod wheel (
 
 ## 3. Touchscreen pages
 
-**v1.3.0 layout (current).** There are four function-key pages: **BASIC**, **BROWSE**, **FX** and **PARTIALS** — BASIC is the first page since v1.3.0 (it was second before); each page keeps the controls and Q-Links it always had. They share one dark surface, edge to edge, with a common header. No control opens a pop-up menu or list window. Every choice is on its page as buttons or a stepped knob with a readout. Tapping a control moves the Q-Links and the data wheel to it; the data wheel then steps it. Knobs also follow a vertical drag. The up/down preset arrows beside the program name are buttons: one tap steps one preset (up = next, down = previous), clamped at the first and last preset, exactly like the PROGRAM knob. Since v1.3.0 the 926 factory programs are stored in category order — one unbroken block per category — so stepping walks category by category.
+**v1.3.0 layout (current).** There are four function-key pages: **BASIC**, **BROWSE**, **FX** and **PARTIALS** — BASIC is the first page since v1.3.0 (it was second before); each page keeps the controls and Q-Links it always had. They share one dark surface, edge to edge, with a common header. No control opens a pop-up menu or list window. Every choice is on its page as buttons or a stepped knob with a readout. Tapping a control moves the Q-Links and the data wheel to it; the data wheel then steps it. Knobs also follow a vertical drag. The up/down preset arrows beside the program name are buttons: one tap steps one preset (up = next, down = previous), clamped at the first and last preset, exactly like the PROGRAM knob. Since v1.3.0 the factory programs are stored in category order — one unbroken block per category — so stepping walks category by category.
 
-The header on every page shows the program category, program number (`001 / 926`), program name and tuning (440 Hz default), plus these controls:
+The header on every page shows the program category, program number (`001 / 982`), program name and tuning (440 Hz default), plus these controls:
 
 | Control | Parameter | Screen Mode Q-Link | Role |
 |---------|-----------|--------------------|------|
@@ -134,7 +134,7 @@ The header on every page shows the program category, program number (`001 / 926`
 | Page | Section titles (painted) | On-screen controls | Screen Mode Q-Links |
 |------|--------------------------|--------------------|---------------------|
 | **BASIC** | TONE | **MONO**, **UNISON**, **LEGATO** and **PORTAMENTO** buttons (parameters 7 Mode, 8 Unison, 11 Legato, 12 Porto), plus **CUTOFF**, **RESONANCE**, **ATTACK**, **RELEASE** and **VIBRATO** knobs, and the animated keyboard. | Q4 CUTOFF (2), Q5 RESONANCE (3, parameter name Reso), Q6 ATTACK (4), Q7 RELEASE (5), Q8 VIBRATO (6) |
-| **BROWSE** | SOUND LIBRARY | A tappable library grid plus the **CATEGORY**, **SOUND**, **PROGRAM** knobs. The page opens on the category grid (the 20 factory categories with their sound counts; the current category is lit). Tap a category — or turn **CATEGORY** — and the grid flips to that category's sounds as tappable names, 16 per page, numbered by their library number; the **<** / **>** buttons step pages, the readout between them shows the page, the current sound is lit, and **< CATEGORIES** returns to the grid. SOUND steps through that category. PROGRAM steps through all 926 factory programs; the readout is `Category: Name`. If you have dropped WAV files into `Content/user/samples`, a **User Samples** button appears beside the SOUND LIBRARY heading and opens the same sound grid for your WAVs. | Q4 CATEGORY (867), Q5 SOUND (868), Q6 PROGRAM (866) |
+| **BROWSE** | SOUND LIBRARY | A tappable library grid plus the **CATEGORY**, **SOUND**, **PROGRAM** knobs. The page opens on the category grid (the 22 factory categories with their sound counts; the current category is lit). Tap a category — or turn **CATEGORY** — and the grid flips to that category's sounds as tappable names, 16 per page, numbered by their library number; the **<** / **>** buttons step pages, the readout between them shows the page, the current sound is lit, and **< CATEGORIES** returns to the grid. SOUND steps through that category. PROGRAM steps through all 982 factory programs; the readout is `Category: Name`. If you have dropped WAV files into `Content/user/samples`, a **User Samples** button appears beside the SOUND LIBRARY heading and opens the same sound grid for your WAVs. | Q4 CATEGORY (867), Q5 SOUND (868), Q6 PROGRAM (866) |
 | **FX** | EFFECTS, with GLOBAL FX, MULTI FX 1 and MULTI FX 2 | **FX TYPE** (Off / Chorus / Delay) and **FX MIX** for the insert effect; **MFX 1 ON** and **MFX 1 TYPE**; **MFX 2 ON** and **MFX 2 TYPE**. The type knobs list the fifteen MFX types (Off, then Phase Lattice, Comb Sweep, Twin Rotor, Edge Drive, Level Press, Tone Bands, Trem Pan, Carrier Ring, Quant Crush, Bloom Chamber, Wah Sweep, Slice Gate, Tape Echo, Pitch Shift, Gate Bloom). Moving FX Type or FX Mix still turns the insert on when Type is Chorus or Delay, and off when Type is Off. There is no on-screen MFX preset knob; presets remain parameters. | Q4 FX TYPE (20), Q5 FX MIX (23), Q6 MFX 1 ON (263), Q7 MFX 1 TYPE (264), Q8 MFX 2 ON (276), Q9 MFX 2 TYPE (277) |
 | **PARTIALS** | PARTIALS | **P1–P4 ON** and **P1–P4 LEVEL** for the four partials (on/off parameters 51, 104, 157, 210; level parameters 82, 135, 188, 241). | Q4 P1 LEVEL (82), Q5 P2 LEVEL (135), Q6 P3 LEVEL (188), Q7 P4 LEVEL (241) |
 
@@ -715,15 +715,15 @@ Save and reload your **MPC project** to keep edits. **User slots** (the User Slo
 
 The header **WRITE** button is the Save User parameter (640). **User Slot** and **Load User** remain parameters, not on the touchscreen.
 
-Your own WAV files go in `Content/user/samples/` inside the plugin folder (the folder is included empty in the zip; create it yourself if it is missing). They are scanned once when the plugin loads; reload Xen Plus to pick up new files. Each WAV becomes a program in the **User Samples** category after the 926 factory programs. See `SAMPLE-LOADING.md`.
+Your own WAV files go in `Content/user/samples/` inside the plugin folder (the folder is included empty in the zip; create it yourself if it is missing). They are scanned once when the plugin loads; reload Xen Plus to pick up new files. Each WAV becomes a program in the **User Samples** category after the 982 factory programs. See `SAMPLE-LOADING.md`.
 
 ---
 
 ## 14. Factory sound categories
 
-This build ships **926** original factory programs in **20** categories: Init, Piano, Keys/EP, Organ, Synth Lead, Synth Pad, Synth, Bass, Strings, Brass, SynBrass, Woodwind, Guitar, Plucks, Bells/Mallets, Choir/Vox, Drums/Perc, Arp, LoFi and FX/Atmos. Browse them on the **BROWSE** page with the CATEGORY, SOUND and PROGRAM knobs, or from the MPC program list. The **Category** parameter is stored with the tone. If you have dropped WAV files into `Content/user/samples`, a **User Samples** category appears after the factory list.
+This build ships **982** original factory programs in **22** categories: Init, Piano, Keys/EP, Organ, Synth Lead, Synth Pad, Synth, Bass, Strings, Brass, SynBrass, Woodwind, Guitar, Plucks, Bells/Mallets, Choir/Vox, Drums/Perc, Arp, LoFi, FX/Atmos, Acoustic and Trap (the last two are new in v1.3.4). Browse them on the **BROWSE** page with the CATEGORY, SOUND and PROGRAM knobs, or from the MPC program list. The **Category** parameter is stored with the tone. If you have dropped WAV files into `Content/user/samples`, a **User Samples** category appears after the factory list.
 
-The category notes below were written for the earlier 176-program library and are kept as a description of those original programs. Counts in the subheadings are for that earlier set, not the current 926.
+The category notes below were written for the earlier 176-program library and are kept as a description of those original programs. Counts in the subheadings are for that earlier set, not the current 982.
 
 Sample-based programs need the Core wave ROM. Without the bank they fall back to built-in virtual-analog.
 

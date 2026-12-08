@@ -1,4 +1,4 @@
-Xen Plus by AC3 Technologies — v1.3.3
+Xen Plus by AC3 Technologies — v1.3.4
 
 Upgrading from Xenology / Pure Zen: delete the old plugin folder
 ("AC3 Technologies - VST - XENOLOGY" or "AC3 Technologies - VST - Pure Zen") from
@@ -73,11 +73,11 @@ After updating
   then re-add Xen Plus on any existing tracks so the new screens and
   programs load.
 
-Screens (v1.3.3)
+Screens (v1.3.4)
   Four pages, all edge to edge on one dark surface: BASIC (section title
   TONE) first, then BROWSE, FX and PARTIALS. No control opens a pop-up
   menu or list window. Every choice is on its page as buttons or a
-  stepped knob with a readout. The 926 factory programs are stored in
+  stepped knob with a readout. The 982 factory programs are stored in
   category order (one block per category), and the up/down preset arrows
   beside the program name on every page are buttons: one tap steps one
   preset. BROWSE: a tappable sound library — tap a category in the grid

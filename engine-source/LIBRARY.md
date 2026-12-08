@@ -1,11 +1,11 @@
 # Xen Plus factory library
 
-The current v1.3.0 instrument ships **926** factory programs in the same
-20 categories, and a 92-group Core wave ROM (about 234 MB; 244,859,320
+The current v1.3.4 instrument ships **982** factory programs in 22
+categories, and a 92-group Core wave ROM (about 234 MB; 244,859,320
 bytes). Browse them on the **BROWSE** page with the **CATEGORY**, **SOUND**
 and **PROGRAM** knobs (not category buttons), or tap the preset arrows on
 any page. The header shows the live program name, its category, and
-`001 / 926`.
+`001 / 982`.
 
 Since v1.3.0 the programs are stored in category order — every preset
 sits in exactly one category, and each category is one unbroken block, so
@@ -33,9 +33,13 @@ stepping through the library walks category by category:
 | Arp | 890–903 | 14 |
 | LoFi | 904–909 | 6 |
 | FX/Atmos | 910–926 | 17 |
+| Acoustic | 927–954 | 28 |
+| Trap | 955–982 | 28 |
 
 The full program-by-program map for this order is in
-`LIBRARY-MAP-v1.3.0.txt` in the source tree. Programs from your own WAV
+`LIBRARY-MAP-v1.3.4.txt` in the source tree. The two v1.3.4 categories
+(Acoustic and Trap, 28 programs each) are appended after the v1.3.0
+blocks, so every earlier program keeps its number. Programs from your own WAV
 files (`Content/user/samples`) appear after the factory list in a
 **User Samples** category, as before. No tone changed in the regrouping:
 every program renders exactly as it did in v1.2.12, and projects saved in
@@ -43,7 +47,7 @@ v1.2.12 or earlier load onto the same program by name.
 
 The catalogue below is the v1.1.3 library (196 programs, 82 wave groups)
 and is kept as a record of that earlier set. It is not a complete list of
-the current 926 programs.
+the current 982 programs.
 
 ---
 

@@ -1681,6 +1681,7 @@ inline constexpr int kV112ProgramCount = 200;
 #include "presets_v120.h"
 #include "presets_v123.h"
 #include "presets_zp500.h"
+#include "presets_v134.h"
 inline const std::vector<FactoryPreset>& factory() {
     static const std::vector<FactoryPreset> v = [] {
         std::vector<FactoryPreset> o;
@@ -1698,6 +1699,13 @@ inline const std::vector<FactoryPreset>& factory() {
         auto zp = makeFactoryZP500();
         for (auto& pr : zp) { pr.category = catName(pr.cat_index); pr.tone.category = pr.cat_index; }
         o.insert(o.end(), zp.begin(), zp.end());
+        // v1.3.4: 56 new programs in two appended categories (Acoustic
+        // 20, Trap 21). Their browse ranks are last, so the sort below
+        // places them after every v1.3.0 program: indices 0..925 are
+        // unchanged and all earlier session remaps stay exact.
+        auto v134 = makeFactoryV134();
+        for (auto& pr : v134) { pr.category = catName(pr.cat_index); pr.tone.category = pr.cat_index; }
+        o.insert(o.end(), v134.begin(), v134.end());
         // v1.3.0: the whole library is regrouped into category blocks.
         // Until now only the first 196 programs were category-sorted;
         // the v1.2.0 / v1.2.3 / Zen-Plus 500 blocks were appended in

@@ -8,10 +8,10 @@ Xen Plus is a sound library and instrument plugin for the Akai MPC plugin format
 
 ## Release
 
-- Version: 1.3.3
-- Factory library: 926 programs
+- Version: 1.3.4
+- Factory library: 982 programs
 - Wave-ROM bank: about 234 MB (`Content/waves/bank.bin`, 244,859,320 bytes), included in the zip
-- Package: `xen-plus-1.3.3-mpc.zip` (attached to the GitHub release)
+- Package: `xen-plus-1.3.4-mpc.zip` (attached to the GitHub release)
 
 Download the ZIP, then install it through the MPC plugin installation flow for your system.
 
@@ -23,6 +23,11 @@ own WAVs in the old folder's `Content/user/samples`, move them into
 `AC3 Technologies - VST - Xen Plus/Content/user/samples`. See `engine-source/RELEASE-NOTES-v1.2.11.md`.
 
 The zip includes the user manual (`MANUAL.md`), `INSTALL.txt`, `README.md`, `FX_GUIDE.md`, `LIBRARY.md`, `SAMPLE-LOADING.md`, and an empty `Content/user/samples` folder. Drop your own WAV files in that folder and reload Xen Plus; if the folder is missing, create it yourself. The plugin does not create it at runtime.
+
+## v1.3.4 — Acoustic + Trap: 56 new factory programs
+
+- Two new categories designed on the engine itself: **Acoustic** (28) — plucked, strummed and struck acoustic voices from the Core wave ROM's own acoustic groups — and **Trap** (28) — pitched 808 basses, bells, plucks, mono leads, dark pads and keys, orchestral stabs. Library: 926 → 982 programs, 20 → 22 categories.
+- The new categories are appended at the end of the browse order, so every v1.3.0 program keeps its index and all v1.3.x projects load unchanged. The BROWSE category grid reflows from 5 to 6 columns to fit all 22 categories in the same band. See `engine-source/RELEASE-NOTES-v1.3.4.md`.
 
 ## v1.3.3 — knob-overlay popup removed, browser tile regenerated
 

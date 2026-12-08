@@ -2506,7 +2506,7 @@
                                     "onImage": "catbrowse_0_on.png",
                                     "offImage": "catbrowse_0_off.png",
                                     "buttonId": 0,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2526,7 +2526,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "24 348 240 24",
+                                "bounds": "24 348 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2543,7 +2543,7 @@
                                     "onImage": "catbrowse_1_on.png",
                                     "offImage": "catbrowse_1_off.png",
                                     "buttonId": 1,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2563,7 +2563,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "272 348 240 24",
+                                "bounds": "230 348 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2580,7 +2580,7 @@
                                     "onImage": "catbrowse_18_on.png",
                                     "offImage": "catbrowse_18_off.png",
                                     "buttonId": 18,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2600,7 +2600,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "520 348 240 24",
+                                "bounds": "436 348 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2617,7 +2617,7 @@
                                     "onImage": "catbrowse_9_on.png",
                                     "offImage": "catbrowse_9_off.png",
                                     "buttonId": 9,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2637,7 +2637,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "768 348 240 24",
+                                "bounds": "642 348 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2654,7 +2654,7 @@
                                     "onImage": "catbrowse_3_on.png",
                                     "offImage": "catbrowse_3_off.png",
                                     "buttonId": 3,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2674,7 +2674,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1016 348 240 24",
+                                "bounds": "848 348 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2691,7 +2691,7 @@
                                     "onImage": "catbrowse_2_on.png",
                                     "offImage": "catbrowse_2_off.png",
                                     "buttonId": 2,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2711,7 +2711,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "24 376 240 24",
+                                "bounds": "1054 348 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2728,7 +2728,7 @@
                                     "onImage": "catbrowse_10_on.png",
                                     "offImage": "catbrowse_10_off.png",
                                     "buttonId": 10,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2748,7 +2748,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "272 376 240 24",
+                                "bounds": "24 376 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2765,7 +2765,7 @@
                                     "onImage": "catbrowse_4_on.png",
                                     "offImage": "catbrowse_4_off.png",
                                     "buttonId": 4,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2785,7 +2785,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "520 376 240 24",
+                                "bounds": "230 376 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2802,7 +2802,7 @@
                                     "onImage": "catbrowse_6_on.png",
                                     "offImage": "catbrowse_6_off.png",
                                     "buttonId": 6,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2822,7 +2822,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "768 376 240 24",
+                                "bounds": "436 376 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2839,7 +2839,7 @@
                                     "onImage": "catbrowse_5_on.png",
                                     "offImage": "catbrowse_5_off.png",
                                     "buttonId": 5,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2859,7 +2859,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1016 376 240 24",
+                                "bounds": "642 376 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2876,7 +2876,7 @@
                                     "onImage": "catbrowse_17_on.png",
                                     "offImage": "catbrowse_17_off.png",
                                     "buttonId": 17,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2896,7 +2896,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "24 404 240 24",
+                                "bounds": "848 376 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2913,7 +2913,7 @@
                                     "onImage": "catbrowse_7_on.png",
                                     "offImage": "catbrowse_7_off.png",
                                     "buttonId": 7,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2933,7 +2933,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "272 404 240 24",
+                                "bounds": "1054 376 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2950,7 +2950,7 @@
                                     "onImage": "catbrowse_19_on.png",
                                     "offImage": "catbrowse_19_off.png",
                                     "buttonId": 19,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -2970,7 +2970,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "520 404 240 24",
+                                "bounds": "24 404 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -2987,7 +2987,7 @@
                                     "onImage": "catbrowse_8_on.png",
                                     "offImage": "catbrowse_8_off.png",
                                     "buttonId": 8,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -3007,7 +3007,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "768 404 240 24",
+                                "bounds": "230 404 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -3024,7 +3024,7 @@
                                     "onImage": "catbrowse_14_on.png",
                                     "offImage": "catbrowse_14_off.png",
                                     "buttonId": 14,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -3044,7 +3044,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1016 404 240 24",
+                                "bounds": "436 404 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -3061,7 +3061,7 @@
                                     "onImage": "catbrowse_13_on.png",
                                     "offImage": "catbrowse_13_off.png",
                                     "buttonId": 13,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -3081,7 +3081,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "24 432 240 24",
+                                "bounds": "642 404 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -3098,7 +3098,7 @@
                                     "onImage": "catbrowse_11_on.png",
                                     "offImage": "catbrowse_11_off.png",
                                     "buttonId": 11,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -3118,7 +3118,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "272 432 240 24",
+                                "bounds": "848 404 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -3135,7 +3135,7 @@
                                     "onImage": "catbrowse_15_on.png",
                                     "offImage": "catbrowse_15_off.png",
                                     "buttonId": 15,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -3155,7 +3155,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "520 432 240 24",
+                                "bounds": "1054 404 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -3172,7 +3172,7 @@
                                     "onImage": "catbrowse_16_on.png",
                                     "offImage": "catbrowse_16_off.png",
                                     "buttonId": 16,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -3192,7 +3192,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "768 432 240 24",
+                                "bounds": "24 432 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -3209,7 +3209,7 @@
                                     "onImage": "catbrowse_12_on.png",
                                     "offImage": "catbrowse_12_off.png",
                                     "buttonId": 12,
-                                    "numButtonsInGroup": 21,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -3229,7 +3229,81 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "1016 432 240 24",
+                                "bounds": "230 432 198 24",
+                                "additionalInvalidatingHandles": [
+                                    "IndexedEnabling/0/2/Parameter 873"
+                                ]
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "Cat Acoustic",
+                                "type": "Button",
+                                "data": {
+                                    "version": 2,
+                                    "onImage": "catbrowse_20_on.png",
+                                    "offImage": "catbrowse_20_off.png",
+                                    "buttonId": 20,
+                                    "numButtonsInGroup": 23,
+                                    "handleName": "Data",
+                                    "gestureBehaviour": "Instant"
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": [
+                                    {
+                                        "key": "Data",
+                                        "value": "Parameter 867"
+                                    }
+                                ]
+                            },
+                            "bounds": {
+                                "version": 2,
+                                "acceptsHWFocus": "Yes",
+                                "showWhenDataModelInvalid": "Hide",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "436 432 198 24",
+                                "additionalInvalidatingHandles": [
+                                    "IndexedEnabling/0/2/Parameter 873"
+                                ]
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "Cat Trap",
+                                "type": "Button",
+                                "data": {
+                                    "version": 2,
+                                    "onImage": "catbrowse_21_on.png",
+                                    "offImage": "catbrowse_21_off.png",
+                                    "buttonId": 21,
+                                    "numButtonsInGroup": 23,
+                                    "handleName": "Data",
+                                    "gestureBehaviour": "Instant"
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": [
+                                    {
+                                        "key": "Data",
+                                        "value": "Parameter 867"
+                                    }
+                                ]
+                            },
+                            "bounds": {
+                                "version": 2,
+                                "acceptsHWFocus": "Yes",
+                                "showWhenDataModelInvalid": "Hide",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "642 432 198 24",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 873"
                                 ]
@@ -3245,8 +3319,8 @@
                                     "version": 2,
                                     "onImage": "usercat_on.png",
                                     "offImage": "usercat_off.png",
-                                    "buttonId": 20,
-                                    "numButtonsInGroup": 21,
+                                    "buttonId": 22,
+                                    "numButtonsInGroup": 23,
                                     "handleName": "Data",
                                     "gestureBehaviour": "Instant"
                                 }
