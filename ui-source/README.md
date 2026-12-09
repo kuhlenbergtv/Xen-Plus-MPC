@@ -1,4 +1,4 @@
-# Zen+ UI source (MPC Live III)
+# Xen+ UI source (MPC Live III)
 
 GitHub-ready **UI skin assets and configuration**, extracted from the original Xen Plus 1.2.3 MPC package. This is **not** the C/C++ source of the closed-source plugin. No binary plugin code or sound bank is included.
 

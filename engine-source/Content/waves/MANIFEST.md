@@ -1281,18 +1281,18 @@ Every source file is listed with its licence. See also `ATTRIBUTION.md` and `LIC
 | 79 | AkChip | 15 | 0.63MB | AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand) |
 | 80 | AkFM | 15 | 0.63MB | AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand) |
 | 81 | AkOver | 15 | 0.63MB | AKWF single-cycle waveforms (CC0, Kristoffer Ekstrand) |
-| 82 | ZP500-Air_Choir | 10 | 0.98MB | Zen-Plus 500 Preset Bank (Wallace, synthesized) |
-| 83 | ZP500-Analog_Lead | 10 | 0.98MB | Zen-Plus 500 Preset Bank (Wallace, synthesized) |
-| 84 | ZP500-Crystal_Bell | 10 | 1.68MB | Zen-Plus 500 Preset Bank (Wallace, synthesized) |
-| 85 | ZP500-Felt_Piano | 10 | 0.98MB | Zen-Plus 500 Preset Bank (Wallace, synthesized) |
-| 86 | ZP500-Metal_Perc | 10 | 1.68MB | Zen-Plus 500 Preset Bank (Wallace, synthesized) |
-| 87 | ZP500-Round_Bass | 10 | 0.98MB | Zen-Plus 500 Preset Bank (Wallace, synthesized) |
-| 88 | ZP500-Soft_Strings | 10 | 0.98MB | Zen-Plus 500 Preset Bank (Wallace, synthesized) |
-| 89 | ZP500-Velvet_EP | 10 | 0.98MB | Zen-Plus 500 Preset Bank (Wallace, synthesized) |
-| 90 | ZP500-Warm_Pad | 10 | 0.98MB | Zen-Plus 500 Preset Bank (Wallace, synthesized) |
-| 91 | ZP500-Wood_Mallet | 10 | 1.68MB | Zen-Plus 500 Preset Bank (Wallace, synthesized) |
+| 82 | ZP500-Air_Choir | 10 | 0.98MB | Xen-Plus 500 Preset Bank (Wallace, synthesized) |
+| 83 | ZP500-Analog_Lead | 10 | 0.98MB | Xen-Plus 500 Preset Bank (Wallace, synthesized) |
+| 84 | ZP500-Crystal_Bell | 10 | 1.68MB | Xen-Plus 500 Preset Bank (Wallace, synthesized) |
+| 85 | ZP500-Felt_Piano | 10 | 0.98MB | Xen-Plus 500 Preset Bank (Wallace, synthesized) |
+| 86 | ZP500-Metal_Perc | 10 | 1.68MB | Xen-Plus 500 Preset Bank (Wallace, synthesized) |
+| 87 | ZP500-Round_Bass | 10 | 0.98MB | Xen-Plus 500 Preset Bank (Wallace, synthesized) |
+| 88 | ZP500-Soft_Strings | 10 | 0.98MB | Xen-Plus 500 Preset Bank (Wallace, synthesized) |
+| 89 | ZP500-Velvet_EP | 10 | 0.98MB | Xen-Plus 500 Preset Bank (Wallace, synthesized) |
+| 90 | ZP500-Warm_Pad | 10 | 0.98MB | Xen-Plus 500 Preset Bank (Wallace, synthesized) |
+| 91 | ZP500-Wood_Mallet | 10 | 1.68MB | Xen-Plus 500 Preset Bank (Wallace, synthesized) |
 
 Source folders: Karoryfer `fashionbass_clean.sfz`; FreePats `EGuitarFSBS-{clean,jazz,dist1}`, `SynthBrass1`; Meridian renders `meridian-ep-rhodes`, `meridian-ep-wurli`, `meridian-fm-classic`, `meridian-tonewheel-rock-full`, `meridian-tonewheel-jazz-perc`, `meridian-analog-{bass,supersaw-lead,supersaw-pad,pwm-strings}`, `meridian-wt-{growl-bass,vocal-pad}`; AKWF `bw_sawbright/0001`, `bw_squ/0010`, `hvoice/0010`, `oscchip/0005`, `fmsynth/0010`, `overtone/0005`. Importer: `tools/append_waves.py` + `tools/sfz_collect.py`.
 
 
-APPEND NOTE (v1.2.7): groups 82-91 (100 waves) are the Zen-Plus 500 Preset Bank timbres, synthesised by Wallace and converted with the v1.2.7 release; the first 1,632 waves and the whole original PCM region are byte-identical to the v1.2.5 bank.
+APPEND NOTE (v1.2.7): groups 82-91 (100 waves) are the Xen-Plus 500 Preset Bank timbres, synthesised by Wallace and converted with the v1.2.7 release; the first 1,632 waves and the whole original PCM region are byte-identical to the v1.2.5 bank.

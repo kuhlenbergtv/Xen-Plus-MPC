@@ -1,4 +1,4 @@
-![Xenology — face](<ui-source/Plugin Skins/studio-ui-preview.png>)
+![Xen Plus — face](<ui-source/Plugin Skins/studio-ui-preview.png>)
 
 # Xen Plus
 
@@ -8,10 +8,10 @@ Xen Plus is a sound library and instrument plugin for the Akai MPC plugin format
 
 ## Release
 
-- Version: 1.3.4
+- Version: 1.3.5
 - Factory library: 982 programs
 - Wave-ROM bank: about 234 MB (`Content/waves/bank.bin`, 244,859,320 bytes), included in the zip
-- Package: `xen-plus-1.3.4-mpc.zip` (attached to the GitHub release)
+- Package: `xen-plus-1.3.5-mpc.zip` (attached to the GitHub release)
 
 Download the ZIP, then install it through the MPC plugin installation flow for your system.
 
@@ -23,6 +23,12 @@ own WAVs in the old folder's `Content/user/samples`, move them into
 `AC3 Technologies - VST - Xen Plus/Content/user/samples`. See `engine-source/RELEASE-NOTES-v1.2.11.md`.
 
 The zip includes the user manual (`MANUAL.md`), `INSTALL.txt`, `README.md`, `FX_GUIDE.md`, `LIBRARY.md`, `SAMPLE-LOADING.md`, and an empty `Content/user/samples` folder. Drop your own WAV files in that folder and reload Xen Plus; if the folder is missing, create it yourself. The plugin does not create it at runtime.
+
+## v1.3.5 — Xen+ rebrand finished
+
+- The last traces of the retired **Zen+** name are swapped for **Xen+**: this page's face preview now shows the current Xen Plus face (it still showed the old Zen+ face), the leftover Zen+ readme is renamed and retitled, the wave bank's provenance labels and the plugin description now say Xen-Plus 500, and the keys filmstrip files are renamed from `zenplus_keys*` to `xenplus_keys*` to match.
+- The MPC browser tile is regenerated as the true centre-crop of the current BASIC face.
+- Sound, the 982-program library, categories and Q-Links are unchanged from v1.3.4; the plugin ID (PuZn) is unchanged. See `engine-source/RELEASE-NOTES-v1.3.5.md`.
 
 ## v1.3.4 — Acoustic + Trap: 56 new factory programs
 
